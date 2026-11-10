@@ -1,6 +1,7 @@
 import validateColor from 'validate-color';
 import { ConsoleMessageClass } from '../../utils/console-message/console-message';
 import { printArray } from '../../utils/helper/utils';
+import { printConflictingConfigWarning } from '../../utils/validation/component-message';
 import { validateValueAgainstArray } from '../../utils/validation/validation-functions';
 import { IconColours } from './icon.types';
 
@@ -56,12 +57,10 @@ export const validateIconColour = (
 
 export const validateFixedIconColour = (host: HTMLElement, iconName: string): void => {
 	if (host.hasAttribute('colour')) {
-		new ConsoleMessageClass()
-			.addDesignSystemTag()
-			.addMonospaceText(' colour ')
-			.addRegularText('on')
-			.addMonospaceText(` <${iconName}> `)
-			.addRegularText('cannot be set. The provided colour is ignored.')
-			.printMessage();
+		printConflictingConfigWarning({
+			propName: 'colour',
+			componentTag: `<${iconName}>`,
+			description: 'cannot be set. The provided colour is ignored.',
+		});
 	}
 };
