@@ -161,6 +161,16 @@ it('should ignore submit htmlType when rendering as a link', async () => {
 `);
 });
 
+it('should remove aria-label-text from the host and keep the accessible name when it is set after load', async () => {
+	const page = await render(`<ontario-button>Element Content</ontario-button>`);
+
+	page.root?.setAttribute('aria-label-text', 'Aria Label');
+	await page.waitForChanges();
+
+	expect(page.root?.hasAttribute('aria-label-text')).toBe(false);
+	expect(page.root?.shadowRoot?.querySelector('button')?.getAttribute('aria-label')).toBe('Aria Label');
+});
+
 it('should render an icon-only button when default-slotted with element content and no label/text', async () => {
 	const page = await render(
 		`<ontario-button aria-label-text="Open map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></ontario-button>`,

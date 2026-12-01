@@ -159,6 +159,7 @@ test.describe('ontario-button', () => {
 				const styles = window.getComputedStyle(button);
 				return {
 					backgroundColor: styles.backgroundColor,
+					borderTopColor: styles.borderTopColor,
 					borderTopStyle: styles.borderTopStyle,
 					borderTopWidth: styles.borderTopWidth,
 					borderRadius: styles.borderBottomLeftRadius,
@@ -172,7 +173,10 @@ test.describe('ontario-button', () => {
 		const tertiary = await stylesFor('tertiary');
 		const internalThemeDark = await stylesFor('internalThemeDark');
 
-		expect(primary.borderTopWidth).toBe('0px');
+		// The primary border is transparent so the button keeps its shape in forced colours (high contrast) mode.
+		expect(primary.borderTopWidth).toBe('2px');
+		expect(primary.borderTopStyle).toBe('solid');
+		expect(primary.borderTopColor).toBe(transparent);
 		expect(primary.backgroundColor).not.toBe(secondary.backgroundColor);
 
 		expect(secondary.borderTopStyle).toBe('solid');
@@ -715,5 +719,79 @@ test.describe('ontario-button - spacing between adjacent buttons', () => {
 
 		await expect(page.locator('#a')).toHaveCSS('margin-left', '0px');
 		await expect(page.locator('#a')).toHaveCSS('margin-top', '0px');
+	});
+});
+
+test.describe('ontario-button - aria-label-text attribute', () => {
+	const iconOnly = (attributes = '') =>
+		`<ontario-button type="primary" aria-label-text="Open map" ${attributes}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2L2 22h20z"/></svg></ontario-button>`;
+
+	test('removes the attribute from the host and keeps the accessible name on the inner button', async ({ page }) => {
+		await render(page, iconOnly());
+
+		await expect(page.locator('ontario-button')).not.toHaveAttribute('aria-label-text');
+		await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
+	});
+
+	test('removes the attribute again when it is set after the button has loaded', async ({ page }) => {
+		await render(page, iconOnly());
+		const host = page.locator('ontario-button');
+
+		await host.evaluate((button) => button.setAttribute('aria-label-text', 'Show map'));
+		await page.waitForChanges();
+
+		await expect(host).not.toHaveAttribute('aria-label-text');
+		await expect(page.getByRole('button', { name: 'Show map' })).toBeVisible();
+	});
+
+	test('has no axe violations when the attribute is written in the markup', async ({ page }) => {
+		await render(page, iconOnly());
+
+		const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
+		expect(accessibilityScanResults.violations).toHaveLength(0);
+	});
+});
+
+test.describe('ontario-button - forced colours', () => {
+	test('primary buttons keep a visible border so they hold their shape', async ({ page }) => {
+		await page.emulateMedia({ forcedColors: 'active' });
+		await render(
+			page,
+			`<ontario-button id="plain" type="primary" label="Save"></ontario-button>
+			<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>
+			<ontario-button id="iconOnly" type="primary" aria-label-text="Open map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2L2 22h20z"/></svg></ontario-button>`,
+		);
+
+		for (const id of ['plain', 'withIcon', 'iconOnly']) {
+			const button = page.locator(`#${id}`).locator('button');
+			await expect(button).toHaveCSS('border-top-width', '2px');
+			await expect(button).toHaveCSS('border-top-style', 'solid');
+			// Adding the border must not change the 48px height.
+			expect(await button.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(48);
+		}
+	});
+});
+
+test.describe('ontario-button - inside ontario-callout', () => {
+	test('an icon button is the same height as a button without an icon', async ({ page }) => {
+		await render(
+			page,
+			withGlobalStyles(`
+				<ontario-callout heading-type="h3" heading-content-type="string" heading-content="With icon">
+					<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>
+				</ontario-callout>
+				<ontario-callout heading-type="h3" heading-content-type="string" heading-content="No icon">
+					<ontario-button id="noIcon" type="primary" label="Add item"></ontario-button>
+				</ontario-callout>`),
+		);
+
+		const height = (id: string) =>
+			page
+				.locator(`#${id}`)
+				.locator('button')
+				.evaluate((button) => (button as HTMLElement).offsetHeight);
+
+		expect(await height('noIcon')).toBe(48);
+		expect(await height('withIcon')).toBe(48);
 	});
 });
