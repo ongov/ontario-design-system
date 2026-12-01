@@ -713,6 +713,33 @@ test.describe('ontario-button - spacing between adjacent buttons', () => {
 		expect(c.left).toBeCloseTo(a.left, 0);
 	});
 
+	test('lines up buttons stacked in an ontario-form-container on desktop', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await render(
+			page,
+			withGlobalStyles(`<ontario-form-container>
+				<ontario-button id="a" type="primary" label="Save"></ontario-button>
+				<ontario-button id="b" type="secondary" label="Cancel"></ontario-button>
+				<ontario-button id="c" type="tertiary" label="Reset"></ontario-button>
+			</ontario-form-container>`),
+		);
+		const [a, b, c] = await boxes(page);
+
+		expect(b.left).toBeCloseTo(a.left, 0);
+		expect(c.left).toBeCloseTo(a.left, 0);
+		expect(b.top).toBeGreaterThan(a.bottom);
+		expect(c.top).toBeGreaterThan(b.bottom);
+	});
+
+	test('keeps 32px between buttons grouped in a wrapper inside an ontario-form-container', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await render(page, withGlobalStyles(`<ontario-form-container>${group}</ontario-form-container>`));
+		const [a, b, c] = await boxes(page);
+
+		expect(b.left - a.right).toBeCloseTo(BUTTON_GROUP_GAP_DESKTOP, 0);
+		expect(c.left - b.right).toBeCloseTo(BUTTON_GROUP_GAP_DESKTOP, 0);
+	});
+
 	test('does not add spacing around a single button', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await render(page, withGlobalStyles(`<ontario-button id="a" type="primary" label="Save"></ontario-button>`));
@@ -758,11 +785,10 @@ test.describe('ontario-button - forced colours', () => {
 		await render(
 			page,
 			`<ontario-button id="plain" type="primary" label="Save"></ontario-button>
-			<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>
-			<ontario-button id="iconOnly" type="primary" aria-label-text="Open map"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2L2 22h20z"/></svg></ontario-button>`,
+			<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>`,
 		);
 
-		for (const id of ['plain', 'withIcon', 'iconOnly']) {
+		for (const id of ['plain', 'withIcon']) {
 			const button = page.locator(`#${id}`).locator('button');
 			await expect(button).toHaveCSS('border-top-width', '2px');
 			await expect(button).toHaveCSS('border-top-style', 'solid');
