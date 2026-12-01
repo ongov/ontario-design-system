@@ -72,7 +72,7 @@ it('should render a default button with label overriding the element content', a
 it('should render a default button with the aria-label-text attribute being overwritten', async () => {
 	const page = await render(`<ontario-button aria-label-text="Aria Label">Element Content</ontario-button>`);
 	expect(page.root).toEqualHtml(`
-<ontario-button aria-label-text="Aria Label" class="hydrated">
+<ontario-button class="hydrated">
   <mock:shadow-root>
     <button type="button" class="ontario-button ontario-button--secondary" aria-label="Aria Label" id>
       <span class="ontario-button__icon-slot ontario-button__icon-slot--empty">
@@ -166,7 +166,7 @@ it('should render an icon-only button when default-slotted with element content 
 		`<ontario-button aria-label-text="Open map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></ontario-button>`,
 	);
 	expect(page.root).toEqualHtml(`
-<ontario-button aria-label-text="Open map" class="hydrated">
+<ontario-button class="hydrated">
   <mock:shadow-root>
     <button type="button" class="ontario-button ontario-button--secondary ontario-button--icon-only" aria-label="Open map" id>
       <slot></slot>
@@ -216,7 +216,7 @@ it('should ignore comment nodes when detecting icon-only mode', async () => {
 		`<ontario-button aria-label-text="Open map"><!-- marker --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></ontario-button>`,
 	);
 	expect(page.root).toEqualHtml(`
-<ontario-button aria-label-text="Open map" class="hydrated">
+<ontario-button class="hydrated">
   <mock:shadow-root>
     <button type="button" class="ontario-button ontario-button--secondary ontario-button--icon-only" aria-label="Open map" id>
       <slot></slot>
