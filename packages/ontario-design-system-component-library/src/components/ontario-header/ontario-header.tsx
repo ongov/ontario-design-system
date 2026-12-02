@@ -788,17 +788,9 @@ export class OntarioHeader {
 					<div class="ontario-header__menu-toggle-content">
 						<span class="ontario-header__icon-container">
 							{this.menuToggled ? (
-								<ontario-icon-close
-									class="ontario-header__toggle-icon"
-									colour="white"
-									iconWidth={ICON_WIDTH}
-								></ontario-icon-close>
+								<ontario-icon-close colour="white" iconWidth={ICON_WIDTH}></ontario-icon-close>
 							) : (
-								<ontario-icon-menu
-									class="ontario-header__toggle-icon"
-									colour="white"
-									iconWidth={ICON_WIDTH}
-								></ontario-icon-menu>
+								<ontario-icon-menu colour="white" iconWidth={ICON_WIDTH}></ontario-icon-menu>
 							)}
 						</span>
 						<span>Menu</span>
@@ -1042,7 +1034,6 @@ export class OntarioHeader {
 										<span class="ontario-show-for-sr">{this.translations.header.submit[`${this.language}`]}</span>
 										<span class="ontario-header__icon-container">
 											<ontario-icon-search
-												class="ontario-header__search-submit-icon"
 												colour="inherit"
 												iconWidth={this.isMobileOrTablet ? ICON_WIDTH : SEARCH_SUBMIT_ICON_WIDTH}
 											></ontario-icon-search>
@@ -1065,11 +1056,7 @@ export class OntarioHeader {
 										ref={(el) => (this.searchButton = el as HTMLInputElement)}
 									>
 										<span class="ontario-header__icon-container">
-											<ontario-icon-search
-												class="ontario-header__search-icon"
-												colour="white"
-												iconWidth={ICON_WIDTH}
-											></ontario-icon-search>
+											<ontario-icon-search colour="white" iconWidth={ICON_WIDTH}></ontario-icon-search>
 										</span>
 										<span class="ontario-show-for-medium ontario-show">
 											{this.translations.header.search[`${this.language}`]}
