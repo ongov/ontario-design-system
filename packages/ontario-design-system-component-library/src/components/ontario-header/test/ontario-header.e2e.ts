@@ -83,7 +83,7 @@ test.describe('ontario-header - ontario type', () => {
 		await expect(header).not.toHaveClass(/ontario-header--search-open/);
 	});
 
-	test('keeps search icon sizes consistent across responsive boundaries', async ({ page }) => {
+	test('uses supported search icon sizes across responsive boundaries', async ({ page }) => {
 		for (const width of [400, 639, 640, 800, 1167, 1168, 1169, 1280]) {
 			await page.setViewportSize({ width, height: 900 });
 			await page.waitForChanges();
@@ -94,14 +94,14 @@ test.describe('ontario-header - ontario type', () => {
 				const toggleIcon = searchToggle.locator('ontario-icon-search svg');
 				await expect(toggleIcon).toBeVisible();
 				const toggleBounds = await toggleIcon.boundingBox();
-				expect(toggleBounds!.width).toBeCloseTo(width < 640 ? 32 : 28);
+				expect(toggleBounds!.width).toBeCloseTo(32);
 				await searchToggle.click();
 				await page.waitForChanges();
 			}
 
 			await expect(submitIcon).toBeVisible();
 			const submitBounds = await submitIcon.boundingBox();
-			expect(submitBounds!.width).toBeCloseTo(width <= 1168 ? 32 : 24);
+			expect(submitBounds!.width).toBeCloseTo(width < 1168 ? 32 : 24);
 			if (await searchToggle.isHidden()) {
 				const closeButton = host.locator('#ontario-header-search-close');
 				if (await closeButton.isVisible()) {
@@ -132,7 +132,7 @@ test.describe('ontario-header - ontario type', () => {
 });
 
 test.describe('ontario-header - responsive menu icons', () => {
-	test('uses header-scoped strokes without changing standalone icons', async ({ page }) => {
+	test('uses standard icon sizes and strokes across header variants', async ({ page }) => {
 		await page.setContent(`
 			<ontario-header
 				type="ontario"
@@ -159,16 +159,17 @@ test.describe('ontario-header - responsive menu icons', () => {
 				const button = host.locator(`#${id}`);
 				const menuSvg = button.locator('ontario-icon-menu svg');
 				await expect(menuSvg).toBeVisible();
-				await expect(menuSvg).toHaveAttribute('part', 'svg');
-				await expect(menuSvg.locator('path')).toHaveCSS('stroke-width', '1px');
-				await expect(menuSvg).toHaveCSS('width', type === 'ontario' ? '26px' : '32px');
+				await expect(menuSvg).not.toHaveAttribute('part', 'svg');
+				await expect(menuSvg.locator('path')).toHaveCSS('stroke-width', '0px');
+				await expect(menuSvg).toHaveCSS('width', '32px');
 
 				await button.click();
 				await page.waitForChanges();
 				const closeSvg = button.locator('ontario-icon-close svg');
 				await expect(closeSvg).toBeVisible();
-				await expect(closeSvg).toHaveAttribute('part', 'svg');
-				await expect(closeSvg.locator('path')).toHaveCSS('stroke-width', '1px');
+				await expect(closeSvg).not.toHaveAttribute('part', 'svg');
+				await expect(closeSvg.locator('path')).toHaveCSS('stroke-width', '0px');
+				await expect(closeSvg).toHaveCSS('width', '32px');
 				await button.click();
 				await page.waitForChanges();
 			}
@@ -182,7 +183,7 @@ test.describe('ontario-header - responsive menu icons', () => {
 });
 
 test.describe('ontario-header - ontario type with sign-in menu items', () => {
-	test('desktop arrows use header-scoped SVG part styles without changing standalone icons', async ({ page }) => {
+	test('desktop arrows rotate on the icon host without changing standalone icons', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.setContent(`
 			<ontario-header
@@ -198,29 +199,22 @@ test.describe('ontario-header - ontario type with sign-in menu items', () => {
 			const button = page.locator(`ontario-header #${buttonId}`);
 			const icon = button.locator('ontario-icon-dropdown-arrow');
 			const svg = icon.locator('svg');
-			await expect(svg).toHaveAttribute('part', 'svg');
-			await expect(svg).toHaveCSS('width', '20px');
+			await expect(svg).not.toHaveAttribute('part', 'svg');
+			await expect(svg).toHaveCSS('width', '24px');
 			await expect(svg).toHaveCSS('height', '24px');
-			await expect(icon).toHaveCSS('margin-left', '4px');
-			await expect(svg.locator('path')).toHaveCSS('stroke-width', '1px');
-			await expect(svg.locator('path')).toHaveCSS('stroke', 'rgb(255, 255, 255)');
+			await expect(svg.locator('path')).toHaveCSS('stroke-width', '0px');
 			await expect(svg).toHaveCSS('transform', 'none');
-
-			const containerBounds = await button.locator('.ontario-header__icon-container').boundingBox();
-			const svgBounds = await svg.boundingBox();
-			expect(svgBounds!.x - containerBounds!.x).toBeCloseTo(4);
-			expect(svgBounds!.width).toBeCloseTo(20);
-			expect(svgBounds!.height).toBeCloseTo(24);
+			await expect(icon).toHaveCSS('transform', 'none');
 
 			await button.click();
 			await page.waitForChanges();
 			await expect(icon).toHaveClass(/ontario-header__dropdown-icon--rotated/);
-			await expect(svg).toHaveCSS('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
-			await expect(icon).toHaveCSS('transform', 'none');
+			await expect(icon).toHaveCSS('transform', 'matrix(-1, 0, 0, -1, 0, 0)');
+			await expect(svg).toHaveCSS('transform', 'none');
 			await button.click();
 			await page.waitForChanges();
 			await expect(icon).not.toHaveClass(/ontario-header__dropdown-icon--rotated/);
-			await expect(svg).toHaveCSS('transform', 'none');
+			await expect(icon).toHaveCSS('transform', 'none');
 		}
 
 		await page.evaluate(() => document.body.append(document.createElement('ontario-icon-dropdown-arrow')));

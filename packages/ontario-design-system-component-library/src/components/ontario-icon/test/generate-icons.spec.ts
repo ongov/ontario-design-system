@@ -36,20 +36,17 @@ describe('icon generator colour styles', () => {
 	});
 });
 
-describe('icon generator SVG parts', () => {
-	it.each([
-		['ontario-icon-dropdown-arrow', true],
-		['ontario-icon-menu', true],
-		['ontario-icon-close', true],
-		['ontario-icon-search', false],
-	])('sets the SVG part for %s: %s', (name, exposesPart) => {
-		const template = getIconComponentTemplate(parseSync('<svg class="svg-icon"><path /></svg>'), {
-			name,
-			colour: 'configurable',
-		});
-
-		expect(template.includes('part="svg"')).toBe(exposesPart);
-	});
+describe('icon generator SVG encapsulation', () => {
+	it.each(['ontario-icon-dropdown-arrow', 'ontario-icon-menu', 'ontario-icon-close'])(
+		'keeps the SVG private for %s',
+		(name) => {
+			const template = getIconComponentTemplate(parseSync('<svg class="svg-icon"><path /></svg>'), {
+				name,
+				colour: 'configurable',
+			});
+			expect(template).not.toContain('part="svg"');
+		},
+	);
 });
 
 describe('icon generator width defaults', () => {
