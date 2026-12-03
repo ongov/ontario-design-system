@@ -34,7 +34,7 @@
 		"docs:copy:readme": "tsx ../../scripts/documentation-helper.ts -f README.md -p \"---\\ntitle: Design Tokens\\n---\\n\" --df ../docusaurus/docs/04-readme-design-tokens.md"
 	},
 	"devDependencies": {
-		"@types/node": "^24.0.0",
+		"@types/node": "^26.0.0",
 		"style-dictionary": "^5.5.0",
 		"typescript": "^6.0.0",
 		"vitest": "^4.1.8"
