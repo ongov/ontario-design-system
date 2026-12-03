@@ -160,6 +160,7 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 	}
 }
 
+.ontario-button--icon-only.ontario-button--primary,
 .ontario-button--icon-only.ontario-button--secondary,
 .ontario-button--icon-only.ontario-button--internalThemeDark {
 	// Compensate for the border so the icon-only square still measures 48px overall.
@@ -206,7 +207,12 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 
 .ontario-button--primary {
 	background-color: $ontario-button-bg-primary;
+	// Transparent border keeps the button's shape in forced-colours (high-contrast) mode, which removes backgrounds.
+	border: globalVariables.$border-size-standard solid transparent;
 	color: colours.$ontario-colour-white;
+	// Compensate for the border so the overall button size is unchanged (48px tall, same width as before).
+	padding: calc(#{spacing.$spacing-3} - #{globalVariables.$border-size-standard})
+		calc(#{spacing.$spacing-5} - #{globalVariables.$border-size-standard});
 
 	&:hover {
 		background-color: $ontario-button-bg-primary--hover;
