@@ -36,6 +36,19 @@ describe('icon generator colour styles', () => {
 	});
 });
 
+describe('icon generator SVG encapsulation', () => {
+	it.each(['ontario-icon-dropdown-arrow', 'ontario-icon-menu', 'ontario-icon-close'])(
+		'keeps the SVG private for %s',
+		(name) => {
+			const template = getIconComponentTemplate(parseSync('<svg class="svg-icon"><path /></svg>'), {
+				name,
+				colour: 'configurable',
+			});
+			expect(template).not.toContain('part="svg"');
+		},
+	);
+});
+
 describe('icon generator width defaults', () => {
 	afterEach(() => vi.restoreAllMocks());
 
