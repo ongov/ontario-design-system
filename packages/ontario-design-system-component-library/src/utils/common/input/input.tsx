@@ -14,7 +14,7 @@ export type InputProps = {
 	pattern?: string;
 	placeholder?: string;
 	ariaLabel?: string;
-	ariaInvalid?: boolean;
+	ariaInvalid?: boolean | 'true' | 'false';
 	ariaControls?: string;
 	ariaHaspopup?: string;
 	ariaExpanded?: boolean;
