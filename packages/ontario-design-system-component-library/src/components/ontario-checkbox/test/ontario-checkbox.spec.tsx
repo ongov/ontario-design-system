@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
+import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
+
+global.MutationObserver = mutationObserverMock;
 
 describe('ontario-checkbox', () => {
 	it('renders', async () => {
@@ -22,7 +25,7 @@ describe('ontario-checkbox', () => {
             </div>
           </mock:shadow-root>
         </ontario-icon-alert-error>
-        <div class="ontario-error-messaging__content"></div>
+        <div class="ontario-error-messaging__content" id="terms-field-error"></div>
       </div>
       <div class="ontario-checkbox">
         <div class="ontario-checkbox__item">
@@ -124,6 +127,63 @@ describe('ontario-checkbox', () => {
 
 		const errorMessage = page.root?.shadowRoot?.querySelector('.ontario-error-messaging__content');
 		expect(errorMessage?.textContent).toBe('Please accept the Terms and Conditions to proceed.');
+	});
+
+	it('should associate the error message with the checkbox when there is an error', async () => {
+		const page = await render(
+			`<ontario-checkbox element-id="terms" label="I have read and agree to the Terms and Conditions" name="terms" value="agreed" required></ontario-checkbox>`,
+		);
+
+		const input = page.root?.shadowRoot?.querySelector('#terms') as HTMLInputElement;
+		const errorMessage = page.root?.shadowRoot?.querySelector('.ontario-error-messaging__content');
+
+		expect(errorMessage?.id).toBe('terms-field-error');
+		expect(errorMessage?.textContent).toBe('You must select this checkbox to continue.');
+		expect(input.getAttribute('aria-invalid')).toBe('true');
+		expect(input.getAttribute('aria-describedby')).toBe('terms-field-error');
+	});
+
+	it('should remove the error association once the checkbox is checked', async () => {
+		const page = await render(
+			`<ontario-checkbox element-id="terms" label="I have read and agree to the Terms and Conditions" name="terms" value="agreed" required></ontario-checkbox>`,
+		);
+
+		const input = page.root?.shadowRoot?.querySelector('#terms') as HTMLInputElement;
+		input.checked = true;
+		input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+		await page.waitForChanges();
+
+		expect(input.hasAttribute('aria-invalid')).toBe(false);
+		expect(input.hasAttribute('aria-describedby')).toBe(false);
+	});
+
+	it('should keep a consumer-provided error described but no longer invalid once checked', async () => {
+		const page = await render(
+			`<ontario-checkbox element-id="terms" label="I have read and agree to the Terms and Conditions" name="terms" value="agreed" error-message="Please accept the Terms and Conditions to proceed."></ontario-checkbox>`,
+		);
+
+		const input = page.root?.shadowRoot?.querySelector('#terms') as HTMLInputElement;
+		expect(input.getAttribute('aria-invalid')).toBe('true');
+
+		input.checked = true;
+		input.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+		await page.waitForChanges();
+
+		expect(input.hasAttribute('aria-invalid')).toBe(false);
+		expect(input.getAttribute('aria-describedby')).toBe('terms-field-error');
+	});
+
+	it('should reference both the hint text and the error message when both are present', async () => {
+		const page = await render(
+			`<ontario-checkbox element-id="terms" label="I have read and agree to the Terms and Conditions" name="terms" value="agreed" hint-text="This is hint text." error-message="Please accept the Terms and Conditions to proceed."></ontario-checkbox>`,
+		);
+		await page.waitForChanges();
+
+		const input = page.root?.shadowRoot?.querySelector('#terms') as HTMLInputElement;
+		const hintTextId = await page.root?.shadowRoot?.querySelector('ontario-hint-text')?.getHintTextId();
+
+		expect(hintTextId).toBeTruthy();
+		expect(input.getAttribute('aria-describedby')).toBe(`${hintTextId} terms-field-error`);
 	});
 
 	it('should clear the error box/checkmark styling once checked, while keeping a manually-set errorMessage visible', async () => {
