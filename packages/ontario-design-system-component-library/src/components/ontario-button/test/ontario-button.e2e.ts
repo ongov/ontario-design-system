@@ -225,13 +225,6 @@ test.describe('ontario-button', () => {
 		}
 	});
 
-	test('meets the documented minimum button width on larger screens', async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 720 });
-		await page.waitForChanges();
-
-		await expect(host.locator('button')).toHaveCSS('min-width', '160px');
-	});
-
 	test('renders as a block below the small breakpoint', async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 812 });
 		await page.waitForChanges();
@@ -380,7 +373,7 @@ test.describe('ontario-button - forms and keyboard', () => {
  *
  * - 24px of padding between the button edge and the label or icon (the border counts towards this)
  * - 8px between an icon and the label
- * - a 160px minimum width, with no maximum width on desktop
+ * - a 160px minimum width for buttons with icons only, and a 736px maximum width on desktop
  * - on mobile, a 328px maximum button width and a maximum label width of 280px (no icon), 248px (one icon)
  *   and 216px (two icons)
  *
@@ -495,7 +488,7 @@ test.describe('ontario-button - icon layout on desktop', () => {
 			expect((await measure(page, 'without')).button.height).toBeCloseTo(BUTTON_HEIGHT, 0);
 		});
 
-		test(`${type}: is at least 160px wide, with or without an icon`, async ({ page }) => {
+		test(`${type}: is at least 160px wide with an icon, and sizes to its label without one`, async ({ page }) => {
 			await render(
 				page,
 				`<ontario-button id="with" type="${type}" label="Go">${icon('add', 'leading-icon')}</ontario-button>
@@ -503,18 +496,25 @@ test.describe('ontario-button - icon layout on desktop', () => {
 			);
 
 			expect((await measure(page, 'with')).button.width).toBeGreaterThanOrEqual(159.5);
-			expect((await measure(page, 'without')).button.width).toBeGreaterThanOrEqual(159.5);
+			expect((await measure(page, 'without')).button.width).toBeLessThan(160);
 		});
 	}
 
-	test('has no maximum width, so a long label grows past the old 736px cap', async ({ page }) => {
-		await render(
-			page,
-			`<ontario-button id="b" type="primary" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}">${icon('add', 'leading-icon')}</ontario-button>`,
-		);
+	for (const type of ['primary', 'secondary', 'tertiary']) {
+		test(`${type}: is capped at 736px, and a long label wraps`, async ({ page }) => {
+			await render(
+				page,
+				`<ontario-button id="plain" type="${type}" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}"></ontario-button>
+				<ontario-button id="withIcon" type="${type}" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}">${icon('add', 'leading-icon')}</ontario-button>`,
+			);
 
-		expect((await measure(page, 'b')).button.width).toBeGreaterThan(736);
-	});
+			for (const id of ['plain', 'withIcon']) {
+				const { button } = await measure(page, id);
+				expect(button.width).toBeCloseTo(736, 0);
+				expect(button.height).toBeGreaterThan(BUTTON_HEIGHT);
+			}
+		});
+	}
 
 	test('keeps secondary and primary icon buttons the same width', async ({ page }) => {
 		await render(
@@ -750,18 +750,18 @@ test.describe('ontario-button - spacing between adjacent buttons', () => {
 });
 
 test.describe('ontario-button - aria-label-text attribute', () => {
-	const iconOnly = (attributes = '') =>
-		`<ontario-button type="primary" aria-label-text="Open map" ${attributes}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2L2 22h20z"/></svg></ontario-button>`;
+	const ariaLabelled = (attributes = '') =>
+		`<ontario-button type="primary" label="Map" aria-label-text="Open map" ${attributes}>${icon('add', 'leading-icon')}</ontario-button>`;
 
 	test('removes the attribute from the host and keeps the accessible name on the inner button', async ({ page }) => {
-		await render(page, iconOnly());
+		await render(page, ariaLabelled());
 
 		await expect(page.locator('ontario-button')).not.toHaveAttribute('aria-label-text');
 		await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
 	});
 
 	test('removes the attribute again when it is set after the button has loaded', async ({ page }) => {
-		await render(page, iconOnly());
+		await render(page, ariaLabelled());
 		const host = page.locator('ontario-button');
 
 		await host.evaluate((button) => button.setAttribute('aria-label-text', 'Show map'));
@@ -772,7 +772,7 @@ test.describe('ontario-button - aria-label-text attribute', () => {
 	});
 
 	test('has no axe violations when the attribute is written in the markup', async ({ page }) => {
-		await render(page, iconOnly());
+		await render(page, ariaLabelled());
 
 		const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
 		expect(accessibilityScanResults.violations).toHaveLength(0);
