@@ -268,60 +268,6 @@ An example of how to pass in an `onclick` function to the button component.
 </Tabs>
 ```
 
-An example of a button with slotted SVG content. When no `label` is provided, the default slot is used to display the content. Because there is no visible text, pair it with `ariaLabelText` so the button has an accessible name.
-
-```mdx-code-block
-<Tabs
-	defaultValue="html"
-	values={[
-		{label: 'HTML', value: 'html'},
-		{label: 'React', value: 'react'},
-		{label: 'Angular', value: 'angular'},
-	]}
-	groupId="framework"
-	queryString="framework">
-<TabItem value="html">
-```
-
-```html
-<ontario-button aria-label-text="Open map">
-	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
-	</svg>
-</ontario-button>
-```
-
-```mdx-code-block
-</TabItem>
-<TabItem value="react">
-```
-
-```tsx
-<OntarioButton ariaLabelText="Open map">
-	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
-	</svg>
-</OntarioButton>
-```
-
-```mdx-code-block
-</TabItem>
-<TabItem value="angular">
-```
-
-```html
-<ontario-button [ariaLabelText]="'Open map'">
-	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
-	</svg>
-</ontario-button>
-```
-
-```mdx-code-block
-</TabItem>
-</Tabs>
-```
-
 ### Icons
 
 Icons can be added alongside a `label` (or text content) using the `leading-icon` and `trailing-icon` named slots. Either slot can be used on its own, or both together; whichever side isn't used simply collapses its spacing automatically.
@@ -403,25 +349,14 @@ A raw `<svg>`/`<img>` can also be slotted in directly (e.g. for a custom icon no
 </ontario-button>
 ```
 
-#### Icon-only buttons
-
-An icon-only button (no visible label) is detected automatically when a default-slotted element (e.g. an `ontario-icon-*` component or an SVG) is provided without `label`/text content. Icon-only buttons render as a compact square, rather than the full-width rectangle used for labelled buttons. Always provide `ariaLabelText` in this mode, since there's no visible text to derive an accessible name from.
-
-```html
-<ontario-button aria-label-text="Open map" type="primary">
-	<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
-</ontario-button>
-```
-
-Icon-only buttons scale their icon up to 32px on mobile (and to 28px for the `tertiary` type on desktop) to keep a consistent tap-target size. A raw slotted `<svg>`/`<img>` is resized automatically by the button's CSS to match; an `ontario-icon-*` component sizes itself internally via its own `iconWidth`/`icon-width` prop, so set that explicitly per breakpoint/type if you need an exact match (CSS can't reach inside its shadow DOM to resize it).
-
 #### Sizing
 
 Buttons with icons are sized as follows:
 
 - 24px of padding between the button edge and the label or icon. For a `secondary` button the 2px border counts towards this, so the 24px is measured to its outer edge.
 - 8px between an icon and the label.
-- A minimum width of 160px, with no maximum width on desktop, so a button grows with its content.
+- A minimum width of 160px for buttons with an icon. Buttons without an icon size to their content.
+- A maximum width of 736px on desktop, with the label wrapping within it.
 
 On mobile, every button is at most 328px wide, and the label wraps within a maximum width so the icons keep their spacing:
 
@@ -559,11 +494,6 @@ tracks the button's current text colour (including hover/focus/active state chan
 instead of needing a colour set per button `type`. A raw `<svg>`/`<img>` can also be
 slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
 
-Icon-only buttons (no visible label) are detected automatically when a default-slotted
-element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-`label`/text content. In this mode, always provide `ariaLabelText` so the button
-remains accessible.
-
 ## Properties
 
 | Property        | Attribute         | Description                                                                                                                                                                                                                                                                          | Type                                                            | Default       |
@@ -579,11 +509,11 @@ remains accessible.
 
 ## Slots
 
-| Slot              | Description                                                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                   | Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `ariaLabelText` when there is no visible text. |
-| `"leading-icon"`  | An icon displayed before the label.                                                                                                                            |
-| `"trailing-icon"` | An icon displayed after the label.                                                                                                                             |
+| Slot              | Description                                                       |
+| ----------------- | ----------------------------------------------------------------- |
+|                   | Content to display inside the button when no `label` is provided. |
+| `"leading-icon"`  | An icon displayed before the label.                               |
+| `"trailing-icon"` | An icon displayed after the label.                                |
 
 ---
 

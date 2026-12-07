@@ -13,14 +13,12 @@ $ontario-button-bg-primary--hover: colours.$ontario-colour-link--hover;
 $ontario-button-bg-primary--active: colours.$ontario-colour-link--active;
 $ontario-button-bg-secondary: colours.$ontario-colour-white;
 
-// Icon button sizing, defined once so the icon, icon-only and label rules can't drift apart.
+// Icon button sizing, defined once so the icon and label rules can't drift apart.
 $ontario-button-icon-size: 1.5rem; // 24px
 $ontario-button-icon-gap: spacing.$spacing-2; // 8px
 $ontario-button-mobile-max-width: 20.5rem; // 328px
-$ontario-button-icon-only-size: 3rem; // 48px
-$ontario-button-icon-only-icon-size-mobile: 2rem; // 32px
-$ontario-button-icon-only-tertiary-size: 3.25rem; // 52px
-$ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
+$ontario-button-desktop-max-width: 46rem; // 736px
+$ontario-button-icon-min-width: 10rem; // 160px
 
 // Make the host box-level so its width/height/margins apply (was inline by default).
 // This also stabilizes VRT by giving the component predictable intrinsic sizing.
@@ -42,7 +40,7 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 	font-weight: fontWeights.$ontario-font-weights-semi-bold;
 	line-height: $ontario-button-icon-size;
 	margin: spacing.$spacing-0;
-	min-width: 10rem; // 160px
+	max-width: $ontario-button-desktop-max-width;
 	padding: spacing.$spacing-3 spacing.$spacing-5;
 	text-align: center;
 	text-decoration: none;
@@ -109,6 +107,11 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 	}
 }
 
+.ontario-button--icons-1,
+.ontario-button--icons-2 {
+	min-width: $ontario-button-icon-min-width;
+}
+
 .ontario-button__icon-slot {
 	flex: none;
 	display: inline-flex;
@@ -132,45 +135,6 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 	height: $ontario-button-icon-size;
 }
 
-.ontario-button--icon-only {
-	min-width: $ontario-button-icon-only-size;
-	width: $ontario-button-icon-only-size;
-	height: $ontario-button-icon-only-size;
-	padding: spacing.$spacing-3; // 12px
-	font-size: 0;
-	line-height: 0;
-
-	::slotted(svg),
-	::slotted(img) {
-		display: block;
-		width: $ontario-button-icon-size;
-		height: $ontario-button-icon-size;
-	}
-
-	@media screen and (max-width: breakpoints.$small-breakpoint) {
-		width: $ontario-button-icon-only-size;
-		max-width: $ontario-button-icon-only-size;
-		padding: spacing.$spacing-2;
-
-		::slotted(svg),
-		::slotted(img) {
-			width: $ontario-button-icon-only-icon-size-mobile;
-			height: $ontario-button-icon-only-icon-size-mobile;
-		}
-	}
-}
-
-.ontario-button--icon-only.ontario-button--primary,
-.ontario-button--icon-only.ontario-button--secondary,
-.ontario-button--icon-only.ontario-button--internalThemeDark {
-	// Compensate for the border so the icon-only square still measures 48px overall.
-	padding: calc(#{spacing.$spacing-3} - #{globalVariables.$border-size-standard});
-
-	@media screen and (max-width: breakpoints.$small-breakpoint) {
-		padding: calc(#{spacing.$spacing-2} - #{globalVariables.$border-size-standard});
-	}
-}
-
 // Compensate for the border in the horizontal padding too (the vertical padding already does), so bordered buttons with
 // icons are the same width as the other types and their label gets the same space, and wraps in the same place.
 .ontario-button--secondary.ontario-button--icons-1,
@@ -179,30 +143,6 @@ $ontario-button-icon-only-tertiary-icon-size: 1.75rem; // 28px
 .ontario-button--internalThemeDark.ontario-button--icons-2 {
 	padding-left: calc(#{spacing.$spacing-5} - #{globalVariables.$border-size-standard});
 	padding-right: calc(#{spacing.$spacing-5} - #{globalVariables.$border-size-standard});
-}
-
-.ontario-button--icon-only.ontario-button--tertiary {
-	width: $ontario-button-icon-only-tertiary-size;
-	height: $ontario-button-icon-only-tertiary-size;
-	min-width: $ontario-button-icon-only-tertiary-size;
-
-	::slotted(svg),
-	::slotted(img) {
-		width: $ontario-button-icon-only-tertiary-icon-size;
-		height: $ontario-button-icon-only-tertiary-icon-size;
-	}
-
-	@media screen and (max-width: breakpoints.$small-breakpoint) {
-		width: $ontario-button-icon-only-size; // same as primary/secondary on mobile
-		height: $ontario-button-icon-only-size;
-		min-width: $ontario-button-icon-only-size;
-
-		::slotted(svg),
-		::slotted(img) {
-			width: $ontario-button-icon-only-icon-size-mobile;
-			height: $ontario-button-icon-only-icon-size-mobile;
-		}
-	}
 }
 
 .ontario-button--primary {
