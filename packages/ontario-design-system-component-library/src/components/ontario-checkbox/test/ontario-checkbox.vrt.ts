@@ -211,8 +211,8 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 
 		// Verify a normal label wraps and aligns correctly within a 375px mobile viewport.
 		test('default label at 375px', async ({ page }) => {
-			// Reserve 16px on each side, giving the checkbox a 343px content width.
-			const { wrapper } = await renderCheckbox(page, '', { width: 343 });
+			// Apply 16px padding inside the 375px wrapper, giving the checkbox a 343px content width.
+			const { wrapper } = await renderCheckbox(page, '', { width: 375 });
 
 			// Confirm the default label is clear, aligned and fully visible.
 			await expectVrtScreenshot(wrapper);
@@ -222,7 +222,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 		test('long label at 375px', async ({ page }) => {
 			// Render a longer label at the same 343px mobile content width.
 			const { wrapper } = await renderCheckbox(page, '', {
-				width: 343,
+				width: 375,
 				labelAttribute:
 					'label="I have read and agree to the complete terms, privacy notice and conditions for this service"',
 			});
@@ -235,7 +235,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 		test('heading label at 375px', async ({ page }) => {
 			// Render the label as a heading so its larger typography is exercised.
 			const { wrapper } = await renderCheckbox(page, '', {
-				width: 343,
+				width: 375,
 				labelAttribute: `label='{"captionText":"I have read and agree to the Terms and Conditions","captionType":"heading"}'`,
 			});
 
@@ -248,7 +248,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 			// Narrow the browser to 320px and reserve 16px on each side.
 			await page.setViewportSize({ width: 320, height: 900 });
 			const { wrapper } = await renderCheckbox(page, '', {
-				width: 288,
+				width: 320,
 				labelAttribute:
 					'label="I have read and agree to the complete terms, privacy notice and conditions for this service"',
 			});
@@ -268,7 +268,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 		test('collapsed', async ({ page }) => {
 			// Add a hint control but leave its extra content closed.
 			const { wrapper } = await renderCheckbox(page, '', {
-				width: 343,
+				width: 375,
 				hintExpander: { hint: 'Additional context here', content: 'This is expander content.' },
 			});
 
@@ -280,7 +280,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 		test('expanded', async ({ page }) => {
 			// Start with the same hint example in its closed state.
 			const { wrapper, host } = await renderCheckbox(page, '', {
-				width: 343,
+				width: 375,
 				hintExpander: { hint: 'Additional context here', content: 'This is expander content.' },
 			});
 
@@ -300,7 +300,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 					hint-text="Review this information before continuing."
 					error-message="Please select this checkbox after you have read and understood all of the information provided."`,
 				{
-					width: 343,
+					width: 375,
 					hintExpander: {
 						hint: 'Additional context here',
 						content: 'This is the additional information needed before making a selection.',
