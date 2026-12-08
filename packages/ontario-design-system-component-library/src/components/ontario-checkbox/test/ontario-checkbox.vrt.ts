@@ -256,6 +256,25 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 			// Confirm the text wraps within 288px without horizontal clipping.
 			await expectVrtScreenshot(wrapper);
 		});
+
+		// Track the narrow heading-label defect without accepting a broken screenshot as the baseline.
+		test('heading label keeps optional flag on one line at 320px', async ({ page }) => {
+			test.fail(
+				true,
+				'DS-3028: the shared optional flag can split inside the word at 320px until the label CSS is fixed.',
+			);
+
+			await page.setViewportSize({ width: 320, height: 900 });
+			await renderCheckbox(page, '', {
+				width: 320,
+				labelAttribute: `label='{"captionText":"I have read and agree to the Terms and Conditions","captionType":"heading"}'`,
+			});
+
+			const flag = page.locator('ontario-checkbox').locator('.ontario-label__flag');
+
+			// The required/optional marker must remain one unbroken text token.
+			await expect(flag).toHaveCSS('white-space', 'nowrap');
+		});
 	});
 
 	test.describe('hint expander at 375px', () => {
