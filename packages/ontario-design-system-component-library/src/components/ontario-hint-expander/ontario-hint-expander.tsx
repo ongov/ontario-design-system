@@ -112,7 +112,7 @@ export class OntarioHintExpander implements HintExpander {
 	}
 
 	private onClick = (ev: Event) => {
-		const hintExpander = ev.target as HTMLButtonElement | null;
+		const hintExpander = ev.currentTarget as HTMLButtonElement | null;
 		const hintExpanderParent = hintExpander?.parentElement;
 
 		hintExpanderParent?.classList.toggle('ontario-expander--active');
