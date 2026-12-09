@@ -159,6 +159,7 @@ test.describe('ontario-button', () => {
 				const styles = window.getComputedStyle(button);
 				return {
 					backgroundColor: styles.backgroundColor,
+					borderTopColor: styles.borderTopColor,
 					borderTopStyle: styles.borderTopStyle,
 					borderTopWidth: styles.borderTopWidth,
 					borderRadius: styles.borderBottomLeftRadius,
@@ -172,7 +173,10 @@ test.describe('ontario-button', () => {
 		const tertiary = await stylesFor('tertiary');
 		const internalThemeDark = await stylesFor('internalThemeDark');
 
-		expect(primary.borderTopWidth).toBe('0px');
+		// The primary border is transparent so the button keeps its shape in forced colours (high contrast) mode.
+		expect(primary.borderTopWidth).toBe('2px');
+		expect(primary.borderTopStyle).toBe('solid');
+		expect(primary.borderTopColor).toBe(transparent);
 		expect(primary.backgroundColor).not.toBe(secondary.backgroundColor);
 
 		expect(secondary.borderTopStyle).toBe('solid');
@@ -219,13 +223,6 @@ test.describe('ontario-button', () => {
 		} finally {
 			await page.mouse.up();
 		}
-	});
-
-	test('meets the documented minimum button width on larger screens', async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 720 });
-		await page.waitForChanges();
-
-		await expect(host.locator('button')).toHaveCSS('min-width', '160px');
 	});
 
 	test('renders as a block below the small breakpoint', async ({ page }) => {
@@ -376,7 +373,7 @@ test.describe('ontario-button - forms and keyboard', () => {
  *
  * - 24px of padding between the button edge and the label or icon (the border counts towards this)
  * - 8px between an icon and the label
- * - a 160px minimum width, with no maximum width on desktop
+ * - a 160px minimum width for buttons with icons only, and a 736px maximum width on desktop
  * - on mobile, a 328px maximum button width and a maximum label width of 280px (no icon), 248px (one icon)
  *   and 216px (two icons)
  *
@@ -491,7 +488,7 @@ test.describe('ontario-button - icon layout on desktop', () => {
 			expect((await measure(page, 'without')).button.height).toBeCloseTo(BUTTON_HEIGHT, 0);
 		});
 
-		test(`${type}: is at least 160px wide, with or without an icon`, async ({ page }) => {
+		test(`${type}: is at least 160px wide with an icon, and sizes to its label without one`, async ({ page }) => {
 			await render(
 				page,
 				`<ontario-button id="with" type="${type}" label="Go">${icon('add', 'leading-icon')}</ontario-button>
@@ -499,18 +496,25 @@ test.describe('ontario-button - icon layout on desktop', () => {
 			);
 
 			expect((await measure(page, 'with')).button.width).toBeGreaterThanOrEqual(159.5);
-			expect((await measure(page, 'without')).button.width).toBeGreaterThanOrEqual(159.5);
+			expect((await measure(page, 'without')).button.width).toBeLessThan(160);
 		});
 	}
 
-	test('has no maximum width, so a long label grows past the old 736px cap', async ({ page }) => {
-		await render(
-			page,
-			`<ontario-button id="b" type="primary" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}">${icon('add', 'leading-icon')}</ontario-button>`,
-		);
+	for (const type of ['primary', 'secondary', 'tertiary']) {
+		test(`${type}: is capped at 736px, and a long label wraps`, async ({ page }) => {
+			await render(
+				page,
+				`<ontario-button id="plain" type="${type}" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}"></ontario-button>
+				<ontario-button id="withIcon" type="${type}" label="${LONG_LABEL} ${LONG_LABEL} ${LONG_LABEL}">${icon('add', 'leading-icon')}</ontario-button>`,
+			);
 
-		expect((await measure(page, 'b')).button.width).toBeGreaterThan(736);
-	});
+			for (const id of ['plain', 'withIcon']) {
+				const { button } = await measure(page, id);
+				expect(button.width).toBeCloseTo(736, 0);
+				expect(button.height).toBeGreaterThan(BUTTON_HEIGHT);
+			}
+		});
+	}
 
 	test('keeps secondary and primary icon buttons the same width', async ({ page }) => {
 		await render(
@@ -709,11 +713,111 @@ test.describe('ontario-button - spacing between adjacent buttons', () => {
 		expect(c.left).toBeCloseTo(a.left, 0);
 	});
 
+	test('lines up buttons stacked in an ontario-form-container on desktop', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await render(
+			page,
+			withGlobalStyles(`<ontario-form-container>
+				<ontario-button id="a" type="primary" label="Save"></ontario-button>
+				<ontario-button id="b" type="secondary" label="Cancel"></ontario-button>
+				<ontario-button id="c" type="tertiary" label="Reset"></ontario-button>
+			</ontario-form-container>`),
+		);
+		const [a, b, c] = await boxes(page);
+
+		expect(b.left).toBeCloseTo(a.left, 0);
+		expect(c.left).toBeCloseTo(a.left, 0);
+		expect(b.top).toBeGreaterThan(a.bottom);
+		expect(c.top).toBeGreaterThan(b.bottom);
+	});
+
+	test('keeps 32px between buttons grouped in a wrapper inside an ontario-form-container', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await render(page, withGlobalStyles(`<ontario-form-container>${group}</ontario-form-container>`));
+		const [a, b, c] = await boxes(page);
+
+		expect(b.left - a.right).toBeCloseTo(BUTTON_GROUP_GAP_DESKTOP, 0);
+		expect(c.left - b.right).toBeCloseTo(BUTTON_GROUP_GAP_DESKTOP, 0);
+	});
+
 	test('does not add spacing around a single button', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await render(page, withGlobalStyles(`<ontario-button id="a" type="primary" label="Save"></ontario-button>`));
 
 		await expect(page.locator('#a')).toHaveCSS('margin-left', '0px');
 		await expect(page.locator('#a')).toHaveCSS('margin-top', '0px');
+	});
+});
+
+test.describe('ontario-button - aria-label-text attribute', () => {
+	const ariaLabelled = (attributes = '') =>
+		`<ontario-button type="primary" label="Map" aria-label-text="Open map" ${attributes}>${icon('add', 'leading-icon')}</ontario-button>`;
+
+	test('removes the attribute from the host and keeps the accessible name on the inner button', async ({ page }) => {
+		await render(page, ariaLabelled());
+
+		await expect(page.locator('ontario-button')).not.toHaveAttribute('aria-label-text');
+		await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
+	});
+
+	test('removes the attribute again when it is set after the button has loaded', async ({ page }) => {
+		await render(page, ariaLabelled());
+		const host = page.locator('ontario-button');
+
+		await host.evaluate((button) => button.setAttribute('aria-label-text', 'Show map'));
+		await page.waitForChanges();
+
+		await expect(host).not.toHaveAttribute('aria-label-text');
+		await expect(page.getByRole('button', { name: 'Show map' })).toBeVisible();
+	});
+
+	test('has no axe violations when the attribute is written in the markup', async ({ page }) => {
+		await render(page, ariaLabelled());
+
+		const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
+		expect(accessibilityScanResults.violations).toHaveLength(0);
+	});
+});
+
+test.describe('ontario-button - forced colours', () => {
+	test('primary buttons keep a visible border so they hold their shape', async ({ page }) => {
+		await page.emulateMedia({ forcedColors: 'active' });
+		await render(
+			page,
+			`<ontario-button id="plain" type="primary" label="Save"></ontario-button>
+			<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>`,
+		);
+
+		for (const id of ['plain', 'withIcon']) {
+			const button = page.locator(`#${id}`).locator('button');
+			await expect(button).toHaveCSS('border-top-width', '2px');
+			await expect(button).toHaveCSS('border-top-style', 'solid');
+			// Adding the border must not change the 48px height.
+			expect(await button.evaluate((element) => (element as HTMLElement).offsetHeight)).toBe(48);
+		}
+	});
+});
+
+test.describe('ontario-button - inside ontario-callout', () => {
+	test('an icon button is the same height as a button without an icon', async ({ page }) => {
+		await render(
+			page,
+			withGlobalStyles(`
+				<ontario-callout heading-type="h3" heading-content-type="string" heading-content="With icon">
+					<ontario-button id="withIcon" type="primary" label="Add item">${icon('add', 'leading-icon')}</ontario-button>
+				</ontario-callout>
+				<ontario-callout heading-type="h3" heading-content-type="string" heading-content="No icon">
+					<ontario-button id="noIcon" type="primary" label="Add item"></ontario-button>
+				</ontario-callout>`),
+		);
+
+		const height = (id: string) =>
+			page
+				.locator(`#${id}`)
+				.locator('button')
+				.evaluate((button) => (button as HTMLElement).offsetHeight);
+
+		expect(await height('noIcon')).toBe(48);
+		expect(await height('withIcon')).toBe(48);
 	});
 });
