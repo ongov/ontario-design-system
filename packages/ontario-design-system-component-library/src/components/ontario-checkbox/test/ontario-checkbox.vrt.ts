@@ -261,7 +261,7 @@ test.describe('ontario-checkbox - DS-3028 additions', () => {
 		test('heading label keeps optional flag on one line at 320px', async ({ page }) => {
 			test.fail(
 				true,
-				'DS-3028: the shared optional flag can split inside the word at 320px until the label CSS is fixed.',
+				'DS-3031: the shared optional flag can split inside the word at 320px until the label CSS is fixed.',
 			);
 
 			await page.setViewportSize({ width: 320, height: 900 });
