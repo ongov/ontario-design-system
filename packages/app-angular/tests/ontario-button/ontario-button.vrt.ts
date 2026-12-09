@@ -140,3 +140,16 @@ test.describe('Ontario Button - active states', () => {
 		await page.mouse.up(); // cleanup
 	});
 });
+
+test.describe('Ontario Button - French labels', () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto('/components/ontario-button');
+	});
+
+	for (const type of ['primary', 'secondary', 'tertiary']) {
+		test(`${type} button - French label`, async ({ page }) => {
+			const button = page.locator(`#ontario-button-french-${type}`);
+			await expect(button).toHaveScreenshot();
+		});
+	}
+});

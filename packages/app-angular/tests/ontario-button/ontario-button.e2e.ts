@@ -27,6 +27,18 @@ test.describe('Ontario Button', () => {
 		await expect(tertiaryButton.locator('button')).toHaveClass(/ontario-button--tertiary/);
 	});
 
+	// Tests for French labels
+	test('should display French labels and aria-label text', async ({ page }) => {
+		const primaryButton = page.locator('#ontario-button-french-primary');
+		await expect(primaryButton).toHaveText('Bouton principal');
+		await expect(primaryButton.locator('button')).toHaveAttribute(
+			'aria-label',
+			"Cliquez pour effectuer l'action principale",
+		);
+		await expect(page.locator('#ontario-button-french-secondary')).toHaveText('Bouton secondaire');
+		await expect(page.locator('#ontario-button-french-tertiary')).toHaveText('Bouton tertiaire');
+	});
+
 	// Test for aria-attribute
 	test('should have the expected aria-label when `aria-label-text` prop is set', async ({ page }) => {
 		const primaryButton = await page.locator('#ontario-button-primary');
