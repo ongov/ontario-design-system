@@ -35,24 +35,33 @@ test.describe('Ontario Button', () => {
 
 	// Test for click event
 	test('should trigger alert on button click', async ({ page }) => {
-		page.once('dialog', async (dialog) => {
-			expect(dialog.message()).toBe('Clicked!');
+		// Dismiss the dialog as soon as it opens so the triggering action isn't blocked
+		const dialogMessage = page.waitForEvent('dialog').then(async (dialog) => {
+			const message = dialog.message();
 			await dialog.dismiss();
+			return message;
 		});
 
 		await page.click('#ontario-button-secondary');
+
+		expect(await dialogMessage).toBe('Clicked!');
 	});
 
 	// Test for keyboard interaction
 	test('should trigger alert when Enter key is pressed on button', async ({ page }) => {
-		page.once('dialog', async (dialog) => {
-			expect(dialog.message()).toBe('Clicked!');
+		// Dismiss the dialog as soon as it opens so the triggering action isn't blocked
+		const dialogMessage = page.waitForEvent('dialog').then(async (dialog) => {
+			const message = dialog.message();
 			await dialog.dismiss();
+			return message;
 		});
 
-		const button = page.locator('#ontario-button-secondary');
+		// Focus the inner native button, since the host element isn't focusable
+		const button = page.locator('#ontario-button-secondary').locator('button');
 		await button.focus();
 		await page.keyboard.press('Enter');
+
+		expect(await dialogMessage).toBe('Clicked!');
 	});
 
 	// Test for button with no onClick handler
