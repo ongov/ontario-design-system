@@ -1,4 +1,25 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Locator, Page } from '@playwright/test';
+
+// Padding keeps the focus ring, which is drawn outside the button's bounds, inside the screenshot.
+const FOCUS_RING_PADDING = 8;
+
+const expectPaddedScreenshot = async (page: Page, host: Locator) => {
+	const box = await host.boundingBox();
+	if (!box) {
+		throw new Error('Unable to measure the button for the focus state screenshot.');
+	}
+
+	await expect(page).toHaveScreenshot({
+		animations: 'disabled',
+		caret: 'hide',
+		clip: {
+			x: Math.max(box.x - FOCUS_RING_PADDING, 0),
+			y: Math.max(box.y - FOCUS_RING_PADDING, 0),
+			width: box.width + FOCUS_RING_PADDING * 2,
+			height: box.height + FOCUS_RING_PADDING * 2,
+		},
+	});
+};
 
 test.describe('Ontario Button - default states', () => {
 	test.beforeEach(async ({ page }) => {
@@ -35,11 +56,8 @@ test.describe('Ontario Button - focus states', () => {
 
 		await inner.focus();
 
-		// Snap the HOST (stable target) while inner button is focused
-		await expect(host).toHaveScreenshot({
-			animations: 'disabled',
-			caret: 'hide',
-		});
+		// Capture the host with padding so the focus ring is included
+		await expectPaddedScreenshot(page, host);
 	});
 
 	test('secondary button - focus state', async ({ page }) => {
@@ -51,11 +69,8 @@ test.describe('Ontario Button - focus states', () => {
 
 		await inner.focus();
 
-		// Snap the HOST (stable target) while inner button is focused
-		await expect(host).toHaveScreenshot({
-			animations: 'disabled',
-			caret: 'hide',
-		});
+		// Capture the host with padding so the focus ring is included
+		await expectPaddedScreenshot(page, host);
 	});
 
 	test('tertiary button - focus state', async ({ page }) => {
@@ -67,11 +82,8 @@ test.describe('Ontario Button - focus states', () => {
 
 		await inner.focus();
 
-		// Snap the HOST (stable target) while inner button is focused
-		await expect(host).toHaveScreenshot({
-			animations: 'disabled',
-			caret: 'hide',
-		});
+		// Capture the host with padding so the focus ring is included
+		await expectPaddedScreenshot(page, host);
 	});
 });
 
