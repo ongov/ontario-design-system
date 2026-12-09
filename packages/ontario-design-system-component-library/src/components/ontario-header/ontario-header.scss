@@ -210,10 +210,17 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 
 	&__dropdown-icon {
 		display: block;
+		position: relative;
+		left: 2px;
+		line-height: 0;
 
 		&--rotated {
 			transform: rotate(180deg);
 		}
+	}
+
+	&__search-submit ontario-icon-search {
+		line-height: 0;
 	}
 
 	.ontario-header-button--toggled-open {
@@ -266,6 +273,12 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 .ontario-header__menu-toggle {
 	padding: math.div(spacing.$spacing-3, 2) spacing.$spacing-4;
 
+	ontario-icon-menu,
+	ontario-icon-close {
+		position: relative;
+		left: -3px;
+	}
+
 	span {
 		display: flex;
 
@@ -297,6 +310,13 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 	padding: spacing.$spacing-2 spacing.$spacing-3;
 	margin-left: spacing.$spacing-4;
 	border: none !important;
+
+	@media screen and (min-width: breakpoints.$small-breakpoint) and (max-width: breakpoints.$medium-breakpoint) {
+		ontario-icon-search {
+			position: relative;
+			left: -2px;
+		}
+	}
 
 	@media screen and (max-width: breakpoints.$medium-breakpoint) {
 		margin-left: spacing.$spacing-0;
