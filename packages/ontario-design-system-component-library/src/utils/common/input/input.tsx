@@ -14,7 +14,7 @@ export type InputProps = {
 	pattern?: string;
 	placeholder?: string;
 	ariaLabel?: string;
-	ariaInvalid?: boolean | 'true' | 'false';
+	ariaInvalid?: boolean;
 	ariaControls?: string;
 	ariaHaspopup?: string;
 	ariaExpanded?: boolean;
@@ -82,7 +82,7 @@ export const Input: FunctionalComponent<InputProps> = ({
 			pattern={pattern}
 			ref={ref}
 			aria-label={ariaLabel}
-			aria-invalid={ariaInvalid}
+			aria-invalid={ariaInvalid ? 'true' : undefined}
 			aria-controls={ariaControls}
 			aria-haspopup={ariaHaspopup}
 			aria-expanded={ariaExpanded}
