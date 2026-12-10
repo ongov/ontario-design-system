@@ -535,7 +535,7 @@ export class OntarioCheckbox implements Checkbox {
 							value={this.value}
 							required={!!this.required}
 							checked={!!this.checked}
-							ariaInvalid={showErrorStyling}
+							aria-invalid={showErrorStyling ? 'true' : undefined}
 							ariaDescribedBy={ariaDescribedBy || undefined}
 							ref={(el) => (this.inputRef = el)}
 							onChange={(e) => this.handleEvent(e, EventType.Change)}
