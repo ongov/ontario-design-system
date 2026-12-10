@@ -89,7 +89,7 @@ test.describe('ontario-checkbox - default states', () => {
 		});
 	});
 
-	test('hover state', async ({ page }) => {
+	test('hover and active states', async ({ page }) => {
 		await page.setContent(
 			`<ontario-checkbox element-id="terms" label="I have read and agree to the Terms and Conditions" name="terms" value="agreed"></ontario-checkbox>`,
 		);
