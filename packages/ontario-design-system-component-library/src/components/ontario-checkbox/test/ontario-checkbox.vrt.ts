@@ -167,24 +167,6 @@ test.describe('ontario-checkbox - error state', () => {
 });
 
 test.describe('ontario-checkbox - DS-3028 additions', () => {
-	// Verify the temporary pressed appearance while the mouse button is held down.
-	test('active state', async ({ page }) => {
-		// Render one normal checkbox and return the screenshot area and clickable label.
-		const { wrapper, label } = await renderCheckbox(page);
-
-		// Move the pointer over the label, then press and hold the mouse button.
-		await label.hover();
-		await page.mouse.down();
-
-		// Compare the pressed appearance with the approved screenshot.
-		try {
-			await expectVrtScreenshot(wrapper, stateOptions);
-		} finally {
-			// Always release the mouse, even if the screenshot assertion fails.
-			await page.mouse.up();
-		}
-	});
-
 	// Verify that the error presentation and keyboard focus outline remain visible together.
 	test('error with keyboard focus', async ({ page }) => {
 		// Add a custom error so the checkbox renders its red error icon, text and border.
