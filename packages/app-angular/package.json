@@ -48,10 +48,10 @@
 		"zone.js": "~0.16.0"
 	},
 	"devDependencies": {
-		"@angular-devkit/build-angular": "22.1.6",
-		"@angular/cli": "~22.1.0",
-		"@angular/compiler-cli": "22.1.4",
-		"@playwright/test": "1.62.1",
+		"@angular-devkit/build-angular": "22.3.1",
+		"@angular/cli": "~22.3.0",
+		"@angular/compiler-cli": "22.3.3",
+		"@playwright/test": "1.66.0",
 		"@types/jasmine": "~6.0.0",
 		"jasmine-core": "~7.0.0",
 		"karma": "~6.4.0",
