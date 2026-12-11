@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
+import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
+
+global.MutationObserver = mutationObserverMock;
 
 describe('ontario-tag', () => {
 	it('renders a non-dismissible tag', async () => {

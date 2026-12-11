@@ -132,6 +132,25 @@ test.describe('ontario-tag - dismissible', () => {
 	});
 });
 
+test.describe('ontario-tag - text content', () => {
+	test('updates the label when the host text content changes', async ({ page }) => {
+		await page.setContent(`<ontario-tag>Health</ontario-tag>`);
+		await page.waitForChanges();
+
+		const host = page.locator('ontario-tag');
+		const button = host.locator('button');
+		await expect(button).toHaveText('Health');
+
+		await host.evaluate((element) => {
+			(element.firstChild as Text).data = 'Education';
+		});
+		await page.waitForChanges();
+
+		await expect(button).toHaveText('Education');
+		await expect(button).toHaveAccessibleName('Education');
+	});
+});
+
 test.describe('ontario-tag - keyboard order', () => {
 	test('each tag is its own Tab stop, in DOM order', async ({ page }) => {
 		await page.setContent(`
