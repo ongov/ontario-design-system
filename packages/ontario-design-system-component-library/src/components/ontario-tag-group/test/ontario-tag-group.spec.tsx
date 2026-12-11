@@ -368,7 +368,7 @@ describe('ontario-tag-group', () => {
 				<ontario-tag-group group-label="Sujets" language="fr">
 					<ontario-tag label="Santé et bien-être" language="fr" dismissible></ontario-tag>
 					<ontario-tag label="Éducation et formation" language="fr" dismissible></ontario-tag>
-					<ontario-tag label="Category: Health" language="fr" dismissible></ontario-tag>
+					<ontario-tag label="Région\u00a0: Nord de l'Ontario" language="fr" dismissible></ontario-tag>
 				</ontario-tag-group>
 			`);
 
@@ -378,7 +378,9 @@ describe('ontario-tag-group', () => {
 
 			await dismissAndRemove(page, second);
 			await dismissAndRemove(page, third);
-			expect(getStatus(page.root).textContent).toBe('Supprimé\u00a0: Category: Health. Aucune étiquette restante.');
+			expect(getStatus(page.root).textContent).toBe(
+				"Supprimé\u00a0: Région\u00a0: Nord de l'Ontario. Aucune étiquette restante.",
+			);
 		});
 
 		it('should not announce or move focus when a tag is removed without being dismissed', async () => {
