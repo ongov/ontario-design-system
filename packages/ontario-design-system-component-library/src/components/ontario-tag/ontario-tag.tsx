@@ -25,6 +25,7 @@ export class OntarioTag {
 	@Element() host: HTMLElement;
 
 	private buttonRef?: HTMLButtonElement;
+	private hostTextObserver?: MutationObserver;
 
 	/**
 	 * The text displayed in the tag.
@@ -107,6 +108,11 @@ export class OntarioTag {
 	@State() translations: any = translations;
 
 	/**
+	 * The host text content, used as the label when no `label` prop is set.
+	 */
+	@State() private hostText: string | null = null;
+
+	/**
 	 * This listens for the `setAppLanguage` event sent from the test language toggler when it is is connected to the DOM. It is used for the initial language when the tag component loads.
 	 */
 	@Listen('setAppLanguage', { target: 'window' })
@@ -136,11 +142,12 @@ export class OntarioTag {
 	}
 
 	/**
-	 * Watch for changes in the `label` prop for validation purposes.
+	 * Watch for changes in the `label` prop and the host text content for validation purposes.
 	 *
 	 * If no `label` value or host text content is provided, a warning message will be printed.
 	 */
 	@Watch('label')
+	@Watch('hostText')
 	validateLabel() {
 		if (!this.getTagLabel()) {
 			const message = new ConsoleMessageClass();
@@ -197,6 +204,15 @@ export class OntarioTag {
 	private getTagLabel(): string | null {
 		if (this.label) return this.label;
 
+		return this.hostText;
+	}
+
+	/**
+	 * Returns the trimmed host text content, or `null` if there is none.
+	 *
+	 * @returns {string | null}
+	 */
+	private readHostText(): string | null {
 		// SSR safety check: ensure we're in the client-side environment before accessing textContent
 		if (isClientSideRendering()) {
 			const text = this.host?.textContent?.trim();
@@ -204,6 +220,10 @@ export class OntarioTag {
 		}
 
 		return null;
+	}
+
+	private observeHostText() {
+		this.hostTextObserver?.observe(this.host, { childList: true, characterData: true, subtree: true });
 	}
 
 	/**
@@ -232,8 +252,27 @@ export class OntarioTag {
 	componentWillLoad() {
 		this.language = validateLanguage(this.language);
 		this.elementId = this.elementId ?? uuid();
+		this.hostText = this.readHostText();
 		this.validateLabel();
 		this.validateSelected();
+	}
+
+	connectedCallback() {
+		// Re-attach after the element has been moved/re-inserted, since `disconnectedCallback` stops observing.
+		if (this.hostTextObserver) {
+			this.hostText = this.readHostText();
+			this.observeHostText();
+		}
+	}
+
+	componentDidLoad() {
+		// The host text is read into the shadow DOM rather than slotted, so re-read it when it changes.
+		this.hostTextObserver = new MutationObserver(() => (this.hostText = this.readHostText()));
+		this.observeHostText();
+	}
+
+	disconnectedCallback() {
+		this.hostTextObserver?.disconnect();
 	}
 
 	render() {
