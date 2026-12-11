@@ -1,3 +1,142 @@
+# 10.0.0-beta.2 (2026-12-11)
+
+### Bug Fixes
+
+- **app-angular:** add in-page-navigation link to home page component list db2dcf0
+- **app-angular:** run install and library build before updating snapshots in docker 048a2c9
+- **checkbox:** add 40px spacing between consecutive standalone checkboxes a2d5a6c
+- **checkbox:** associate the error message with the checkbox input c0db265
+- **checkbox:** set aria-invalid directly and restore the shared input type bd78b2d
+- **component-library:** fall back to html lang when no language is set 0964494
+- **design-tokens:** emit Figma/Tailwind/downstream exports under dist c9e528b
+- **global-styles:** source shipped tokens partial from frozen snapshot 3524b5e
+- **hint-expander:** read the toggle button from currentTarget a1fb164
+- **hint-expander:** set aria-expanded on the toggle button 391adbb
+- **input:** render aria-invalid as a valid true value 05e85e2
+- repair broken pnpm-lock.yaml vitest resolution 4a89946
+- **tokens:** restore cwd after primitive platform tests, document primitive exports 44d499b
+
+### Features
+
+- **app-angular:** add component pages and routes for every component 19f0a2c
+- **app-angular:** add language-sync page for header and footer language checks 3247a7c
+- **app-angular:** add ontario-button VRT and E2E tests 0a3c449
+- **app-angular:** add Playwright setup for the component pages 7e41b2c
+- **app-angular:** add translated content to language-sync page f0841e2
+- **app-angular:** serve component pages as the app routes 617ac12
+- **design-tokens:** add CI guardrails for primitive token builds 6f81737
+- **design-tokens:** enforce closed token-type vocabulary at build time 8dc7edc
+- **tokens:** add explicit type field to non-colour primitive tokens 6287639
+- **tokens:** add Figma and downstream/Tailwind JSON exports for primitives a899d65
+- **tokens:** add radius-500 and radius-600 primitives 68a0488
+- **tokens:** add type "color" to colour primitive tokens 48ce038
+- **tokens:** author non-colour primitive tokens aa22fe0
+- **tokens:** configure Style Dictionary primitive output under CSS layers 1b1ca14
+- **tokens:** convert primitive platform config to TypeScript 296f775
+- **tokens:** convert primitive tier scripts to TypeScript 356c99d
+- **tokens:** establish primitive layer structure, tooling, and colour primitives 31033b1
+
+# 10.0.0-beta.1 (2026-11-27)
+
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** fix(global-styles)!: remove exports wildcards causing ambiguous pkg: resolution bd27dad
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** fix(global-styles)!: remove exports wildcards causing ambiguous pkg: resolution 07d05d2
+
+### Bug Fixes
+
+- **app-nextjs:** forward slot onto the @stencil/ssr wrapper element 039adf7
+- **app-nextjs:** preserve slotted content through SSR scoped serialization 4b4a7a4
+- **back-to-top:** allow host level positioning overrides d2047b5
+- **checkbox:** keep the required error in sync with language and message changes 87b1301
+- **checkbox:** preserve consumer error messages on required checkboxes ddc593e
+- **checkbox:** recompute required validation when required changes 9628318
+- **checkbox:** show checked/focus state on heading label style 96badb9
+- **ci:** force semantic-release to use patched github plugin 8d558c8
+- **ci:** wait for every published package before docs sync 4d1fc07
+- **ci:** wait for published npm version before docs sync f6d5eb8
+- **ci:** wait for published npm version before docs sync 86b6012
+- **complete-styles:** fail build when sass compilation errors de2fba6
+- **complete-styles:** repair broken file-watching in the build process acb25f1
+- **component-library:** resolve duplicate sass module members across components 7c37827
+- **component-library:** resolve duplicate sass module members across components be77cfd
+- **dependency:** include sass-embedded support for app-react 290f129
+- **global-styles,component-library-react:** forward focus box-shadow var 9f31852
+- **input:** support pattern attribute in shared native input helper 5cc989f
+- **ontario-back-button:** keep its geometry unaffected by the icon button styles d138945
+- **ontario-button:** compensate the border in the horizontal padding of icon buttons 9d2a416
+- **ontario-button:** exclude SVG title/desc text from icon-only detection 843eed8
+- **ontario-button:** only count direct children as slotted icons 5710de3
+- **ontario-button:** remove the desktop max width d7fc2d0
+- **ontario-button:** scope the slot observer and disconnect it on removal a11a83e
+- **ontario-button:** sync icon-only state with label and use label text for aria fallback 495421d
+- **ontario-button:** use slot to allow HTML/SVG children when no label prop is set ddb1640
+- **ontario-button:** validate aria-label-text in its own method 966825d
+- **ontario-button:** vertically align slotted SVG and img elements af2e777
+- **ontario-card:** style blue header colours and fill width without an image 547b47f
+- **ontario-input:** expose inputMode and pattern props fa84f9e
+- **ontario-search-box:** expose inputMode and pattern props 645ceca
+- **ontario-search-box:** keep clear button visible when value fails pattern 0a73dc8
+- **react-lib-api:** export setAssetPath for app development access 32c7c03
+- **test:** adjust nextjs search box test for webkit pass 1668bf3
+
+### Features
+
+- **checkbox:** add standalone ontario-checkbox component d5cd0d6
+- **checkbox:** report required validity and reset with the parent form 12d2d75
+- **global-styles:** space adjacent ontario-button components b25cbd0
+- **ontario-button:** add icon slot sizing and spacing styles 0189fed
+- **ontario-button:** add leading/trailing icon slots and icon-only support 03065bd
+- **testing:** add component testing skill 5aa6535
+
+### BREAKING CHANGES
+
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** `@ongov/ontario-design-system-global-styles` no longer
+  exports wildcard SCSS paths such as `./styles/scss/1-variables/*`.
+  Deep `pkg:` imports using the literal underscored filename (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/_global.variables.scss`)
+  will no longer resolve. Switch to the canonical extensionless
+  specifier instead (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/global.variables`).
+
+Ref DS-2013, DS-1813
+
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** `@ongov/ontario-design-system-global-styles` no longer
+  exports wildcard SCSS paths such as `./styles/scss/1-variables/*`.
+  Deep `pkg:` imports using the literal underscored filename (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/_global.variables.scss`)
+  will no longer resolve. Switch to the canonical extensionless
+  specifier instead (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/global.variables`).
+
+Ref DS-2013, DS-1813
+
+# 10.0.0-alpha.1 (2026-11-27)
+
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** fix(global-styles)!: remove exports wildcards causing ambiguous pkg: resolution bd27dad
+
+### Bug Fixes
+
+- **ci:** wait for published npm version before docs sync f6d5eb8
+- **component-library:** resolve duplicate sass module members across components 7c37827
+- **dependency:** include sass-embedded support for app-react 290f129
+- **react-lib-api:** export setAssetPath for app development access 02f65a2
+- **test:** adjust nextjs search box test for webkit pass 1668bf3
+
+### BREAKING CHANGES
+
+- **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** `@ongov/ontario-design-system-global-styles` no longer
+  exports wildcard SCSS paths such as `./styles/scss/1-variables/*`.
+  Deep `pkg:` imports using the literal underscored filename (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/_global.variables.scss`)
+  will no longer resolve. Switch to the canonical extensionless
+  specifier instead (e.g.
+  `pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/global.variables`).
+
+## 9.2.3-beta.1 (2026-11-26)
+
+### Bug Fixes
+
+- **react-lib-api:** export setAssetPath for app development access 02f65a2
+
 ## 9.2.2 (2026-10-19)
 
 ### Bug Fixes

@@ -27,8 +27,7 @@ node extract-git-issues.js --tag v1.1.0
 
 ## Docker test runner scripts
 
-These scripts work together to run local Playwright tests in Docker with stable
-permissions and reliable argument forwarding.
+These scripts work together to run local Playwright tests in Docker with stable permissions and reliable argument forwarding.
 
 ### `docker-compose.sh`
 
@@ -36,8 +35,7 @@ Wrapper around `docker compose` for this repository.
 
 - Always uses `docker/docker-compose.yml`.
 - On Linux, exports host `PUID`/`PGID` for bind-mounted file permissions.
-- For `docker compose run`, extracts Playwright arguments and passes them
-  through `PLAYWRIGHT_ARGS_B64`.
+- For `docker compose run`, extracts Playwright arguments and passes them through `PLAYWRIGHT_ARGS_B64`.
 
 Why:
 
@@ -93,6 +91,20 @@ Why:
 
 - Provides a simple, repeatable local start flow for the app.
 - Reduces directory/context mistakes when launching production-mode server runs.
+
+## `start-angular-server.sh`
+
+Helper script to build and serve the Angular app from a known working directory. It is used as the Playwright web server for `packages/app-angular`.
+
+- Changes directory to `packages/app-angular`.
+- Runs `pnpm run build`, unless `SKIP_APP_BUILD=true` is set (for example, when the app was already built by the `build-apps` CI job).
+- Runs `pnpm run serve:dist`, which serves the built app with `serve-dist.mjs` on port 4200.
+- Uses `set -e` and `set -x` for fail-fast behaviour and command tracing.
+
+Why:
+
+- Provides a simple, repeatable local start flow for the Angular app.
+- Reuses the same build as CI instead of rebuilding when the build output is already available.
 
 ## `documentation-helper.ts`
 
