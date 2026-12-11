@@ -2,7 +2,12 @@ import { Component, Prop, Element, State, Listen, Watch, h } from '@stencil/core
 import { v4 as uuid } from 'uuid';
 
 import { TagDismissedDetail } from '../ontario-tag/tag.interface';
-import { DISMISS_EXPIRY_MS, tagGroupHeadingLevelDefinitions, TagGroupHeadingLevel } from './ontario-tag-group.types';
+import {
+	DISMISS_EXPIRY_MS,
+	STATUS_EXPIRY_MS,
+	tagGroupHeadingLevelDefinitions,
+	TagGroupHeadingLevel,
+} from './ontario-tag-group.types';
 
 import { Language } from '../../utils/common/language-types';
 import { Hint } from '../../utils/common/common.interface';
@@ -35,6 +40,7 @@ export class OntarioTagGroup {
 
 	private pendingRemoval?: { label: string; index: number; tag: HTMLOntarioTagElement };
 	private pendingTimer?: ReturnType<typeof setTimeout>;
+	private statusTimer?: ReturnType<typeof setTimeout>;
 
 	/**
 	 * The visible heading of the group, for example "Applied filters".
@@ -103,7 +109,7 @@ export class OntarioTagGroup {
 	@State() private tagCount = 0;
 
 	/**
-	 * The message in the live region that announces a removal.
+	 * The message in the live region that announces a removal. It is cleared after `STATUS_EXPIRY_MS`.
 	 */
 	@State() private statusMessage = '';
 
@@ -255,6 +261,9 @@ export class OntarioTagGroup {
 					? removedOne[lang]
 					: empty[lang];
 		this.statusMessage = message.replace('{label}', () => removal.label);
+
+		clearTimeout(this.statusTimer);
+		this.statusTimer = setTimeout(() => (this.statusMessage = ''), STATUS_EXPIRY_MS);
 	};
 
 	componentWillLoad() {
@@ -271,6 +280,7 @@ export class OntarioTagGroup {
 
 	disconnectedCallback() {
 		this.clearPendingRemoval();
+		clearTimeout(this.statusTimer);
 	}
 
 	render() {
