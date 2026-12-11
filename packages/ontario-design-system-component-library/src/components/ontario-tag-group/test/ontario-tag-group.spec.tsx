@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
 
@@ -35,6 +35,10 @@ const dismissAndRemove = async (page: Awaited<ReturnType<typeof render>>, tag: H
 };
 
 describe('ontario-tag-group', () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
 	it('renders a group with a heading and a count', async () => {
 		const page = await render(appliedFilters);
 
@@ -92,7 +96,6 @@ describe('ontario-tag-group', () => {
 			expect(warnSpy).toHaveBeenCalled();
 			expect((page.root as HTMLOntarioTagGroupElement).headingLevel).toBe('h3');
 			expect(getHeading(page.root)?.tagName).toBe('H3');
-			warnSpy.mockRestore();
 		});
 
 		it('should leave out the count when showCount is false', async () => {
@@ -184,7 +187,6 @@ describe('ontario-tag-group', () => {
 			await render(`<ontario-tag-group><ontario-tag label="Health"></ontario-tag></ontario-tag-group>`);
 
 			expect(warnSpy).toHaveBeenCalled();
-			warnSpy.mockRestore();
 		});
 
 		it('should not warn when a heading is provided', async () => {
@@ -197,7 +199,6 @@ describe('ontario-tag-group', () => {
 				args.some((arg) => typeof arg === 'string' && arg.includes('Ontario Design System')),
 			);
 			expect(designSystemWarnings).toHaveLength(0);
-			warnSpy.mockRestore();
 		});
 	});
 

@@ -1,10 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
 
 global.MutationObserver = mutationObserverMock;
 
 describe('ontario-tag', () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
 	it('renders a non-dismissible tag', async () => {
 		const page = await render(`<ontario-tag element-id="tag-health" label="Health"></ontario-tag>`);
 
@@ -249,7 +253,6 @@ describe('ontario-tag', () => {
 
 			expect(warnSpy).toHaveBeenCalled();
 			expect(page.root?.shadowRoot?.querySelector('button')).toBeNull();
-			warnSpy.mockRestore();
 		});
 
 		it('should warn when selected is set together with dismissible', async () => {
@@ -258,7 +261,6 @@ describe('ontario-tag', () => {
 			await render(`<ontario-tag label="Category: Filter" selected dismissible></ontario-tag>`);
 
 			expect(warnSpy).toHaveBeenCalled();
-			warnSpy.mockRestore();
 		});
 
 		it('should not warn for a valid tag', async () => {
@@ -267,7 +269,6 @@ describe('ontario-tag', () => {
 			await render(`<ontario-tag label="Health" selected></ontario-tag>`);
 
 			expect(warnSpy).not.toHaveBeenCalled();
-			warnSpy.mockRestore();
 		});
 	});
 });
