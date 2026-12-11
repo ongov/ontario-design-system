@@ -4,7 +4,8 @@ import { TAG_SELECTORS } from './ontario-tag.selectors';
 test.describe('Ontario Tag', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto('/components/ontario-tag');
-		// Wait for the client bundles so the tags respond to interaction.
+		// The server HTML already has the `hydrated` class, and Next.js replaces each server-rendered component with its
+		// client one shortly after hydration, with no event to wait on. Wait for the page to settle before interacting.
 		await page.waitForLoadState('networkidle');
 	});
 

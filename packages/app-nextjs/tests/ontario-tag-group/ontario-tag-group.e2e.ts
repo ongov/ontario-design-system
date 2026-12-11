@@ -8,7 +8,8 @@ const getStatus = (page: Page, selector: string) => page.locator(selector).locat
 test.describe('Ontario Tag Group', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto('/components/ontario-tag-group');
-		// Wait for the client bundles so React handles tagDismissed and the group reacts to the removal.
+		// The server HTML already has the `hydrated` class, and Next.js replaces each server-rendered component with its
+		// client one shortly after hydration, with no event to wait on. Wait for the page to settle before interacting.
 		await page.waitForLoadState('networkidle');
 	});
 
