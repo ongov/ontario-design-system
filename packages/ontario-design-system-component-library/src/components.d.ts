@@ -3910,6 +3910,9 @@ export namespace Components {
     /**
      * Ontario Tag is a compact control used to filter content, show applied filters, and manage user-created labels.
      * A non-dismissible tag toggles between selected and unselected. A dismissible tag is always shown as selected and emits an event when activated, leaving removal up to the consuming application.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag/
      */
     interface OntarioTag {
         /**
@@ -5636,6 +5639,9 @@ declare global {
     /**
      * Ontario Tag is a compact control used to filter content, show applied filters, and manage user-created labels.
      * A non-dismissible tag toggles between selected and unselected. A dismissible tag is always shown as selected and emits an event when activated, leaving removal up to the consuming application.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag/
      */
     interface HTMLOntarioTagElement extends Components.OntarioTag, HTMLStencilElement {
         addEventListener<K extends keyof HTMLOntarioTagElementEventMap>(type: K, listener: (this: HTMLOntarioTagElement, ev: OntarioTagCustomEvent<HTMLOntarioTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -9908,6 +9914,9 @@ declare namespace LocalJSX {
     /**
      * Ontario Tag is a compact control used to filter content, show applied filters, and manage user-created labels.
      * A non-dismissible tag toggles between selected and unselected. A dismissible tag is always shown as selected and emits an event when activated, leaving removal up to the consuming application.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag/
      */
     interface OntarioTag {
         /**
@@ -10766,6 +10775,9 @@ declare module "@stencil/core" {
             /**
              * Ontario Tag is a compact control used to filter content, show applied filters, and manage user-created labels.
              * A non-dismissible tag toggles between selected and unselected. A dismissible tag is always shown as selected and emits an event when activated, leaving removal up to the consuming application.
+             * For component guidance, see:
+             * - https://designsystem.ontario.ca/components/detail/tags.html
+             * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag/
              */
             "ontario-tag": LocalJSX.OntarioTag & JSXBase.HTMLAttributes<HTMLOntarioTagElement>;
             /**

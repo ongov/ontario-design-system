@@ -173,6 +173,11 @@ Ontario Tag is a compact control used to filter content, show applied filters, a
 
 A non-dismissible tag toggles between selected and unselected. A dismissible tag is always shown as selected and emits an event when activated, leaving removal up to the consuming application.
 
+For component guidance, see:
+
+- https://designsystem.ontario.ca/components/detail/tags.html
+- https://designsystem.ontario.ca/developer-docs/components/ontario-tag/
+
 ## Properties
 
 | Property        | Attribute         | Description                                                                                                                                                                                                                                                                                                                       | Type                        | Default     |
