@@ -513,6 +513,8 @@ export class OntarioCheckbox implements Checkbox {
 		const error = !!this.errorMessage;
 		// The error styling clears once checked, even if the errorMessage prop is still set.
 		const showErrorStyling = error && !this.checked;
+		const errorId = `${this.getId()}-field-error`;
+		const ariaDescribedBy = [this.hintTextId, error ? errorId : undefined].filter(Boolean).join(' ');
 		return (
 			<div class={showErrorStyling ? 'ontario-input--error' : ''}>
 				{this.internalHintText && (
@@ -522,7 +524,7 @@ export class OntarioCheckbox implements Checkbox {
 						ref={(el) => (this.hintTextRef = el)}
 					></ontario-hint-text>
 				)}
-				<ErrorMessage message={this.errorMessage} error={error} />
+				<ErrorMessage message={this.errorMessage} error={error} id={errorId} />
 				<div class="ontario-checkbox">
 					<div class="ontario-checkbox__item">
 						<Input
@@ -533,7 +535,8 @@ export class OntarioCheckbox implements Checkbox {
 							value={this.value}
 							required={!!this.required}
 							checked={!!this.checked}
-							ariaDescribedBy={this.hintTextId ?? undefined}
+							aria-invalid={showErrorStyling ? 'true' : undefined}
+							ariaDescribedBy={ariaDescribedBy || undefined}
 							ref={(el) => (this.inputRef = el)}
 							onChange={(e) => this.handleEvent(e, EventType.Change)}
 							onBlur={(e) => this.handleEvent(e, EventType.Blur)}

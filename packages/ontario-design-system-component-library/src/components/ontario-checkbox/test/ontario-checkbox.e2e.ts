@@ -307,4 +307,117 @@ test.describe('ontario-checkbox - accessibility', () => {
 		// Re-enable once DS-2845 gives the shared icons an accessible name or makes them decorative.
 		await expectNoAxeViolations(page, 'ontario-checkbox', ['svg-img-alt']);
 	});
+
+	test('associates the error message with the checkbox when required and unchecked', async ({ page }) => {
+		await page.setContent(`
+			<ontario-checkbox
+				element-id="terms"
+				label="I have read and agree to the Terms and Conditions"
+				name="terms"
+				value="agreed"
+				required
+			></ontario-checkbox>
+		`);
+		await page.waitForChanges();
+
+		const host = page.locator('ontario-checkbox').first();
+		const checkboxInput = host.locator('input[type="checkbox"]');
+		const errorMessage = host.locator('.ontario-error-messaging__content');
+
+		await expect(errorMessage).toHaveId('terms-field-error');
+		await expect(checkboxInput).toHaveAttribute('aria-invalid', 'true');
+		await expect(checkboxInput).toHaveAttribute('aria-describedby', 'terms-field-error');
+		await expect(checkboxInput).toHaveAccessibleDescription('You must select this checkbox to continue.');
+
+		await host.locator('.ontario-checkbox__label').click();
+		await page.waitForChanges();
+
+		await expect(checkboxInput).not.toHaveAttribute('aria-invalid');
+		await expect(checkboxInput).not.toHaveAttribute('aria-describedby');
+	});
+
+	test('reports the hint expander expanded state on its button', async ({ page }) => {
+		await page.setContent(`
+			<ontario-checkbox
+				element-id="terms"
+				label="I have read and agree to the Terms and Conditions"
+				name="terms"
+				value="agreed"
+				hint-expander='{"hint": "Additional context here", "content": "Example hint expander content for the checkbox"}'
+			></ontario-checkbox>
+		`);
+		await page.waitForChanges();
+
+		const hintExpander = page.locator('ontario-checkbox ontario-hint-expander');
+		const hintExpanderButton = hintExpander.locator('button');
+		const hintExpanderContainer = hintExpander.locator('.ontario-hint-expander__container');
+		const hintExpanderContent = hintExpander.locator('[data-toggle="ontario-expander-content"]');
+
+		await expect(hintExpanderButton).toHaveAttribute('aria-expanded', 'false');
+		await expect(hintExpanderContent).toHaveAttribute('aria-hidden', 'true');
+
+		await hintExpanderButton.click();
+		await page.waitForChanges();
+
+		await expect(hintExpanderButton).toHaveAttribute('aria-expanded', 'true');
+		await expect(hintExpanderContainer).not.toHaveAttribute('aria-expanded');
+		await expect(hintExpanderContent).toHaveAttribute('aria-hidden', 'false');
+		await expectNoAxeViolations(page, 'ontario-checkbox');
+
+		await hintExpanderButton.click();
+		await page.waitForChanges();
+
+		await expect(hintExpanderButton).toHaveAttribute('aria-expanded', 'false');
+		await expect(hintExpanderContainer).not.toHaveAttribute('aria-expanded');
+		await expect(hintExpanderContent).toHaveAttribute('aria-hidden', 'true');
+	});
+});
+
+test.describe('ontario-checkbox - vertical spacing', () => {
+	const viewports = [
+		{ name: 'desktop', width: 1280, height: 800 },
+		{ name: 'mobile', width: 375, height: 800 },
+	];
+
+	const variants = [
+		{ name: 'default', attributes: '' },
+		{
+			name: 'hint expander',
+			attributes: `hint-expander='{"hint": "Additional context here", "content": "Example hint expander content for the checkbox"}'`,
+		},
+		{ name: 'error', attributes: 'required' },
+	];
+
+	for (const viewport of viewports) {
+		for (const variant of variants) {
+			test(`has 40px between consecutive checkboxes - ${variant.name} - ${viewport.name}`, async ({ page }) => {
+				await page.setViewportSize({ width: viewport.width, height: viewport.height });
+				await page.setContent(`
+					<ontario-checkbox
+						element-id="terms"
+						label="I have read and agree to the Terms and Conditions"
+						name="terms"
+						value="agreed"
+						${variant.attributes}
+					></ontario-checkbox>
+					<ontario-checkbox
+						element-id="newsletter"
+						label="Subscribe to our newsletter"
+						name="newsletter"
+						value="subscribed"
+						${variant.attributes}
+					></ontario-checkbox>
+				`);
+				await page.waitForChanges();
+
+				const gap = await page
+					.locator('ontario-checkbox')
+					.evaluateAll(([first, second]) =>
+						Math.round(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom),
+					);
+
+				expect(gap).toBe(40);
+			});
+		}
+	}
 });

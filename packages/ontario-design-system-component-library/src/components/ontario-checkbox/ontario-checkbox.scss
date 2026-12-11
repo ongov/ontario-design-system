@@ -1,4 +1,5 @@
 @use 'pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/global.variables' as globalVariables;
+@use 'pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/spacing.variables' as spacing;
 @use 'pkg:@ongov/ontario-design-system-global-styles/styles/scss/4-elements/global.elements';
 @use 'pkg:@ongov/ontario-design-system-global-styles/styles/scss/7-overrides/visibility.overrides';
 
@@ -6,8 +7,17 @@
 @use '../../styles/checkbox.scss';
 @forward '../../utils/components/error-message/error-message';
 
+:host {
+	display: block;
+}
+
 .ontario-checkbox {
+	margin-bottom: spacing.$spacing-7;
 	max-width: globalVariables.$standard-width;
+}
+
+.ontario-error-messaging:first-child {
+	margin-top: spacing.$spacing-0;
 }
 
 @include checkbox.checkbox-states('ontario-checkbox');
