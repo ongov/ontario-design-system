@@ -1,3 +1,41 @@
+# 10.0.0-beta.2 (2026-12-11)
+
+### Bug Fixes
+
+- **app-angular:** add in-page-navigation link to home page component list db2dcf0
+- **app-angular:** run install and library build before updating snapshots in docker 048a2c9
+- **checkbox:** add 40px spacing between consecutive standalone checkboxes a2d5a6c
+- **checkbox:** associate the error message with the checkbox input c0db265
+- **checkbox:** set aria-invalid directly and restore the shared input type bd78b2d
+- **component-library:** fall back to html lang when no language is set 0964494
+- **design-tokens:** emit Figma/Tailwind/downstream exports under dist c9e528b
+- **global-styles:** source shipped tokens partial from frozen snapshot 3524b5e
+- **hint-expander:** read the toggle button from currentTarget a1fb164
+- **hint-expander:** set aria-expanded on the toggle button 391adbb
+- **input:** render aria-invalid as a valid true value 05e85e2
+- repair broken pnpm-lock.yaml vitest resolution 4a89946
+- **tokens:** restore cwd after primitive platform tests, document primitive exports 44d499b
+
+### Features
+
+- **app-angular:** add component pages and routes for every component 19f0a2c
+- **app-angular:** add language-sync page for header and footer language checks 3247a7c
+- **app-angular:** add ontario-button VRT and E2E tests 0a3c449
+- **app-angular:** add Playwright setup for the component pages 7e41b2c
+- **app-angular:** add translated content to language-sync page f0841e2
+- **app-angular:** serve component pages as the app routes 617ac12
+- **design-tokens:** add CI guardrails for primitive token builds 6f81737
+- **design-tokens:** enforce closed token-type vocabulary at build time 8dc7edc
+- **tokens:** add explicit type field to non-colour primitive tokens 6287639
+- **tokens:** add Figma and downstream/Tailwind JSON exports for primitives a899d65
+- **tokens:** add radius-500 and radius-600 primitives 68a0488
+- **tokens:** add type "color" to colour primitive tokens 48ce038
+- **tokens:** author non-colour primitive tokens aa22fe0
+- **tokens:** configure Style Dictionary primitive output under CSS layers 1b1ca14
+- **tokens:** convert primitive platform config to TypeScript 296f775
+- **tokens:** convert primitive tier scripts to TypeScript 356c99d
+- **tokens:** establish primitive layer structure, tooling, and colour primitives 31033b1
+
 # 10.0.0-beta.1 (2026-11-27)
 
 - **@ongov/ontario-design-system-component-library, @ongov/ontario-design-system-global-styles:** fix(global-styles)!: remove exports wildcards causing ambiguous pkg: resolution bd27dad
