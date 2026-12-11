@@ -3956,6 +3956,9 @@ export namespace Components {
     /**
      * Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives the set an accessible name and an optional heading with a count, announces when a tag is removed, and keeps keyboard focus in a sensible place after a removal.
      * The group never removes a tag itself: the consumer removes the tag in response to its `tagDismissed` event, and the group reacts to the change in its slot.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag-group/
      */
     interface OntarioTagGroup {
         /**
@@ -5698,6 +5701,9 @@ declare global {
     /**
      * Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives the set an accessible name and an optional heading with a count, announces when a tag is removed, and keeps keyboard focus in a sensible place after a removal.
      * The group never removes a tag itself: the consumer removes the tag in response to its `tagDismissed` event, and the group reacts to the change in its slot.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag-group/
      */
     interface HTMLOntarioTagGroupElement extends Components.OntarioTagGroup, HTMLStencilElement {
     }
@@ -10011,6 +10017,9 @@ declare namespace LocalJSX {
     /**
      * Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives the set an accessible name and an optional heading with a count, announces when a tag is removed, and keeps keyboard focus in a sensible place after a removal.
      * The group never removes a tag itself: the consumer removes the tag in response to its `tagDismissed` event, and the group reacts to the change in its slot.
+     * For component guidance, see:
+     * - https://designsystem.ontario.ca/components/detail/tags.html
+     * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag-group/
      */
     interface OntarioTagGroup {
         /**
@@ -10869,6 +10878,9 @@ declare module "@stencil/core" {
             /**
              * Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives the set an accessible name and an optional heading with a count, announces when a tag is removed, and keeps keyboard focus in a sensible place after a removal.
              * The group never removes a tag itself: the consumer removes the tag in response to its `tagDismissed` event, and the group reacts to the change in its slot.
+             * For component guidance, see:
+             * - https://designsystem.ontario.ca/components/detail/tags.html
+             * - https://designsystem.ontario.ca/developer-docs/components/ontario-tag-group/
              */
             "ontario-tag-group": LocalJSX.OntarioTagGroup & JSXBase.HTMLAttributes<HTMLOntarioTagGroupElement>;
             /**

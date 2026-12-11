@@ -251,6 +251,11 @@ Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives
 
 The group never removes a tag itself: the consumer removes the tag in response to its `tagDismissed` event, and the group reacts to the change in its slot.
 
+For component guidance, see:
+
+- https://designsystem.ontario.ca/components/detail/tags.html
+- https://designsystem.ontario.ca/developer-docs/components/ontario-tag-group/
+
 ## Properties
 
 | Property       | Attribute       | Description                                                                                                                                                                                                   | Type                          | Default     |
