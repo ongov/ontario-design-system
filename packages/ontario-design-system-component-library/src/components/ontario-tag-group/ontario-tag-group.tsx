@@ -2,20 +2,16 @@ import { Component, Prop, Element, State, Listen, Watch, h } from '@stencil/core
 import { v4 as uuid } from 'uuid';
 
 import { TagDismissedDetail } from '../ontario-tag/tag.interface';
+import { DISMISS_EXPIRY_MS, tagGroupHeadingLevelDefinitions, TagGroupHeadingLevel } from './ontario-tag-group.types';
 
 import { Language } from '../../utils/common/language-types';
-import { HeadingLevel, Hint } from '../../utils/common/common.interface';
+import { Hint } from '../../utils/common/common.interface';
 import { constructHintTextObject } from '../../utils/components/hints/hints';
 import { validateLanguage, validateValueAgainstArray } from '../../utils/validation/validation-functions';
 import { ConsoleMessageClass } from '../../utils/console-message/console-message';
 import { HeaderLanguageToggleEventDetails } from '../../utils/events/common-events.interface';
 
 import translations from '../../translations/global.i18n.json';
-
-export type TagGroupHeadingLevel = Extract<HeadingLevel, 'h2' | 'h3' | 'h4'>;
-
-// How long a dismissed tag is remembered while waiting for the consumer to remove it.
-const DISMISS_EXPIRY_MS = 1000;
 
 /**
  * Ontario Tag Group holds a set of `ontario-tag` elements. It lays them out, gives the set an accessible name and an optional heading with a count, announces when a tag is removed, and keeps keyboard focus in a sensible place after a removal.
@@ -171,9 +167,7 @@ export class OntarioTagGroup {
 	 */
 	@Watch('headingLevel')
 	validateHeadingLevel() {
-		const allowedValues: TagGroupHeadingLevel[] = ['h2', 'h3', 'h4'];
-
-		if (!validateValueAgainstArray(this.headingLevel, allowedValues)) {
+		if (!validateValueAgainstArray(this.headingLevel, tagGroupHeadingLevelDefinitions)) {
 			const message = new ConsoleMessageClass();
 			message
 				.addDesignSystemTag()
@@ -181,7 +175,7 @@ export class OntarioTagGroup {
 				.addRegularText('on')
 				.addMonospaceText(' <ontario-tag-group> ')
 				.addRegularText('was set to an invalid value; only ')
-				.addMonospaceText(allowedValues.join(', '))
+				.addMonospaceText([...tagGroupHeadingLevelDefinitions].join(', '))
 				.addRegularText(' are supported. The default value ')
 				.addMonospaceText('h3')
 				.addRegularText(' is assumed.')
