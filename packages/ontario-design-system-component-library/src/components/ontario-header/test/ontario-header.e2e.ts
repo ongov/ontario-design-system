@@ -6,6 +6,31 @@ import {
 	OntarioColourAccentIconColoursWhite,
 } from '@ongov/ontario-design-system-design-tokens/tokens';
 
+const smallBreakpoint = 640;
+const desktopBreakpoint = 1168;
+const mobileViewportWidth = 400;
+const tabletViewportWidth = 800;
+const desktopViewportWidth = 1280;
+const viewportHeight = 900;
+const menuIconViewportWidths = [
+	mobileViewportWidth,
+	tabletViewportWidth,
+	desktopBreakpoint - 1,
+	desktopBreakpoint,
+	desktopBreakpoint + 1,
+	desktopViewportWidth,
+];
+const searchIconViewportWidths = [
+	mobileViewportWidth,
+	smallBreakpoint - 1,
+	smallBreakpoint,
+	tabletViewportWidth,
+	desktopBreakpoint - 1,
+	desktopBreakpoint,
+	desktopBreakpoint + 1,
+	desktopViewportWidth,
+];
+
 const menuItemsJson = JSON.stringify([
 	{ title: 'Item 1', href: '/item-1' },
 	{ title: 'Item 2', href: '/item-2' },
@@ -42,7 +67,7 @@ test.describe('ontario-header - ontario type', () => {
 	});
 
 	test('search submit icon changes fill on hover and focus', async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 900 });
+		await page.setViewportSize({ width: desktopViewportWidth, height: viewportHeight });
 
 		const searchButton = host.locator('#ontario-search-submit');
 		const iconPath = searchButton.locator('svg path');
@@ -84,8 +109,8 @@ test.describe('ontario-header - ontario type', () => {
 	});
 
 	test('uses supported search icon sizes across responsive boundaries', async ({ page }) => {
-		for (const width of [400, 639, 640, 800, 1167, 1168, 1169, 1280]) {
-			await page.setViewportSize({ width, height: 900 });
+		for (const width of searchIconViewportWidths) {
+			await page.setViewportSize({ width, height: viewportHeight });
 			await page.waitForChanges();
 			const searchToggle = host.locator('#ontario-header-search-toggler');
 			const submitIcon = host.locator('#ontario-search-submit ontario-icon-search svg');
@@ -101,7 +126,7 @@ test.describe('ontario-header - ontario type', () => {
 
 			await expect(submitIcon).toBeVisible();
 			const submitBounds = await submitIcon.boundingBox();
-			expect(submitBounds!.width).toBeCloseTo(width < 1168 ? 32 : 24);
+			expect(submitBounds!.width).toBeCloseTo(width < desktopBreakpoint ? 32 : 24);
 			if (await searchToggle.isHidden()) {
 				const closeButton = host.locator('#ontario-header-search-close');
 				if (await closeButton.isVisible()) {
@@ -151,10 +176,10 @@ test.describe('ontario-header - responsive menu icons', () => {
 				element.type = headerType;
 			}, type);
 			await page.waitForChanges();
-			for (const width of [400, 800, 1167, 1168, 1169, 1280]) {
-				await page.setViewportSize({ width, height: 900 });
+			for (const width of menuIconViewportWidths) {
+				await page.setViewportSize({ width, height: viewportHeight });
 				await page.waitForChanges();
-				if (type === 'ontario' && width >= 1168) continue;
+				if (type === 'ontario' && width >= desktopBreakpoint) continue;
 				const id = type === 'ontario' ? 'ontario-header-menu-toggler' : 'ontario-application-header-menu-toggler';
 				const button = host.locator(`#${id}`);
 				const menuSvg = button.locator('ontario-icon-menu svg');
@@ -184,7 +209,7 @@ test.describe('ontario-header - responsive menu icons', () => {
 
 test.describe('ontario-header - ontario type with sign-in menu items', () => {
 	test('desktop arrows rotate on the icon host without changing standalone icons', async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 900 });
+		await page.setViewportSize({ width: desktopViewportWidth, height: viewportHeight });
 		await page.setContent(`
 			<ontario-header
 				type="ontario"
