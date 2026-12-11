@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
+import { DISMISS_EXPIRY_MS } from '../ontario-tag-group.types';
 
 global.MutationObserver = mutationObserverMock;
 
@@ -37,6 +38,7 @@ const dismissAndRemove = async (page: Awaited<ReturnType<typeof render>>, tag: H
 describe('ontario-tag-group', () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
+		vi.useRealTimers();
 	});
 
 	it('renders a group with a heading and a count', async () => {
@@ -398,8 +400,10 @@ describe('ontario-tag-group', () => {
 
 			const [first, second] = getTags(page.root);
 			const focusSpy = vi.spyOn(second, 'setFocus');
+			vi.useFakeTimers();
 			(first.shadowRoot?.querySelector('button') as HTMLButtonElement).click();
-			await new Promise((resolve) => setTimeout(resolve, 1100));
+			vi.advanceTimersByTime(DISMISS_EXPIRY_MS + 100);
+			vi.useRealTimers();
 			first.remove();
 			fireSlotChange(page.root);
 			await page.waitForChanges();

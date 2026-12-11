@@ -2,6 +2,8 @@ import { expect, Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { test, E2EPage } from '@stencil/playwright';
 
+import { DISMISS_EXPIRY_MS } from '../ontario-tag-group.types';
+
 const expectNoAxeViolations = async (page: E2EPage, selector: string) => {
 	const results = await new AxeBuilder({ page }).include(selector).analyze();
 	expect(results.violations).toHaveLength(0);
@@ -106,7 +108,7 @@ test.describe('ontario-tag-group - count and removal', () => {
 	});
 
 	test('follows a removal that happens after a short delay', async ({ page }) => {
-		await page.setContent(appliedFilters + removeOnDismiss(500));
+		await page.setContent(appliedFilters + removeOnDismiss(DISMISS_EXPIRY_MS / 2));
 		await page.waitForChanges();
 
 		await dismissWithKeyboard(page, getRemoveButton(page, 'Category: Health'));
@@ -116,12 +118,12 @@ test.describe('ontario-tag-group - count and removal', () => {
 	});
 
 	test('does not move focus or announce when the removal comes after the one-second expiry', async ({ page }) => {
-		await page.setContent(appliedFilters + removeOnDismiss(1500));
+		await page.setContent(appliedFilters + removeOnDismiss(DISMISS_EXPIRY_MS * 1.5));
 		await page.waitForChanges();
 
 		const button = getRemoveButton(page, 'Category: Health');
 		await dismissWithKeyboard(page, button);
-		await expect(page.locator('ontario-tag')).toHaveCount(2, { timeout: 3000 });
+		await expect(page.locator('ontario-tag')).toHaveCount(2, { timeout: DISMISS_EXPIRY_MS * 3 });
 
 		await expect(getHeading(page)).toHaveText('Applied filters (2)');
 		await expect(getStatus(page)).toHaveText('');
