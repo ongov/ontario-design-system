@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render } from '@stencil/vitest';
 import { mutationObserverMock } from '../../../utils/tests/mutation-observer.mock';
-import { DISMISS_EXPIRY_MS } from '../ontario-tag-group.types';
+import { DISMISS_EXPIRY_MS, STATUS_EXPIRY_MS } from '../ontario-tag-group.types';
 
 global.MutationObserver = mutationObserverMock;
 
@@ -410,6 +410,28 @@ describe('ontario-tag-group', () => {
 
 			expect(getStatus(page.root).textContent).toBe('');
 			expect(focusSpy).not.toHaveBeenCalled();
+		});
+
+		it('should clear the announcement after a delay so a repeat is still announced', async () => {
+			const page = await render(appliedFilters);
+			// `waitForChanges` waits on animation frames, which run on the fake clock, so advance it alongside.
+			const flushChanges = async () => {
+				const changes = page.waitForChanges();
+				await vi.advanceTimersByTimeAsync(100);
+				await changes;
+			};
+
+			vi.useFakeTimers();
+			const [first] = getTags(page.root);
+			(first.shadowRoot?.querySelector('button') as HTMLButtonElement).click();
+			first.remove();
+			fireSlotChange(page.root);
+			await flushChanges();
+			expect(getStatus(page.root).textContent).toBe('Removed: Category: Health. 1 remaining.');
+
+			vi.advanceTimersByTime(STATUS_EXPIRY_MS);
+			await flushChanges();
+			expect(getStatus(page.root).textContent).toBe('');
 		});
 	});
 
