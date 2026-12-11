@@ -112,10 +112,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 	&:hover {
 		background-color: colours.$ontario-colour-link--hover;
 		color: colours.$ontario-colour-white;
-
-		svg {
-			fill: colours.$ontario-colour-white;
-		}
 	}
 
 	&:focus {
@@ -123,19 +119,11 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 		box-shadow: 0 0 0 globalVariables.$global-radius colours.$ontario-colour-focus;
 		background-color: colours.$ontario-colour-link--hover;
 		color: colours.$ontario-colour-white;
-
-		svg {
-			fill: colours.$ontario-colour-white;
-		}
 	}
 
 	&:active {
 		background-color: colours.$ontario-colour-link--active;
 		color: colours.$ontario-colour-white;
-
-		svg {
-			fill: colours.$ontario-colour-white;
-		}
 	}
 }
 
@@ -214,27 +202,25 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 		width: spacing.$spacing-5;
 		height: spacing.$spacing-5;
 
-		&--white {
-			svg {
-				fill: white;
-				color: white;
-			}
-
-			svg path {
-				stroke: white;
-			}
-		}
-
-		&--rotated {
-			svg {
-				transform: rotate(180deg);
-			}
-		}
-
 		@media screen and (max-width: breakpoints.$medium-breakpoint) {
 			width: spacing.$spacing-6;
 			height: spacing.$spacing-6;
 		}
+	}
+
+	&__dropdown-icon {
+		display: block;
+		position: relative;
+		left: 2px;
+		line-height: 0;
+
+		&--rotated {
+			transform: rotate(180deg);
+		}
+	}
+
+	&__search-submit ontario-icon-search {
+		line-height: 0;
 	}
 
 	.ontario-header-button--toggled-open {
@@ -274,13 +260,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 			padding: spacing.$spacing-1 spacing.$spacing-1 spacing.$spacing-1 spacing.$spacing-3 !important;
 			border: none !important;
 
-			svg {
-				margin-left: spacing.$spacing-1;
-				margin-right: spacing.$spacing-0 !important;
-				width: spacing.$spacing-5 !important;
-				height: spacing.$spacing-5 !important;
-			}
-
 			@include header-button-hover-focus;
 
 			&.ontario-header-button--with-outline {
@@ -294,18 +273,18 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 .ontario-header__menu-toggle {
 	padding: math.div(spacing.$spacing-3, 2) spacing.$spacing-4;
 
+	ontario-icon-menu,
+	ontario-icon-close {
+		position: relative;
+		left: -3px;
+	}
+
 	span {
 		display: flex;
 
 		@media screen and (max-width: breakpoints.$xsmall-breakpoint) {
 			display: none;
 		}
-	}
-
-	svg {
-		margin-right: globalFunctions.px-to-rem(6);
-		width: spacing.$spacing-6;
-		height: spacing.$spacing-6;
 	}
 
 	@media screen and (max-width: breakpoints.$xsmall-breakpoint) {
@@ -332,9 +311,10 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 	margin-left: spacing.$spacing-4;
 	border: none !important;
 
-	svg {
-		@media screen and (min-width: breakpoints.$small-breakpoint) {
-			margin-right: spacing.$spacing-1;
+	@media screen and (min-width: breakpoints.$small-breakpoint) and (max-width: breakpoints.$medium-breakpoint) {
+		ontario-icon-search {
+			position: relative;
+			left: -2px;
 		}
 	}
 
@@ -375,10 +355,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 		}
 	}
 
-	svg {
-		top: 0;
-	}
-
 	@media screen and (min-width: breakpoints.$small-breakpoint) {
 		flex-direction: row;
 		padding: spacing.$spacing-1 spacing.$spacing-2 spacing.$spacing-1 spacing.$spacing-4;
@@ -386,12 +362,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 
 		span {
 			top: 0;
-		}
-
-		svg {
-			position: relative;
-			width: spacing.$spacing-7;
-			height: spacing.$spacing-7;
 		}
 	}
 }
@@ -498,10 +468,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 			background-color: colours.$ontario-colour-link;
 			color: colours.$ontario-colour-white;
 
-			svg {
-				fill: colours.$ontario-colour-white;
-			}
-
 			@include search-button-interactive-states;
 		}
 	}
@@ -547,11 +513,6 @@ $ontario-header-z-index: zIndex.$ontario-z-index-above-high;
 	cursor: pointer;
 	padding-left: spacing.$spacing-3;
 	padding-right: spacing.$spacing-3;
-
-	svg {
-		fill: colours.$ontario-colour-black;
-		margin-right: spacing.$spacing-0;
-	}
 
 	@include search-button-interactive-states;
 }
