@@ -78,26 +78,28 @@ describe('ontario-tag-group', () => {
 	});
 
 	describe('heading', () => {
-		it('should default to an h3', async () => {
+		it('should default to an h5', async () => {
 			const page = await render(`<ontario-tag-group heading="Applied filters"></ontario-tag-group>`);
 
-			expect(getHeading(page.root)?.tagName).toBe('H3');
+			expect(getHeading(page.root)?.tagName).toBe('H5');
 		});
 
-		it('should render h4 when headingLevel is h4', async () => {
-			const page = await render(`<ontario-tag-group heading="Applied filters" heading-level="h4"></ontario-tag-group>`);
+		it.each(['h1', 'h6'])('should render %s when headingLevel is %s', async (level) => {
+			const page = await render(
+				`<ontario-tag-group heading="Applied filters" heading-level="${level}"></ontario-tag-group>`,
+			);
 
-			expect(getHeading(page.root)?.tagName).toBe('H4');
+			expect(getHeading(page.root)?.tagName).toBe(level.toUpperCase());
 		});
 
-		it('should warn and use h3 when headingLevel is invalid', async () => {
+		it('should warn and use h5 when headingLevel is invalid', async () => {
 			const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-			const page = await render(`<ontario-tag-group heading="Applied filters" heading-level="h6"></ontario-tag-group>`);
+			const page = await render(`<ontario-tag-group heading="Applied filters" heading-level="h7"></ontario-tag-group>`);
 
 			expect(warnSpy).toHaveBeenCalled();
-			expect((page.root as HTMLOntarioTagGroupElement).headingLevel).toBe('h3');
-			expect(getHeading(page.root)?.tagName).toBe('H3');
+			expect((page.root as HTMLOntarioTagGroupElement).headingLevel).toBe('h5');
+			expect(getHeading(page.root)?.tagName).toBe('H5');
 		});
 
 		it('should leave out the count when showCount is false', async () => {
