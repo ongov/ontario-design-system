@@ -213,7 +213,7 @@ Type: `Promise<void>`
 
 ### Depends on
 
-- [ontario-icon-close](../ontario-icon)
+- [ontario-icon-close](../ontario-icon/ontario-icon-close)
 
 ### Graph
 
