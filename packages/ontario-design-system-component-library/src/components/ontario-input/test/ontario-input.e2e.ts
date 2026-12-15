@@ -163,3 +163,27 @@
 // 		expect(changeEvent).toHaveReceivedEventTimes(1);
 // 	});
 // });
+
+import { expect } from '@playwright/test';
+import { test } from '@stencil/playwright';
+
+test.describe('ontario-input - hint text', () => {
+	test('points the native input aria-describedby at the hint text element', async ({ page }) => {
+		await page.setContent(`
+			<ontario-input
+				name="ontario-input"
+				element-id="ontario-input-id"
+				caption='{"captionText": "Ontario Input"}'
+				hint-text="Hint text for the input"
+			></ontario-input>
+		`);
+		await page.waitForChanges();
+
+		const hintTextId = await page
+			.locator('ontario-input ontario-hint-text')
+			.evaluate((hintText: HTMLOntarioHintTextElement) => hintText.getHintTextId());
+
+		expect(hintTextId).toBeTruthy();
+		await expect(page.locator('ontario-input input')).toHaveAttribute('aria-describedby', hintTextId!);
+	});
+});
