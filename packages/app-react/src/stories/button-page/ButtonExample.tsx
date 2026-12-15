@@ -5,7 +5,7 @@ import { OntarioButton } from '@ongov/ontario-design-system-component-library-re
 import CodeHighlighter from '../../components/code-highlighter';
 
 export default function ButtonExample() {
-	const primaryButtonCodeExample = `import { OntarioButton } from '@ongov/ontario-design-system-component-library-react'; \n\n<OntarioButton type="primary" label="Primary button" ariaLabelText="This is a clickable primary button"></OntarioButton>`;
+	const primaryButtonCodeExample = `import { OntarioButton } from '@ongov/ontario-design-system-component-library-react'; \n\n<OntarioButton type="primary" label="Primary button" accessibleLabel="This is a clickable primary button"></OntarioButton>`;
 	const secondaryButtonCodeExample = `import { OntarioButton } from '@ongov/ontario-design-system-component-library-react'; \n\n<OntarioButton type="secondary" elementId="secondary-button">Secondary button</OntarioButton>`;
 	const tertiaryButtonCodeExample = `import { OntarioButton } from '@ongov/ontario-design-system-component-library-react'; \n\n<OntarioButton type="tertiary" label="Tertiary button" onClick={onButtonClick}></OntarioButton>`;
 
@@ -32,7 +32,7 @@ export default function ButtonExample() {
 						onPointerLeaveCapture={() => {}}
 						type="primary"
 						label="Primary button"
-						ariaLabelText="This is a clickable primary button"
+						accessibleLabel="This is a clickable primary button"
 					></OntarioButton>
 
 					<p>With the following markup:</p>
