@@ -76,7 +76,7 @@ test.describe('ontario-badge', () => {
 	});
 
 	test('sets aria-label correctly', async ({ page }) => {
-		const host = await renderHost(page, `<ontario-badge label="Test" aria-label-text="Accessible"></ontario-badge>`);
+		const host = await renderHost(page, `<ontario-badge label="Test" accessible-label="Accessible"></ontario-badge>`);
 
 		await expect(host.locator('span')).toHaveAttribute('aria-label', 'Accessible');
 	});
@@ -98,7 +98,7 @@ test.describe('ontario-badge', () => {
 	});
 
 	test('handles empty aria-label', async ({ page }) => {
-		const host = await renderHost(page, `<ontario-badge label="Test" aria-label-text=""></ontario-badge>`);
+		const host = await renderHost(page, `<ontario-badge label="Test" accessible-label=""></ontario-badge>`);
 
 		await expect(host.locator('span')).toHaveAttribute('aria-label', '');
 	});
@@ -182,10 +182,25 @@ test.describe('ontario-badge', () => {
 	test('uses aria-label for screen readers', async ({ page }) => {
 		const host = await renderHost(
 			page,
-			`<ontario-badge label="Visible" aria-label-text="Screen reader text"></ontario-badge>`,
+			`<ontario-badge label="Visible" accessible-label="Screen reader text"></ontario-badge>`,
 		);
 
 		await expect(host.locator('span')).toHaveAttribute('aria-label', 'Screen reader text');
+	});
+
+	test('has no accessibility violations when accessible-label is set in the HTML', async ({ page }) => {
+		const host = await renderHost(
+			page,
+			`<ontario-badge label="In progress" accessible-label="This training is currently in progress."></ontario-badge>`,
+		);
+
+		const ariaAttributes = await host.evaluate((element) =>
+			Array.from(element.attributes)
+				.map((attribute) => attribute.name)
+				.filter((name) => name.startsWith('aria-')),
+		);
+		expect(ariaAttributes).toEqual([]);
+		await expectNoAxeViolations(page, 'ontario-badge');
 	});
 
 	test('falls back to visible text without aria-label', async ({ page }) => {
