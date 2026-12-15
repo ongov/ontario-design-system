@@ -374,6 +374,8 @@
 						<ontario-badge colour="lightTeal">Default light</ontario-badge>
 						<ontario-badge colour="black">Neutral</ontario-badge>
 						<ontario-badge colour="grey">Neutral light</ontario-badge>
+						<h3 class="ontario-h4">Badge with an accessible label</h3>
+						<ontario-badge accessible-label="This training is currently in progress.">In progress</ontario-badge>
 						<hr />
 					</div>
 
@@ -393,21 +395,30 @@
 					<ontario-form-container>
 						<h2 id="buttons">Buttons</h2>
 						<h3 class="ontario-h4">Primary button</h3>
-						<ontario-button aria-label-text="Primary Button" type="primary">Primary</ontario-button>
+						<ontario-button type="primary">Primary</ontario-button>
 						<h3 class="ontario-h4">Secondary button</h3>
-						<ontario-button aria-label-text="Secondary Button" htmlType="reset">Secondary</ontario-button>
+						<ontario-button htmlType="reset">Secondary</ontario-button>
 						<h3 class="ontario-h4">Tertiary button</h3>
-						<ontario-button aria-label-text="Tertiary Button" type="tertiary">Tertiary</ontario-button>
+						<ontario-button type="tertiary">Tertiary</ontario-button>
 
 						<h3 class="ontario-h4">Icon-only button (default slot, no label)</h3>
-						<ontario-button aria-label-text="Open map" type="primary">
+						<p>
+							There is no visible text, so <code>accessible-label</code> gives each button its accessible name. It is a
+							regular attribute (not an <code>aria-*</code> attribute), so accessibility scanners report no violations.
+						</p>
+						<ontario-button accessible-label="Open map" type="primary">
 							<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 						</ontario-button>
-						<ontario-button aria-label-text="Open map" type="secondary">
+						<ontario-button accessible-label="Open map" type="secondary">
 							<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 						</ontario-button>
-						<ontario-button aria-label-text="Open map" type="tertiary">
+						<ontario-button accessible-label="Open map" type="tertiary">
 							<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
+						</ontario-button>
+
+						<h3 class="ontario-h4">Icon-only link button (href, no label)</h3>
+						<ontario-button href="#buttons" accessible-label="Back to the top of the buttons section" type="secondary">
+							<ontario-icon-chevron-up colour="inherit" is-decorative="true"></ontario-icon-chevron-up>
 						</ontario-button>
 
 						<h3 class="ontario-h4">Button with leading icon</h3>
@@ -585,6 +596,17 @@
 								</ontario-card>
 								<ontario-card image="https://picsum.photos/300/150" label="Card Title 3"> </ontario-card>
 								<ontario-card header-colour="sky" image="https://picsum.photos/300/150" label="Card Title 4">
+								</ontario-card>
+							</ontario-card-collection>
+
+							<h3>Card with an accessible label</h3>
+							<ontario-card-collection cards-per-row="4">
+								<ontario-card
+									accessible-label="Read more about the card topic"
+									card-link="https://www.ontario.ca/"
+									description="Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum"
+									label="Card Title 1"
+								>
 								</ontario-card>
 							</ontario-card-collection>
 
