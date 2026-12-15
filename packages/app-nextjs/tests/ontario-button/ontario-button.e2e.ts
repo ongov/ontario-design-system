@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ariaAttributesOn, expectNoAxeViolations, serverRenderedOpeningTag } from '../axe-helpers';
 
 test.describe('Ontario Button', () => {
 	test.beforeEach(async ({ page }) => {
@@ -28,7 +29,7 @@ test.describe('Ontario Button', () => {
 	});
 
 	// Test for aria-attribute
-	test('should have the expected aria-label when `aria-label-text` prop is set', async ({ page }) => {
+	test('should have the expected aria-label when `accessibleLabel` prop is set', async ({ page }) => {
 		const primaryButton = await page.locator('#ontario-button-primary');
 		await expect(primaryButton.locator('button')).toHaveAttribute('aria-label', 'Click to perform primary action');
 	});
@@ -84,5 +85,56 @@ test.describe('Ontario Button', () => {
 			await page.click('#ontario-button-reset');
 			await expect(input).toHaveValue('');
 		});
+	});
+});
+
+// DS-3015: the accessible name is `accessible-label`, not an `aria-*` attribute, so axe has nothing to flag on the host.
+test.describe('Ontario Button - accessible label', () => {
+	const iconOnlyButtons = [
+		'#ontario-button-icon-only-primary',
+		'#ontario-button-icon-only-secondary',
+		'#ontario-button-icon-only-tertiary',
+	];
+
+	test.beforeEach(async ({ page }) => {
+		await page.goto('/components/ontario-button');
+		await page.waitForSelector('#ontario-button-icon-only-primary.hydrated');
+	});
+
+	for (const selector of iconOnlyButtons) {
+		test(`${selector} keeps its accessible name on the inner button`, async ({ page }) => {
+			await expect(page.locator(`${selector} button`)).toHaveAttribute('aria-label', 'Open map');
+		});
+
+		test(`${selector} has no aria-* attribute on the host`, async ({ page }) => {
+			expect(await ariaAttributesOn(page.locator(selector))).toEqual([]);
+		});
+	}
+
+	test('icon-only buttons are found by their accessible name', async ({ page }) => {
+		await expect(page.getByRole('button', { name: 'Open map' })).toHaveCount(iconOnlyButtons.length);
+	});
+
+	test('the icon-only link button is found by its accessible name', async ({ page }) => {
+		await expect(page.getByRole('link', { name: 'Back to the icon-only buttons' })).toBeVisible();
+		expect(await ariaAttributesOn(page.locator('#ontario-button-icon-only-link'))).toEqual([]);
+	});
+
+	test('has no axe violations on the buttons page', async ({ page }) => {
+		await expectNoAxeViolations(page, 'ontario-button');
+	});
+});
+
+// The raw server response is what a scanner sees before the components hydrate, so check it without running any script.
+test.describe('Ontario Button - accessible label in the server-rendered HTML', () => {
+	test('writes accessible-label (not an aria-* attribute) on the host', async ({ request }) => {
+		const hostTag = await serverRenderedOpeningTag(
+			request,
+			'/components/ontario-button',
+			'ontario-button-icon-only-primary',
+		);
+
+		expect(hostTag).toContain('accessible-label="Open map"');
+		expect(hostTag).not.toMatch(/\saria-/);
 	});
 });
