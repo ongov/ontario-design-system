@@ -52,9 +52,9 @@ export class OntarioTagGroup {
 	/**
 	 * The heading element, set by the consumer to keep the page outline correct.
 	 *
-	 * Accepts 'h2', 'h3' or 'h4'. Default is 'h3'.
+	 * Accepts 'h1' to 'h6'. Default is 'h5'.
 	 */
-	@Prop({ mutable: true }) headingLevel: TagGroupHeadingLevel = 'h3';
+	@Prop({ mutable: true }) headingLevel: TagGroupHeadingLevel = 'h5';
 
 	/**
 	 * Appends the number of tags to the heading, for example "(6)".
@@ -187,11 +187,11 @@ export class OntarioTagGroup {
 				.addRegularText('was set to an invalid value; only ')
 				.addMonospaceText([...tagGroupHeadingLevelDefinitions].join(', '))
 				.addRegularText(' are supported. The default value ')
-				.addMonospaceText('h3')
+				.addMonospaceText('h5')
 				.addRegularText(' is assumed.')
 				.printMessage();
 
-			this.headingLevel = 'h3';
+			this.headingLevel = 'h5';
 		}
 	}
 

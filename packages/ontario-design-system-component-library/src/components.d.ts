@@ -3974,8 +3974,8 @@ export namespace Components {
          */
         "heading"?: string;
         /**
-          * The heading element, set by the consumer to keep the page outline correct.  Accepts 'h2', 'h3' or 'h4'. Default is 'h3'.
-          * @default 'h3'
+          * The heading element, set by the consumer to keep the page outline correct.  Accepts 'h1' to 'h6'. Default is 'h5'.
+          * @default 'h5'
          */
         "headingLevel": TagGroupHeadingLevel;
         /**
@@ -10035,8 +10035,8 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
-          * The heading element, set by the consumer to keep the page outline correct.  Accepts 'h2', 'h3' or 'h4'. Default is 'h3'.
-          * @default 'h3'
+          * The heading element, set by the consumer to keep the page outline correct.  Accepts 'h1' to 'h6'. Default is 'h5'.
+          * @default 'h5'
          */
         "headingLevel"?: TagGroupHeadingLevel;
         /**
