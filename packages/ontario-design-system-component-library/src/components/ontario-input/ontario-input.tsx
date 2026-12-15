@@ -494,7 +494,7 @@ export class OntarioInput implements TextInput {
 				)}
 				<ErrorMessage message={this.errorMessage} error={error} />
 				<Input
-					aria-describedBy={this.hintTextId}
+					ariaDescribedBy={this.hintTextId}
 					className={this.getClass()}
 					id={this.getId()}
 					name={this.name}
