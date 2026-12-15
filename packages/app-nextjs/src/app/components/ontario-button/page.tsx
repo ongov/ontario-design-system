@@ -36,7 +36,7 @@ export default function OntarioButtonPage() {
 						id="ontario-button-primary"
 						type="primary"
 						label="Primary Button"
-						ariaLabelText="Click to perform primary action"
+						accessibleLabel="Click to perform primary action"
 					></OntarioButton>
 
 					<h3>Secondary</h3>
@@ -72,13 +72,21 @@ export default function OntarioButtonPage() {
 				<div>
 					<h2>Icon-only buttons</h2>
 
-					<OntarioButton id="ontario-button-icon-only-primary" type="primary" ariaLabelText="Open map">
+					<OntarioButton id="ontario-button-icon-only-primary" type="primary" accessibleLabel="Open map">
 						<OntarioIconMap colour="inherit" isDecorative={true} />
 					</OntarioButton>
-					<OntarioButton id="ontario-button-icon-only-secondary" type="secondary" ariaLabelText="Open map">
+					<OntarioButton id="ontario-button-icon-only-secondary" type="secondary" accessibleLabel="Open map">
 						<OntarioIconMap colour="inherit" isDecorative={true} />
 					</OntarioButton>
-					<OntarioButton id="ontario-button-icon-only-tertiary" type="tertiary" ariaLabelText="Open map">
+					<OntarioButton id="ontario-button-icon-only-tertiary" type="tertiary" accessibleLabel="Open map">
+						<OntarioIconMap colour="inherit" isDecorative={true} />
+					</OntarioButton>
+					<OntarioButton
+						id="ontario-button-icon-only-link"
+						type="secondary"
+						href="#ontario-button-icon-only-primary"
+						accessibleLabel="Back to the icon-only buttons"
+					>
 						<OntarioIconMap colour="inherit" isDecorative={true} />
 					</OntarioButton>
 				</div>
