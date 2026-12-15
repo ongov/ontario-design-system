@@ -25,9 +25,17 @@ export interface Accordion extends Base {
 	isOpen: boolean;
 
 	/**
-	 * Custom Aria Label text for the section.
+	 * Custom accessible label for the section.
 	 */
-	ariaLabelText: string;
+	accessibleLabel?: string;
+
+	/**
+	 * Custom accessible label for the section.
+	 *
+	 * @deprecated Use `accessibleLabel` instead. `ariaLabelText` is used as the accessible name only when `accessibleLabel` is not
+	 * set, and will be removed in the next major version.
+	 */
+	ariaLabelText?: string;
 }
 
 export enum AccordionChangeDetailReasons {

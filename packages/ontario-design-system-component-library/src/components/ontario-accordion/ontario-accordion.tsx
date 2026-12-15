@@ -156,7 +156,7 @@ export class OntarioAccordion {
 						content: prop?.content ?? '',
 						accordionContentType: (prop?.accordionContentType ?? 'string') as 'string' | 'html',
 						isOpen: Boolean(prop?.isOpen),
-						ariaLabelText: prop?.ariaLabelText,
+						accessibleLabel: prop?.accessibleLabel ?? prop?.ariaLabelText,
 					}))
 				: [];
 
@@ -371,7 +371,10 @@ export class OntarioAccordion {
 							class="ontario-accordion__button--expand-all"
 							onClick={() => this.toggleAll()}
 							aria-expanded={this.openAccordionIndexes.length === this.internalAccordionData.length ? 'true' : 'false'}
-							aria-label={this.internalExpandCollapseLabelDetails?.ariaLabelText}
+							aria-label={
+								this.internalExpandCollapseLabelDetails?.accessibleLabel ??
+								this.internalExpandCollapseLabelDetails?.ariaLabelText
+							}
 						>
 							<span class="ontario-accordion--expand-open-all">
 								{this.expandCollapseLabel === 'expand' ? (
@@ -403,7 +406,7 @@ export class OntarioAccordion {
 										data-toggle="ontario-collapse"
 										aria-controls={sectionId}
 										onClick={() => this.toggleAccordion(index)}
-										aria-label={accordion.ariaLabelText}
+										aria-label={accordion.accessibleLabel}
 									>
 										<span class="ontario-accordion__button-icon--close">
 											<ontario-icon-chevron-up colour="blue" aria-hidden="true"></ontario-icon-chevron-up>
