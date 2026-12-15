@@ -98,13 +98,13 @@ test.describe('ontario-button', () => {
 test.describe('ontario-button - icon variants (default state)', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setContent(`
-			<ontario-button type="primary" element-id="ontario-button-icon-only-primary" aria-label-text="Open map">
+			<ontario-button type="primary" element-id="ontario-button-icon-only-primary" accessible-label="Open map">
 				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 			</ontario-button>
-			<ontario-button type="secondary" element-id="ontario-button-icon-only-secondary" aria-label-text="Open map">
+			<ontario-button type="secondary" element-id="ontario-button-icon-only-secondary" accessible-label="Open map">
 				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 			</ontario-button>
-			<ontario-button type="tertiary" element-id="ontario-button-icon-only-tertiary" aria-label-text="Open map">
+			<ontario-button type="tertiary" element-id="ontario-button-icon-only-tertiary" accessible-label="Open map">
 				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 			</ontario-button>
 

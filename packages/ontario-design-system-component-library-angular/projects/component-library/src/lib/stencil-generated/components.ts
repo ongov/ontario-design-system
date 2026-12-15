@@ -117,14 +117,14 @@ export declare interface OntarioBackToTop extends Components.OntarioBackToTop {}
 
 
 @ProxyCmp({
-  inputs: ['ariaLabelText', 'colour', 'label']
+  inputs: ['accessibleLabel', 'ariaLabelText', 'colour', 'label']
 })
 @Component({
   selector: 'ontario-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelText', 'colour', 'label'],
+  inputs: ['accessibleLabel', 'ariaLabelText', 'colour', 'label'],
   standalone: false
 })
 export class OntarioBadge {
@@ -163,14 +163,14 @@ export declare interface OntarioBlockquote extends Components.OntarioBlockquote 
 
 
 @ProxyCmp({
-  inputs: ['ariaLabelText', 'elementId', 'href', 'htmlType', 'label', 'rel', 'target', 'type']
+  inputs: ['accessibleLabel', 'ariaLabelText', 'elementId', 'href', 'htmlType', 'label', 'rel', 'target', 'type']
 })
 @Component({
   selector: 'ontario-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelText', 'elementId', 'href', 'htmlType', 'label', 'rel', 'target', 'type'],
+  inputs: ['accessibleLabel', 'ariaLabelText', 'elementId', 'href', 'htmlType', 'label', 'rel', 'target', 'type'],
   standalone: false
 })
 export class OntarioButton {
@@ -209,14 +209,14 @@ export declare interface OntarioCallout extends Components.OntarioCallout {}
 
 
 @ProxyCmp({
-  inputs: ['ariaLabelText', 'cardLink', 'description', 'headerColour', 'headingLevel', 'horizontalImagePositionType', 'horizontalImageSizeType', 'image', 'imageAltText', 'label', 'layoutDirection']
+  inputs: ['accessibleLabel', 'ariaLabelText', 'cardLink', 'description', 'headerColour', 'headingLevel', 'horizontalImagePositionType', 'horizontalImageSizeType', 'image', 'imageAltText', 'label', 'layoutDirection']
 })
 @Component({
   selector: 'ontario-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelText', 'cardLink', 'description', 'headerColour', 'headingLevel', 'horizontalImagePositionType', 'horizontalImageSizeType', 'image', 'imageAltText', 'label', 'layoutDirection'],
+  inputs: ['accessibleLabel', 'ariaLabelText', 'cardLink', 'description', 'headerColour', 'headingLevel', 'horizontalImagePositionType', 'horizontalImageSizeType', 'image', 'imageAltText', 'label', 'layoutDirection'],
   standalone: false
 })
 export class OntarioCard {
