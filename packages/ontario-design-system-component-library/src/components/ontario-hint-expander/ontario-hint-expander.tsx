@@ -112,7 +112,7 @@ export class OntarioHintExpander implements HintExpander {
 	}
 
 	private onClick = (ev: Event) => {
-		const hintExpander = ev.target as HTMLButtonElement | null;
+		const hintExpander = ev.currentTarget as HTMLButtonElement | null;
 		const hintExpanderParent = hintExpander?.parentElement;
 
 		hintExpanderParent?.classList.toggle('ontario-expander--active');
@@ -122,8 +122,8 @@ export class OntarioHintExpander implements HintExpander {
 			? content.setAttribute('aria-hidden', 'false')
 			: content?.setAttribute('aria-hidden', 'true');
 		hintExpanderParent?.classList.contains('ontario-expander--active')
-			? hintExpanderParent?.setAttribute('aria-expanded', 'true')
-			: hintExpanderParent?.setAttribute('aria-expanded', 'false');
+			? hintExpander?.setAttribute('aria-expanded', 'true')
+			: hintExpander?.setAttribute('aria-expanded', 'false');
 
 		this.toggleExpanderEvent.emit(ev as MouseEvent);
 	};

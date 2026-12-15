@@ -1,6 +1,6 @@
 {
 	"name": "@ongov/ontario-design-system-component-library",
-	"version": "9.2.2",
+	"version": "10.0.0-beta.2",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/ongov/ontario-design-system",
@@ -71,6 +71,8 @@
 		"format": "prettier --write . --ignore-path ../../.prettierignore",
 		"generate": "stencil generate",
 		"generate:icons": "node src/components/ontario-icon/scripts/generate-icons.cjs",
+		"scan:hardcoded": "node scripts/scan-hardcoded-values.mjs",
+		"scan:hardcoded:check": "node scripts/scan-hardcoded-values.mjs --check",
 		"start": "stencil build --dev --watch --serve",
 		"build:test": "stencil build --dev --config stencil.config.test.ts",
 		"test": "pnpm run test:unit && pnpm run test:e2e",
