@@ -236,6 +236,7 @@ export const OntarioBadge: StencilReactComponent<OntarioBadgeElement, OntarioBad
     properties: {
         colour: 'colour',
         label: 'label',
+        accessibleLabel: 'accessible-label',
         ariaLabelText: 'aria-label-text'
     },
     hydrateModule: import('@ongov/ontario-design-system-component-library/hydrate') as Promise<HydrateModule>,
@@ -268,6 +269,7 @@ export const OntarioButton: StencilReactComponent<OntarioButtonElement, OntarioB
         target: 'target',
         rel: 'rel',
         label: 'label',
+        accessibleLabel: 'accessible-label',
         ariaLabelText: 'aria-label-text',
         elementId: 'element-id'
     },
@@ -307,6 +309,7 @@ export const OntarioCard: StencilReactComponent<OntarioCardElement, OntarioCardE
         headerColour: 'header-colour',
         horizontalImagePositionType: 'horizontal-image-position-type',
         horizontalImageSizeType: 'horizontal-image-size-type',
+        accessibleLabel: 'accessible-label',
         ariaLabelText: 'aria-label-text'
     },
     hydrateModule: import('@ongov/ontario-design-system-component-library/hydrate') as Promise<HydrateModule>,

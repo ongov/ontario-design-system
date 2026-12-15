@@ -147,6 +147,15 @@ export class OntarioCard {
 	 * This is optional.
 	 *
 	 */
+	@Prop() accessibleLabel?: string;
+
+	/**
+	 * Provides more context as to what the card interaction is doing.
+	 *
+	 * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility
+	 * scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only
+	 * when `accessibleLabel` is not set, and will be removed in the next major version.
+	 */
 	@Prop() ariaLabelText?: string;
 
 	@State() private cardState: CardState = {
@@ -331,6 +340,15 @@ export class OntarioCard {
 	}
 
 	/**
+	 * Returns the accessible name of the card links: `accessibleLabel`, then the deprecated `ariaLabelText`.
+	 *
+	 * @returns {string | undefined}
+	 */
+	private getAccessibleLabel(): string | undefined {
+		return this.accessibleLabel ?? this.ariaLabelText;
+	}
+
+	/**
 	 * Component life cycle hook.
 	 *
 	 * https://stenciljs.com/docs/component-lifecycle#connectedcallback
@@ -347,7 +365,7 @@ export class OntarioCard {
 			<li class={this.getCardClasses()}>
 				{this.image && (
 					<div class="ontario-card__image-container">
-						<a href={this.getHref()} aria-label={this.ariaLabelText} tabindex={-1}>
+						<a href={this.getHref()} aria-label={this.getAccessibleLabel()} tabindex={-1}>
 							<img class="ontario-card__image" alt={this.imageAltText} src={this.image} />
 						</a>
 					</div>
@@ -364,7 +382,7 @@ export class OntarioCard {
 					{h(
 						this.cardState.headingLevel, //tag
 						{ className: this.getCardHeadingClasses() }, //attributes
-						<a href={this.getHref()} aria-label={this.ariaLabelText}>
+						<a href={this.getHref()} aria-label={this.getAccessibleLabel()}>
 							{this.label}
 						</a>,
 					)}
