@@ -6,7 +6,7 @@
 
 :host {
 	display: block;
-	max-width: globalFunctions.px-to-rem(736);
+	max-width: typography.$ontario-max-width-large;
 }
 
 .ontario-tag-group:focus,
