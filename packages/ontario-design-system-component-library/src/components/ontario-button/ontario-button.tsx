@@ -4,7 +4,7 @@ import { Button } from './button.interface';
 import { ButtonType, ButtonTypes, HtmlType, HtmlTypes } from './ontario-button.types';
 
 import { validatePropExists, validateValueAgainstArray } from '../../utils/validation/validation-functions';
-import { ConsoleMessageClass } from '../../utils/console-message/console-message';
+import { printConflictingConfigWarning, printMissingPropWarning } from '../../utils/validation/component-message';
 import { printInvalidPropWarning } from '../../utils/validation/invalid-prop-warning';
 import { isServerSideRendering } from '../../utils/common/environment';
 
@@ -275,16 +275,11 @@ export class OntarioButton implements Button {
 	 */
 	validateAriaLabelText() {
 		if (validatePropExists(this.ariaLabelText ?? '')) {
-			const message = new ConsoleMessageClass();
-			message
-				.addDesignSystemTag()
-				.addMonospaceText(' aria-label-text ')
-				.addRegularText('for')
-				.addMonospaceText(' <ontario-button> ')
-				.addRegularText('was not provided. It is needed to give the button an accessible name when there is no')
-				.addMonospaceText(' label ')
-				.addRegularText('.')
-				.printMessage();
+			printMissingPropWarning({
+				propName: 'aria-label-text',
+				componentTag: '<ontario-button>',
+				consequence: 'It is needed to give the button an accessible name when there is no `label`.',
+			});
 		}
 	}
 
@@ -345,16 +340,11 @@ export class OntarioButton implements Button {
 			return;
 		}
 
-		const message = new ConsoleMessageClass();
-		message
-			.addDesignSystemTag()
-			.addMonospaceText(' htmlType ')
-			.addRegularText('on')
-			.addMonospaceText(' <ontario-button> ')
-			.addRegularText('is ignored when')
-			.addMonospaceText(' href ')
-			.addRegularText('is provided. The component renders as a native link instead.')
-			.printMessage();
+		printConflictingConfigWarning({
+			componentTag: '<ontario-button>',
+			propName: 'htmlType',
+			description: 'is ignored when `href` is provided. The component renders as a native link instead.',
+		});
 
 		this.hasWarnedLinkHtmlTypeConflict = true;
 	}
