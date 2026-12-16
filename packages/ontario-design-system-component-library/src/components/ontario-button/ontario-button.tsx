@@ -191,6 +191,22 @@ export class OntarioButton implements Button {
 	}
 
 	/**
+	 * Remove the `aria-label-text` attribute from the host once it has been read into the `ariaLabelText` prop.
+	 *
+	 * `aria-label-text` is not a valid ARIA attribute, so leaving it on the host makes accessibility scanners report a
+	 * critical `aria-valid-attr` violation. The accessible name is still applied to the inner button as `aria-label`.
+	 */
+	@Watch('ariaLabelText')
+	removeAriaLabelTextAttribute() {
+		if (!this.host?.hasAttribute('aria-label-text')) return;
+
+		// Removing the attribute makes Stencil reset the prop to `null`, so restore the value afterwards.
+		const value = this.ariaLabelText;
+		this.host.removeAttribute('aria-label-text');
+		this.ariaLabelText = value;
+	}
+
+	/**
 	 * Watch for changes to the `type` property for validation purposes.
 	 *
 	 * If the user input doesn't match one of the array values then `type` will be set to its default (`secondary`).
@@ -382,6 +398,7 @@ export class OntarioButton implements Button {
 		this.validateHtmlType();
 		this.validateType();
 		this.ariaLabelText = this.ariaLabelText ?? this.labelState;
+		this.removeAriaLabelTextAttribute();
 	}
 
 	componentWillRender() {
