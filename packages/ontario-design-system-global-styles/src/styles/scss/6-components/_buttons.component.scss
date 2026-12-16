@@ -18,6 +18,13 @@ ontario-button + ontario-button {
 	}
 }
 
+// `ontario-form-container` stacks its direct children, so the side-by-side spacing above would indent every
+// button after the first. Buttons wrapped in their own container are unaffected.
+ontario-form-container > ontario-button + ontario-button,
+ontario-form-container > form > ontario-button + ontario-button {
+	margin-inline-start: spacing.$spacing-0;
+}
+
 @media screen and (max-width: breakpoints.$small-breakpoint) {
 	ontario-button:has(+ ontario-button) {
 		display: block;

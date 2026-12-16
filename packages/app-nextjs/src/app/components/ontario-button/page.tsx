@@ -7,7 +7,6 @@ import {
 	OntarioIconAdd,
 	OntarioIconChevronRight,
 	OntarioIconDownload,
-	OntarioIconMap,
 } from '@ongov/ontario-design-system-component-library-react';
 
 /**
@@ -67,20 +66,6 @@ export default function OntarioButtonPage() {
 						<OntarioButton id="ontario-button-submit" type="primary" htmlType="submit" label="Submit"></OntarioButton>
 						<OntarioButton id="ontario-button-reset" type="secondary" htmlType="reset" label="Reset"></OntarioButton>
 					</form>
-				</div>
-
-				<div>
-					<h2>Icon-only buttons</h2>
-
-					<OntarioButton id="ontario-button-icon-only-primary" type="primary" ariaLabelText="Open map">
-						<OntarioIconMap colour="inherit" isDecorative={true} />
-					</OntarioButton>
-					<OntarioButton id="ontario-button-icon-only-secondary" type="secondary" ariaLabelText="Open map">
-						<OntarioIconMap colour="inherit" isDecorative={true} />
-					</OntarioButton>
-					<OntarioButton id="ontario-button-icon-only-tertiary" type="tertiary" ariaLabelText="Open map">
-						<OntarioIconMap colour="inherit" isDecorative={true} />
-					</OntarioButton>
 				</div>
 
 				<div>

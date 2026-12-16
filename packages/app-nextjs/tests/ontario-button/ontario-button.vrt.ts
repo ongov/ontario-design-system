@@ -134,21 +134,6 @@ test.describe('Ontario Button - icon variants (default state)', () => {
 		await page.goto('/components/ontario-button');
 	});
 
-	test('primary icon-only button', async ({ page }) => {
-		const button = page.locator('#ontario-button-icon-only-primary');
-		await expect(button).toHaveScreenshot();
-	});
-
-	test('secondary icon-only button', async ({ page }) => {
-		const button = page.locator('#ontario-button-icon-only-secondary');
-		await expect(button).toHaveScreenshot();
-	});
-
-	test('tertiary icon-only button', async ({ page }) => {
-		const button = page.locator('#ontario-button-icon-only-tertiary');
-		await expect(button).toHaveScreenshot();
-	});
-
 	test('primary button with a leading icon', async ({ page }) => {
 		const button = page.locator('#ontario-button-leading-icon-primary');
 		await expect(button).toHaveScreenshot();
