@@ -75,7 +75,7 @@ Example of a bare-bones button component where the `label` for the button is pro
 
 <OntarioButton>Element Content</OntarioButton>
 
-Example of a button component, which includes the `label`, `elementId`, `htmlType`, `type` and `ariaLabelText` properties.
+Example of a button component, which includes the `label`, `elementId`, `htmlType`, `type` and `accessibleLabel` properties.
 
 ```mdx-code-block
 <Tabs
@@ -91,7 +91,7 @@ Example of a button component, which includes the `label`, `elementId`, `htmlTyp
 ```
 
 ```html
-<ontario-button aria-label-text="Example aria label text" element-id="button-id" html-type="button" type="tertiary">
+<ontario-button accessible-label="Example aria label text" element-id="button-id" html-type="button" type="tertiary">
 	Element Content
 </ontario-button>
 ```
@@ -102,7 +102,7 @@ Example of a button component, which includes the `label`, `elementId`, `htmlTyp
 ```
 
 ```tsx
-<OntarioButton ariaLabelText="Example aria label text" elementId="button-id" htmlType="button" type="tertiary">
+<OntarioButton accessibleLabel="Example aria label text" elementId="button-id" htmlType="button" type="tertiary">
 	Element Content
 </OntarioButton>
 ```
@@ -114,7 +114,7 @@ Example of a button component, which includes the `label`, `elementId`, `htmlTyp
 
 ```html
 <ontario-button
-	[ariaLabelText]="'Example aria label text'"
+	[accessibleLabel]="'Example aria label text'"
 	[elementId]="'button-id'"
 	[htmlType]="'button'"
 	[type]="'tertiary'"
@@ -128,7 +128,7 @@ Example of a button component, which includes the `label`, `elementId`, `htmlTyp
 </Tabs>
 ```
 
-<OntarioButton aria-label-text="Example aria label text" element-id="button-id" html-type="button" type="tertiary">
+<OntarioButton accessible-label="Example aria label text" element-id="button-id" html-type="button" type="tertiary">
 	Element Content
 </OntarioButton>
 
@@ -268,7 +268,7 @@ An example of how to pass in an `onclick` function to the button component.
 </Tabs>
 ```
 
-An example of a button with slotted SVG content. When no `label` is provided, the default slot is used to display the content. Because there is no visible text, pair it with `ariaLabelText` so the button has an accessible name.
+An example of a button with slotted SVG content. When no `label` is provided, the default slot is used to display the content. Because there is no visible text, pair it with `accessibleLabel` so the button has an accessible name.
 
 ```mdx-code-block
 <Tabs
@@ -284,7 +284,7 @@ An example of a button with slotted SVG content. When no `label` is provided, th
 ```
 
 ```html
-<ontario-button aria-label-text="Open map">
+<ontario-button accessible-label="Open map">
 	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
 	</svg>
@@ -297,7 +297,7 @@ An example of a button with slotted SVG content. When no `label` is provided, th
 ```
 
 ```tsx
-<OntarioButton ariaLabelText="Open map">
+<OntarioButton accessibleLabel="Open map">
 	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
 	</svg>
@@ -310,7 +310,7 @@ An example of a button with slotted SVG content. When no `label` is provided, th
 ```
 
 ```html
-<ontario-button [ariaLabelText]="'Open map'">
+<ontario-button [accessibleLabel]="'Open map'">
 	<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 		<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="currentColor" />
 	</svg>
@@ -326,7 +326,7 @@ An example of a button with slotted SVG content. When no `label` is provided, th
 
 Icons can be added alongside a `label` (or text content) using the `leading-icon` and `trailing-icon` named slots. Either slot can be used on its own, or both together; whichever side isn't used simply collapses its spacing automatically.
 
-Prefer an `ontario-icon-*` component (see [ontario-icon](../ontario-icon/readme.md)) with `colour="inherit"`, so the icon automatically tracks the button's current text colour — including hover/focus/active state changes — instead of needing a colour set per button `type`. Always mark icons as decorative with `isDecorative`/`is-decorative="true"` so they aren't announced twice by assistive technology (the button's accessible name already comes from `label`/text content or `ariaLabelText`).
+Prefer an `ontario-icon-*` component (see [ontario-icon](../ontario-icon/readme.md)) with `colour="inherit"`, so the icon automatically tracks the button's current text colour — including hover/focus/active state changes — instead of needing a colour set per button `type`. Always mark icons as decorative with `isDecorative`/`is-decorative="true"` so they aren't announced twice by assistive technology (the button's accessible name already comes from `label`/text content or `accessibleLabel`).
 
 ```mdx-code-block
 <Tabs
@@ -405,10 +405,10 @@ A raw `<svg>`/`<img>` can also be slotted in directly (e.g. for a custom icon no
 
 #### Icon-only buttons
 
-An icon-only button (no visible label) is detected automatically when a default-slotted element (e.g. an `ontario-icon-*` component or an SVG) is provided without `label`/text content. Icon-only buttons render as a compact square, rather than the full-width rectangle used for labelled buttons. Always provide `ariaLabelText` in this mode, since there's no visible text to derive an accessible name from.
+An icon-only button (no visible label) is detected automatically when a default-slotted element (e.g. an `ontario-icon-*` component or an SVG) is provided without `label`/text content. Icon-only buttons render as a compact square, rather than the full-width rectangle used for labelled buttons. Always provide `accessibleLabel` in this mode, since there's no visible text to derive an accessible name from.
 
 ```html
-<ontario-button aria-label-text="Open map" type="primary">
+<ontario-button accessible-label="Open map" type="primary">
 	<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
 </ontario-button>
 ```
@@ -511,6 +511,32 @@ It is important to know when the proper use-case is for a button. Often, the rol
 
 It can be confusing and frustrating for users to expect a button to trigger an action, and then they are redirected to a new page.
 
+### Accessible label
+
+A button's accessible name comes from its `label` or text content. When there is no visible text, such as an icon-only button, set `accessibleLabel` (`accessible-label`) so assistive technology announces the purpose of the button.
+
+```html
+<ontario-button accessible-label="Open map">
+	<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
+</ontario-button>
+```
+
+The name is applied to the native `<button>` (or `<a>` when `href` is set) inside the component. The attribute on the host is not an ARIA attribute, so accessibility scanners report no violations.
+
+### Migrating from `aria-label-text`
+
+The `aria-label-text` attribute (`ariaLabelText` property) is deprecated in favour of `accessible-label` (`accessibleLabel` property), and will be removed in the next major version. Anything starting with `aria-` is treated as an official ARIA attribute, so accessibility scanners such as axe report the made-up `aria-label-text` attribute as a critical `aria-valid-attr` violation on the host element. Until it is removed, `aria-label-text` is still used as the accessible name when `accessible-label` is not set, and `accessible-label` takes precedence when both are set. Rename it to clear the violation.
+
+```html
+<!-- Before -->
+<ontario-button aria-label-text="Open map">…</ontario-button>
+
+<!-- After -->
+<ontario-button accessible-label="Open map">…</ontario-button>
+```
+
+In React and Angular, rename the `ariaLabelText` property to `accessibleLabel`.
+
 ## Technical Note: SSR (Server-Side Rendering) Considerations
 
 The Ontario Button component supports server-side rendering, with a few considerations:
@@ -561,29 +587,30 @@ slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatical
 
 Icon-only buttons (no visible label) are detected automatically when a default-slotted
 element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-`label`/text content. In this mode, always provide `ariaLabelText` so the button
+`label`/text content. In this mode, always provide `accessibleLabel` so the button
 remains accessible.
 
 ## Properties
 
-| Property        | Attribute         | Description                                                                                                                                                                                                                                                                          | Type                                                            | Default       |
-| --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- | ------------- |
-| `ariaLabelText` | `aria-label-text` | Provides more context as to what the button interaction is doing. This should only be used for accessibility purposes, if the button interaction requires more description than what the text provides. This is optional.                                                            | `string \| undefined`                                           | `undefined`   |
-| `elementId`     | `element-id`      | The unique identifier of the button. This is optional - if no ID is passed, one will be generated.                                                                                                                                                                                   | `string \| undefined`                                           | `undefined`   |
-| `href`          | `href`            | When provided, the component renders as a native anchor for navigation use cases. This takes precedence over `htmlType`, so form-submission behaviour is disabled in link mode.                                                                                                      | `string \| undefined`                                           | `undefined`   |
-| `htmlType`      | `html-type`       | The native HTML button type the button should use. If no `htmlType` is passed, it will default to `'button'`. This prop only affects the component when it renders as a native `<button>`. If `href` is provided, the component renders as a native `<a>` and `htmlType` is ignored. | `"button" \| "reset" \| "submit"`                               | `'button'`    |
-| `label`         | `label`           | Text to be displayed within the button. This will override the text provided through the host element textContent.                                                                                                                                                                   | `string \| undefined`                                           | `undefined`   |
-| `rel`           | `rel`             | Specifies the relationship of the linked document to the current document when `href` is provided. This prop has no effect unless the component is in link mode.                                                                                                                     | `string \| undefined`                                           | `undefined`   |
-| `target`        | `target`          | Specifies where to open the linked document when `href` is provided. This prop has no effect unless the component is in link mode.                                                                                                                                                   | `string \| undefined`                                           | `undefined`   |
-| `type`          | `type`            | The type of button to render. If no type is passed, it will default to 'secondary'.                                                                                                                                                                                                  | `"internalThemeDark" \| "primary" \| "secondary" \| "tertiary"` | `'secondary'` |
+| Property          | Attribute          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Type                                                            | Default       |
+| ----------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------- |
+| `accessibleLabel` | `accessible-label` | Provides more context as to what the button interaction is doing. This should only be used for accessibility purposes, if the button interaction requires more description than what the text provides. This is optional.                                                                                                                                                                                                                                       | `string \| undefined`                                           | `undefined`   |
+| `ariaLabelText`   | `aria-label-text`  | <span style="color:red">**[DEPRECATED]**</span> Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.<br/><br/>Provides more context as to what the button interaction is doing. | `string \| undefined`                                           | `undefined`   |
+| `elementId`       | `element-id`       | The unique identifier of the button. This is optional - if no ID is passed, one will be generated.                                                                                                                                                                                                                                                                                                                                                              | `string \| undefined`                                           | `undefined`   |
+| `href`            | `href`             | When provided, the component renders as a native anchor for navigation use cases. This takes precedence over `htmlType`, so form-submission behaviour is disabled in link mode.                                                                                                                                                                                                                                                                                 | `string \| undefined`                                           | `undefined`   |
+| `htmlType`        | `html-type`        | The native HTML button type the button should use. If no `htmlType` is passed, it will default to `'button'`. This prop only affects the component when it renders as a native `<button>`. If `href` is provided, the component renders as a native `<a>` and `htmlType` is ignored.                                                                                                                                                                            | `"button" \| "reset" \| "submit"`                               | `'button'`    |
+| `label`           | `label`            | Text to be displayed within the button. This will override the text provided through the host element textContent.                                                                                                                                                                                                                                                                                                                                              | `string \| undefined`                                           | `undefined`   |
+| `rel`             | `rel`              | Specifies the relationship of the linked document to the current document when `href` is provided. This prop has no effect unless the component is in link mode.                                                                                                                                                                                                                                                                                                | `string \| undefined`                                           | `undefined`   |
+| `target`          | `target`           | Specifies where to open the linked document when `href` is provided. This prop has no effect unless the component is in link mode.                                                                                                                                                                                                                                                                                                                              | `string \| undefined`                                           | `undefined`   |
+| `type`            | `type`             | The type of button to render. If no type is passed, it will default to 'secondary'.                                                                                                                                                                                                                                                                                                                                                                             | `"internalThemeDark" \| "primary" \| "secondary" \| "tertiary"` | `'secondary'` |
 
 ## Slots
 
-| Slot              | Description                                                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|                   | Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `ariaLabelText` when there is no visible text. |
-| `"leading-icon"`  | An icon displayed before the label.                                                                                                                            |
-| `"trailing-icon"` | An icon displayed after the label.                                                                                                                             |
+| Slot              | Description                                                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                   | Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `accessibleLabel` when there is no visible text. |
+| `"leading-icon"`  | An icon displayed before the label.                                                                                                                              |
+| `"trailing-icon"` | An icon displayed after the label.                                                                                                                               |
 
 ---
 

@@ -87,10 +87,10 @@ test.describe('ontario-card', () => {
 			await expect(host.getByRole('link', { name: label })).toHaveAttribute('href', cardLink);
 		});
 
-		test('uses aria-label-text as the accessible name of both links', async ({ page }) => {
+		test('uses accessible-label as the accessible name of both links', async ({ page }) => {
 			const host = await renderCard(
 				page,
-				`label="${label}" image="${image}" aria-label-text="Read more about the card topic"`,
+				`label="${label}" image="${image}" accessible-label="Read more about the card topic"`,
 			);
 
 			const links = host.locator('a');
@@ -98,6 +98,21 @@ test.describe('ontario-card', () => {
 			await expect(links.nth(0)).toHaveAttribute('aria-label', 'Read more about the card topic');
 			await expect(links.nth(1)).toHaveAttribute('aria-label', 'Read more about the card topic');
 			await expect(host.getByRole('link', { name: 'Read more about the card topic' })).toHaveCount(2);
+		});
+
+		test('has no axe violations when accessible-label is set in the HTML', async ({ page }) => {
+			const host = await renderCard(
+				page,
+				`label="${label}" image="${image}" accessible-label="Read more about the card topic"`,
+			);
+
+			const ariaAttributes = await host.evaluate((element) =>
+				Array.from(element.attributes)
+					.map((attribute) => attribute.name)
+					.filter((name) => name.startsWith('aria-')),
+			);
+			expect(ariaAttributes).toEqual([]);
+			await expectNoAxeViolations(page);
 		});
 	});
 
