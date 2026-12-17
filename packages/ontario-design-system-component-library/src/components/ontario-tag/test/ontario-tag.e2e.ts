@@ -151,6 +151,33 @@ test.describe('ontario-tag - text content', () => {
 	});
 });
 
+test.describe('ontario-tag - long label without spaces', () => {
+	test('wraps the label inside the tag and keeps the tag inside its container', async ({ page }) => {
+		const label = 'Supercalifragilisticexpialidocious'.repeat(3);
+		await page.setContent(`
+			<div id="container" style="display: flex; gap: 16px; width: 400px">
+				<ontario-tag label="Health"></ontario-tag>
+				<ontario-tag label="${label}" dismissible></ontario-tag>
+			</div>
+		`);
+		await page.waitForChanges();
+
+		const button = page.locator(`ontario-tag[label="${label}"]`).locator('button');
+		const sizes = await button.evaluate((element) => {
+			const labelElement = element.querySelector('.ontario-tag__label') as HTMLElement;
+			const container = document.getElementById('container') as HTMLElement;
+			return {
+				labelOverflows: labelElement.scrollWidth > labelElement.clientWidth,
+				buttonRight: element.getBoundingClientRect().right,
+				containerRight: container.getBoundingClientRect().right,
+			};
+		});
+
+		expect(sizes.labelOverflows).toBe(false);
+		expect(sizes.buttonRight).toBeLessThanOrEqual(sizes.containerRight);
+	});
+});
+
 test.describe('ontario-tag - keyboard order', () => {
 	test('each tag is its own Tab stop, in DOM order', async ({ page }) => {
 		await page.setContent(`
