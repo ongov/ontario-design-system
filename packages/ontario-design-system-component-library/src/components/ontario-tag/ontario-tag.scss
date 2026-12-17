@@ -94,6 +94,7 @@ $tag-selected-fill-active: #70b8ff;
 .ontario-tag__label {
 	flex: 1 1 auto;
 	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .ontario-tag__icon {
