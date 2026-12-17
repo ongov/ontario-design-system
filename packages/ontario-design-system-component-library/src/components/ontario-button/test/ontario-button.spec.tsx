@@ -91,7 +91,7 @@ it('should render a default button with the aria-label-text attribute being over
 `);
 });
 
-it('should render a default button with an id being explicity specified', async () => {
+it('should render a default button with an id being explicitly specified', async () => {
 	const page = await render(`<ontario-button element-id="DefaultButton">Element Content</ontario-button>`);
 	expect(page.root).toEqualHtml(`
 <ontario-button element-id="DefaultButton" class="hydrated">
