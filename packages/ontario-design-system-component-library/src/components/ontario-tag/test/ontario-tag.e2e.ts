@@ -155,7 +155,7 @@ test.describe('ontario-tag - long label without spaces', () => {
 	test('wraps the label inside the tag and keeps the tag inside its container', async ({ page }) => {
 		const label = 'Supercalifragilisticexpialidocious'.repeat(3);
 		await page.setContent(`
-			<div id="container" style="display: flex; gap: 16px; width: 400px">
+			<div id="container" style="display: flex; flex-wrap: wrap; gap: 16px; width: 400px">
 				<ontario-tag label="Health"></ontario-tag>
 				<ontario-tag label="${label}" dismissible></ontario-tag>
 			</div>
@@ -175,6 +175,12 @@ test.describe('ontario-tag - long label without spaces', () => {
 
 		expect(sizes.labelOverflows).toBe(false);
 		expect(sizes.buttonRight).toBeLessThanOrEqual(sizes.containerRight);
+
+		const shortLabel = page.locator('ontario-tag[label="Health"]').locator('.ontario-tag__label');
+		const shortLabelLines = await shortLabel.evaluate(
+			(element) => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight),
+		);
+		expect(Math.round(shortLabelLines)).toBe(1);
 	});
 });
 
