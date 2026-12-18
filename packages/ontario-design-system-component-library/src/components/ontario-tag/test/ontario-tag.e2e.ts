@@ -178,6 +178,28 @@ test.describe('ontario-tag - long label without spaces', () => {
 	});
 });
 
+test.describe('ontario-tag - parent with white-space: nowrap', () => {
+	test('wraps the label and keeps the tag inside its container', async ({ page }) => {
+		await page.setContent(`
+			<div id="container" style="width: 250px; white-space: nowrap">
+				<ontario-tag label="Region: Northern Ontario and remote communities" dismissible></ontario-tag>
+			</div>
+		`);
+		await page.waitForChanges();
+
+		const button = page.locator('ontario-tag').locator('button');
+		const sizes = await button.evaluate((element) => {
+			const container = document.getElementById('container') as HTMLElement;
+			return {
+				buttonRight: element.getBoundingClientRect().right,
+				containerRight: container.getBoundingClientRect().right,
+			};
+		});
+
+		expect(sizes.buttonRight).toBeLessThanOrEqual(sizes.containerRight);
+	});
+});
+
 test.describe('ontario-tag - keyboard order', () => {
 	test('each tag is its own Tab stop, in DOM order', async ({ page }) => {
 		await page.setContent(`
