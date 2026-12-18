@@ -369,6 +369,21 @@ test.describe('ontario-button - forms and keyboard', () => {
 
 		await expect(form).toHaveAttribute(submitCountAttribute, '1');
 	});
+
+	test('updates the accessible name when slotted text changes', async ({ page }) => {
+		const englishButtonLabel = 'English button label';
+		const frenchButtonLabel = 'French button label';
+		await page.setContent(`<ontario-button>${englishButtonLabel}</ontario-button>`);
+		await page.waitForChanges();
+
+		await expect(page.getByRole('button', { name: englishButtonLabel })).toBeVisible();
+
+		await page.locator('ontario-button').evaluate((host, label) => {
+			host.firstChild!.textContent = label;
+		}, frenchButtonLabel);
+
+		await expect(page.getByRole('button', { name: frenchButtonLabel })).toBeVisible();
+	});
 });
 
 /**
