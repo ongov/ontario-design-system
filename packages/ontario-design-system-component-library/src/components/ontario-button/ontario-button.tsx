@@ -172,6 +172,10 @@ export class OntarioButton implements Button {
 
 	private slotObserver?: MutationObserver;
 
+	private isAriaLabelTextDerived = false;
+
+	private isSettingDerivedAriaLabelText = false;
+
 	/*
 	 * Watch for changes to the `label` property for validation purposes.
 	 *
@@ -179,15 +183,38 @@ export class OntarioButton implements Button {
 	 */
 	@Watch('label')
 	private updateLabelContent() {
+		let nextLabelState: string;
 		if (isServerSideRendering()) {
 			// Ensure host and its textContent are defined and accessible (safe for SSR environments)
-			this.labelState = this.label ?? '';
+			nextLabelState = this.label ?? '';
 		} else {
-			this.labelState = this.label ?? this.getSlottedLabelText();
+			nextLabelState = this.label ?? this.getSlottedLabelText();
 		}
-		this.validateLabelContent(this.labelState);
+
+		if (nextLabelState !== this.labelState) {
+			this.labelState = nextLabelState;
+			this.validateLabelContent(this.labelState);
+			if (this.isAriaLabelTextDerived) {
+				this.setDerivedAriaLabelText();
+			}
+		}
+
 		// `isIconOnly` depends on `label`, so keep it in sync when `label` is set as a property (no DOM mutation).
 		this.syncSlotState();
+	}
+
+	@Watch('ariaLabelText')
+	trackAriaLabelTextSource() {
+		if (!this.isSettingDerivedAriaLabelText) {
+			this.isAriaLabelTextDerived = false;
+		}
+	}
+
+	private setDerivedAriaLabelText() {
+		this.isAriaLabelTextDerived = true;
+		this.isSettingDerivedAriaLabelText = true;
+		this.ariaLabelText = this.labelState;
+		this.isSettingDerivedAriaLabelText = false;
 	}
 
 	/**
@@ -385,6 +412,9 @@ export class OntarioButton implements Button {
 		this.updateLabelContent();
 		this.validateHtmlType();
 		this.validateType();
+		if (this.ariaLabelText == null) {
+			this.setDerivedAriaLabelText();
+		}
 	}
 
 	componentWillRender() {
@@ -394,7 +424,7 @@ export class OntarioButton implements Button {
 	connectedCallback() {
 		// Re-attach after the element has been moved/re-inserted, since `disconnectedCallback` stops observing.
 		if (this.slotObserver) {
-			this.syncSlotState();
+			this.updateLabelContent();
 			this.observeSlotChanges();
 		}
 	}
