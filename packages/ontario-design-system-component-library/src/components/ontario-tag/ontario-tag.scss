@@ -43,6 +43,7 @@ $tag-selected-fill-active: #70b8ff;
 	line-height: globalFunctions.px-to-rem(24);
 	letter-spacing: letterSpacing.$ontario-letter-spacing-small;
 	text-align: left;
+	white-space: normal;
 	cursor: pointer;
 
 	@media screen and (max-width: breakpoints.$small-breakpoint) {
