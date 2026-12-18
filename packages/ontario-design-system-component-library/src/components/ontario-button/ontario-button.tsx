@@ -347,6 +347,10 @@ export class OntarioButton implements Button {
 		return !!this.href;
 	}
 
+	private getAriaLabelText() {
+		return this.ariaLabelText ?? this.labelState;
+	}
+
 	private warnIgnoredHtmlTypeInLinkMode() {
 		if (this.hasWarnedLinkHtmlTypeConflict || !this.isLinkMode() || this.htmlTypeState === 'button') {
 			return;
@@ -367,7 +371,7 @@ export class OntarioButton implements Button {
 	}
 
 	private observeSlotChanges() {
-		this.slotObserver?.observe(this.host, { attributes: true, childList: true, subtree: true });
+		this.slotObserver?.observe(this.host, { attributes: true, characterData: true, childList: true, subtree: true });
 	}
 
 	public getId(): string {
@@ -381,7 +385,6 @@ export class OntarioButton implements Button {
 		this.updateLabelContent();
 		this.validateHtmlType();
 		this.validateType();
-		this.ariaLabelText = this.ariaLabelText ?? this.labelState;
 	}
 
 	componentWillRender() {
@@ -398,7 +401,7 @@ export class OntarioButton implements Button {
 
 	componentDidLoad() {
 		// Keep leading/trailing icon slot + icon-only state in sync with light DOM changes.
-		this.slotObserver = new MutationObserver(() => this.syncSlotState());
+		this.slotObserver = new MutationObserver(() => this.updateLabelContent());
 		this.observeSlotChanges();
 
 		// Shadow DOM prevents the internal button's type from interacting with the outer form natively.
@@ -452,7 +455,7 @@ export class OntarioButton implements Button {
 					target={this.target}
 					rel={this.rel}
 					class={this.getClass()}
-					aria-label={this.ariaLabelText}
+					aria-label={this.getAriaLabelText()}
 					id={this.getId()}
 				>
 					{content}
@@ -465,7 +468,7 @@ export class OntarioButton implements Button {
 				ref={(el) => (this.buttonRef = el as HTMLButtonElement)}
 				type={this.htmlTypeState}
 				class={this.getClass()}
-				aria-label={this.ariaLabelText}
+				aria-label={this.getAriaLabelText()}
 				id={this.getId()}
 			>
 				{content}
