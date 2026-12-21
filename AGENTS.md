@@ -13,7 +13,7 @@ Repo-level docs live in `documentation/`, automation scripts in `scripts/`, Dock
 
 ## Build, Test, and Development Commands
 
-Use Node `22.22.x` and `pnpm 10.2.x` as defined by `.nvmrc` and `package.json`.
+Use the Node version in `.nvmrc` and the pnpm version in the `packageManager` field of `package.json`.
 
 - `pnpm install`: install workspace dependencies.
 - `pnpm run build-libs`: build all Ontario Design System libraries.
