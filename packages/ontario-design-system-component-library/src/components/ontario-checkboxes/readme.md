@@ -722,6 +722,7 @@ Type: `Promise<FormControlError | null>`
 - [ontario-hint-text](../ontario-hint-text)
 - [ontario-error-message](../ontario-error-message)
 - [ontario-hint-expander](../ontario-hint-expander)
+- [ontario-icon-alert-error](../ontario-icon/ontario-icon-alert-error)
 
 ### Graph
 
