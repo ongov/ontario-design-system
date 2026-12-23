@@ -10,6 +10,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 
+// Imported for its side effect, to load Style Dictionary in the same order as build.mjs. That order
+// is what let a built-in transform replace ours and publish px.
+import '../scripts/lib/export-platforms.ts';
 import { primitiveTransforms } from '../scripts/lib/transforms.ts';
 import { primitivePlatformsConfig } from '../scripts/config/primitive.config.ts';
 
@@ -19,8 +22,7 @@ const originalCwd = process.cwd();
 // Style Dictionary resolves its `source` glob relative to process.cwd().
 beforeAll(() => {
 	process.chdir(packageRoot);
-	// Always (re-)register: `size/pxToRem` overrides a built-in Style Dictionary
-	// transform of the same name, matching build.mjs's unconditional registration.
+	// Register the custom unit transforms, as build.mjs does.
 	for (const transform of primitiveTransforms) {
 		StyleDictionary.registerTransform(transform);
 	}
