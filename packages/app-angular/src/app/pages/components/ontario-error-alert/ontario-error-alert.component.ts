@@ -1,27 +1,32 @@
 import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
+import { ComponentLibraryModule } from '@ongov/ontario-design-system-component-library-angular';
 
-type Field = 'name' | 'region' | 'contactMethod' | 'email';
+type Field = 'name' | 'region' | 'contactMethod' | 'date' | 'email';
 type FormErrors = Partial<Record<Field, string>>;
 
 @Component({
 	selector: 'app-error-alert',
-	templateUrl: './error-alert.component.html',
-	styleUrls: ['./error-alert.component.scss'],
-	standalone: false,
+	templateUrl: './ontario-error-alert.component.html',
+	styleUrls: ['./ontario-error-alert.component.scss'],
+	standalone: true,
+	imports: [ComponentLibraryModule],
 })
-export class ErrorAlertComponent {
+export class OntarioErrorAlertPageComponent {
 	constructor(private readonly changeDetector: ChangeDetectorRef) {}
 
 	@ViewChild('alert', { read: ElementRef }) alert?: ElementRef<HTMLOntarioErrorAlertElement>;
 	@ViewChild('name', { read: ElementRef }) name?: ElementRef<HTMLOntarioInputElement>;
 	@ViewChild('region', { read: ElementRef }) region?: ElementRef<HTMLOntarioDropdownListElement>;
 	@ViewChild('contact', { read: ElementRef }) contact?: ElementRef<HTMLOntarioRadioButtonsElement>;
+	@ViewChild('date', { read: ElementRef }) date?: ElementRef<HTMLOntarioDateInputElement>;
 	@ViewChild('nativeEmail', { read: ElementRef }) nativeEmail?: ElementRef<HTMLInputElement>;
 
 	errors: FormErrors = {};
 	result = '';
 	attempted = false;
 	announceNative = false;
+	showDate = true;
+	readonly skipInternalDateValidation = () => ({ dayInvalid: false, monthInvalid: false, yearInvalid: false });
 
 	regionOptions = [
 		{ value: 'north', label: 'Northern Ontario' },
@@ -41,6 +46,10 @@ export class ErrorAlertComponent {
 				return this.region?.nativeElement.value ? '' : 'Select a region.';
 			case 'contactMethod':
 				return this.contact?.nativeElement.value ? '' : 'Select how we should contact you.';
+			case 'date': {
+				const value = this.date?.nativeElement.value;
+				return value && Number(value.slice(0, 4)) >= 999 ? '' : 'Enter a complete, valid requested date.';
+			}
 			case 'email':
 				return this.nativeEmail?.nativeElement.validity.valid
 					? ''
@@ -66,6 +75,7 @@ export class ErrorAlertComponent {
 			name: this.validate('name'),
 			region: this.validate('region'),
 			contactMethod: this.validate('contactMethod'),
+			date: this.validate('date'),
 			email: this.validate('email'),
 		};
 		this.changeDetector.detectChanges();
@@ -74,7 +84,7 @@ export class ErrorAlertComponent {
 		await new Promise((resolve) => requestAnimationFrame(resolve));
 		await new Promise((resolve) => requestAnimationFrame(resolve));
 
-		const odsInvalid = !!(this.errors.name || this.errors.region || this.errors.contactMethod);
+		const odsInvalid = !!(this.errors.name || this.errors.region || this.errors.contactMethod || this.errors.date);
 		if (odsInvalid) return;
 
 		await this.alert?.nativeElement.hide();
@@ -96,6 +106,9 @@ export class ErrorAlertComponent {
 		if (this.region) this.region.nativeElement.value = '';
 		if (this.contact) this.contact.nativeElement.value = '';
 		if (this.nativeEmail) this.nativeEmail.nativeElement.value = '';
+		this.showDate = false;
+		this.changeDetector.detectChanges();
+		this.showDate = true;
 		this.result = 'Example reset.';
 		this.changeDetector.detectChanges();
 	}

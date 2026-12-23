@@ -52,6 +52,20 @@
 			(radioOnBlur)="onChange('contactMethod')"
 		></ontario-radio-buttons>
 
+		@if (showDate) {
+			<ontario-date-input
+				#date
+				id="date-control"
+				elementId="date-field"
+				caption="Requested date"
+				hintText="Enter a complete, valid date."
+				[required]="true"
+				[dateValidator]="skipInternalDateValidation"
+				[externalErrorMessage]="errors.date ?? ''"
+				(inputOnInput)="onChange('date')"
+			></ontario-date-input>
+		}
+
 		<div class="ontario-form-group">
 			<label class="ontario-label" for="native-email">Email address (native HTML input)</label>
 			<p class="ontario-hint" id="native-email-hint">For example, name&#64;example.ca.</p>
