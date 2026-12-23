@@ -15,26 +15,16 @@
 ### Used by
 
 - [ontario-checkbox](../../ontario-checkbox)
-- [ontario-checkboxes](../../ontario-checkboxes)
-- [ontario-date-input](../../ontario-date-input)
-- [ontario-dropdown-list](../../ontario-dropdown-list)
-- [ontario-input](../../ontario-input)
+- [ontario-error-message](../../ontario-error-message)
 - [ontario-page-alert](../../ontario-page-alert)
-- [ontario-radio-buttons](../../ontario-radio-buttons)
-- [ontario-textarea](../../ontario-textarea)
 
 ### Graph
 
 ```mermaid
 graph TD;
   ontario-checkbox --> ontario-icon-alert-error
-  ontario-checkboxes --> ontario-icon-alert-error
-  ontario-date-input --> ontario-icon-alert-error
-  ontario-dropdown-list --> ontario-icon-alert-error
-  ontario-input --> ontario-icon-alert-error
+  ontario-error-message --> ontario-icon-alert-error
   ontario-page-alert --> ontario-icon-alert-error
-  ontario-radio-buttons --> ontario-icon-alert-error
-  ontario-textarea --> ontario-icon-alert-error
   style ontario-icon-alert-error fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

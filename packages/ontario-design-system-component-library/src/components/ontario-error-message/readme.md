@@ -150,7 +150,7 @@ Add this component's host ID to the associated native field's
 
 ### Depends on
 
-- [ontario-icon-alert-error](../ontario-icon)
+- [ontario-icon-alert-error](../ontario-icon/ontario-icon-alert-error)
 
 ### Graph
 
