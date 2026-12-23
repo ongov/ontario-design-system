@@ -3,6 +3,34 @@ import { test, type E2EPage } from '@stencil/playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { mockBTTContent } from './mock-page-content';
 
+test.describe('ontario-back-to-top - bottomOffset', () => {
+	test('defaults to a bottom offset of 5% of the viewport height when no bottomOffset is provided', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1024, height: 800 });
+		await page.setContent('<ontario-back-to-top></ontario-back-to-top>');
+		await page.waitForChanges();
+
+		const button = page.locator('ontario-back-to-top').locator('button');
+		const bottom = await button.evaluate((element) => parseFloat(getComputedStyle(element).bottom));
+
+		// 800px viewport height * 5% = 40px.
+		expect(bottom).toBeCloseTo(40, 0);
+	});
+
+	test('adds the bottomOffset on top of the default 5% offset', async ({ page }) => {
+		await page.setViewportSize({ width: 1024, height: 800 });
+		await page.setContent('<ontario-back-to-top bottom-offset="63px"></ontario-back-to-top>');
+		await page.waitForChanges();
+
+		const button = page.locator('ontario-back-to-top').locator('button');
+		const bottom = await button.evaluate((element) => parseFloat(getComputedStyle(element).bottom));
+
+		// 800px viewport height * 5% = 40px, plus the 63px bottomOffset = 103px.
+		expect(bottom).toBeCloseTo(103, 0);
+	});
+});
+
 const EN_ARIA_LABEL = 'Scroll back to the top';
 const FR_ARIA_LABEL = 'Retour en haut de la page';
 
