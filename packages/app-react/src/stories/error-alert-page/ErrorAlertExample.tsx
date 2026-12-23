@@ -139,6 +139,8 @@ export default function ErrorAlertExample({ summary }: { summary: RefObject<HTML
 			await summary.current.hide();
 			if (emailInvalid) email.current.focus();
 			else setResult('All fields are valid. This demonstration did not submit any information.');
+		} else {
+			setResult('There are errors in the form. Please correct them and try again.');
 		}
 	}
 
@@ -160,7 +162,7 @@ export default function ErrorAlertExample({ summary }: { summary: RefObject<HTML
 		if (email.current) email.current.value = '';
 		setEmailError('');
 		setAnnounceEmail(true);
-		setResult('Example reset.');
+		setResult('Reset example.');
 	}
 
 	return (
@@ -278,12 +280,14 @@ export default function ErrorAlertExample({ summary }: { summary: RefObject<HTML
 								}}
 							/>
 						</div>
-						<OntarioButton type="secondary" htmlType="reset">
-							Reset
-						</OntarioButton>
-						<OntarioButton type="primary" htmlType="submit">
-							Submit
-						</OntarioButton>
+						<div className="error-alert-example__actions">
+							<OntarioButton type="secondary" htmlType="reset">
+								Reset
+							</OntarioButton>
+							<OntarioButton type="primary" htmlType="submit">
+								Submit
+							</OntarioButton>
+						</div>
 					</OntarioFormContainer>
 				</form>
 				<p role="status">{result}</p>

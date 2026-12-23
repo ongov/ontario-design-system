@@ -1,5 +1,15 @@
+@use 'pkg:@ongov/ontario-design-system-global-styles/styles/scss/1-variables/spacing.variables' as spacing;
+
 .error-alert-example__live-validation {
 	display: flex;
 	align-items: baseline;
 	gap: 0.5rem;
+}
+
+.error-alert-example__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: #{spacing.$spacing-4};
+	margin-top: #{spacing.$spacing-6};
+	margin-bottom: #{spacing.$spacing-6};
 }
