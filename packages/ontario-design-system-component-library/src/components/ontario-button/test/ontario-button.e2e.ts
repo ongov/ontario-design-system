@@ -296,6 +296,153 @@ test.describe('ontario-button', () => {
 	}
 });
 
+test.describe('ontario-button - accessible name', () => {
+	const originalLabel = 'English button label';
+	const updatedLabel = 'French button label';
+
+	const expectAccessibleName = async (page: E2EPage, name: string) => {
+		await expect(page.getByRole('button', { name })).toBeVisible();
+	};
+
+	test('keeps the derived ariaLabelText property in sync with slotted text and label changes', async ({ page }) => {
+		await page.setContent(`<ontario-button>${originalLabel}</ontario-button>`);
+		await page.waitForChanges();
+		const host = page.locator('ontario-button');
+
+		await expectAccessibleName(page, originalLabel);
+		expect(await host.evaluate((button: HTMLOntarioButtonElement) => button.ariaLabelText)).toBe(originalLabel);
+
+		await host.evaluate((button, label) => {
+			button.firstChild!.textContent = label;
+		}, updatedLabel);
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, updatedLabel);
+		expect(await host.evaluate((button: HTMLOntarioButtonElement) => button.ariaLabelText)).toBe(updatedLabel);
+
+		await host.evaluate((button: HTMLOntarioButtonElement, label) => {
+			button.label = label;
+		}, 'Updated property label');
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, 'Updated property label');
+		expect(await host.evaluate((button: HTMLOntarioButtonElement) => button.ariaLabelText)).toBe(
+			'Updated property label',
+		);
+	});
+
+	test('keeps explicit ariaLabelText authoritative until it is cleared', async ({ page }) => {
+		const explicitLabel = 'Open account details';
+		await page.setContent(`<ontario-button aria-label-text="${explicitLabel}">${originalLabel}</ontario-button>`);
+		await page.waitForChanges();
+		const host = page.locator('ontario-button');
+
+		await host.evaluate(
+			(button: HTMLOntarioButtonElement, values) => {
+				button.firstChild!.textContent = values.slottedLabel;
+				button.label = values.propertyLabel;
+			},
+			{ slottedLabel: updatedLabel, propertyLabel: 'Updated visible label' },
+		);
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, explicitLabel);
+		expect(await host.evaluate((button: HTMLOntarioButtonElement) => button.ariaLabelText)).toBe(explicitLabel);
+
+		await host.evaluate((button: HTMLOntarioButtonElement) => {
+			button.ariaLabelText = undefined;
+		});
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, 'Updated visible label');
+	});
+
+	test('updates the accessible name of a link when slotted text changes', async ({ page }) => {
+		await page.setContent(`<ontario-button href="/details">${originalLabel}</ontario-button>`);
+		await page.waitForChanges();
+
+		await expect(page.getByRole('link', { name: originalLabel })).toBeVisible();
+		await page.locator('ontario-button').evaluate((button, label) => {
+			button.firstChild!.textContent = label;
+		}, updatedLabel);
+		await page.waitForChanges();
+
+		await expect(page.getByRole('link', { name: updatedLabel })).toBeVisible();
+	});
+
+	test('updates icon-only and visible-label states without losing an explicit accessible name', async ({ page }) => {
+		const iconOnlyLabel = 'Open map';
+		await page.setContent(`
+			<ontario-button aria-label-text="${iconOnlyLabel}">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2z" /></svg>
+			</ontario-button>
+		`);
+		await page.waitForChanges();
+		const host = page.locator('ontario-button');
+		const button = host.locator('button');
+
+		await expect(button).toHaveClass(/ontario-button--icon-only/);
+		await expectAccessibleName(page, iconOnlyLabel);
+
+		await host.evaluate((element, label) => element.append(document.createTextNode(label)), 'View map');
+		await page.waitForChanges();
+
+		await expect(button).not.toHaveClass(/ontario-button--icon-only/);
+		await expectAccessibleName(page, iconOnlyLabel);
+
+		await host.evaluate((element: HTMLOntarioButtonElement) => {
+			element.ariaLabelText = undefined;
+		});
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, 'View map');
+	});
+
+	test('refreshes the accessible name after a disconnected button is reinserted', async ({ page }) => {
+		await page.setContent(`<div id="container"><ontario-button>${originalLabel}</ontario-button></div>`);
+		await page.waitForChanges();
+
+		await page.evaluate((label) => {
+			const container = document.getElementById('container')!;
+			const button = container.querySelector('ontario-button')!;
+			button.remove();
+			button.firstChild!.textContent = label;
+			container.append(button);
+		}, updatedLabel);
+		await page.waitForChanges();
+
+		await expectAccessibleName(page, updatedLabel);
+	});
+
+	test('does not repeat empty-label warnings for unrelated slot changes', async ({ page }) => {
+		const warnings: string[] = [];
+		page.on('console', (message) => {
+			if (message.type() === 'warning' && message.text().includes('aria-label-text')) {
+				warnings.push(message.text());
+			}
+		});
+		await page.setContent('<ontario-button></ontario-button>');
+		await page.waitForChanges();
+
+		expect(warnings).toHaveLength(1);
+
+		const host = page.locator('ontario-button');
+		await host.evaluate((button) => {
+			const icon = document.createElement('ontario-icon-add');
+			icon.setAttribute('slot', 'leading-icon');
+			button.append(icon);
+			icon.setAttribute('colour', 'inherit');
+			icon.setAttribute('aria-hidden', 'true');
+			icon.remove();
+			button.setAttribute('data-unrelated', 'changed');
+		});
+		await page.waitForChanges();
+
+		expect(warnings).toHaveLength(1);
+		await expect(host.locator('button')).toBeVisible();
+	});
+});
+
 test.describe('ontario-button - forms and keyboard', () => {
 	/**
 	 * Renders a form with an input followed by the button, and counts submissions in the `submitCountAttribute` attribute on the form
