@@ -97,6 +97,12 @@ export const COMPONENT_ROUTES: Routes = [
 		title: 'ontario-dropdown-list | Ontario Design System Angular demo',
 	},
 	{
+		path: 'ontario-error-alert',
+		loadComponent: () =>
+			import('./ontario-error-alert/ontario-error-alert.component').then((m) => m.OntarioErrorAlertPageComponent),
+		title: 'ontario-error-alert | Ontario Design System Angular demo',
+	},
+	{
 		path: 'ontario-fieldset',
 		loadComponent: () =>
 			import('./ontario-fieldset/ontario-fieldset.component').then((m) => m.OntarioFieldsetPageComponent),
