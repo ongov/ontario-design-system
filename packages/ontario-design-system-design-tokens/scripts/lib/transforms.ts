@@ -20,6 +20,10 @@
  */
 import type { TransformedToken, ValueTransform } from 'style-dictionary/types';
 
+// The `ods/` names are deliberate. Style Dictionary ships its own `size/pxToRem`,
+// and reusing that name let the built-in win when another config loaded Style
+// Dictionary first, so primitives were published in px instead of rem.
+
 /** Token categories (first path segment) whose px values convert to rem. */
 const REM_CATEGORIES = ['space', 'font', 'lineHeight', 'letterSpacing', 'radius', 'border'];
 /** Root font size, in px, used as the rem/em conversion base. */
@@ -33,7 +37,7 @@ const endsWithPx = (token: TransformedToken): boolean => typeof token.value === 
  * text-relative categories.
  */
 export const pxToRem: ValueTransform = {
-	name: 'size/pxToRem',
+	name: 'ods/size/px-to-rem',
 	type: 'value',
 	filter: (token) => REM_CATEGORIES.includes(token.path[0]) && endsWithPx(token),
 	transform: (token) => `${parseFloat(token.value as string) / PX_BASE}rem`,
@@ -48,7 +52,7 @@ export const pxToRem: ValueTransform = {
  * fires if a breakpoint is ever authored in `px` in the future.
  */
 export const pxToEm: ValueTransform = {
-	name: 'size/pxToEm',
+	name: 'ods/size/px-to-em',
 	type: 'value',
 	filter: (token) => token.path[0] === 'breakpoint' && endsWithPx(token),
 	transform: (token) => `${parseFloat(token.value as string) / PX_BASE}em`,
