@@ -8,7 +8,7 @@
 */
 
 // Radius for rounded corners (for example, buttons)
-$global-radius: variables.$ontario-global-tokens-radius;
+$global-radius: math.div(variables.$ontario-global-tokens-radius, 16px) * 1rem; // 4px
 
 // This value represents 1 pixel based on a base rem value of 16px
 $pixel: variables.$ontario-global-tokens-pixel-value;
@@ -25,7 +25,7 @@ $standard-width: variables.$ontario-global-tokens-width-standard;
 $full-width: variables.$ontario-global-tokens-width-max; // 100%
 
 // Border sizes
-$border-size-standard: variables.$ontario-global-tokens-border-size; // 2px
+$border-size-standard: math.div(variables.$ontario-global-tokens-border-size, 16px) * 1rem; // 2px
 
 // Touch target sizes
 $touch-target-size: variables.$ontario-global-tokens-touch-target-size; // 36px
