@@ -488,7 +488,7 @@ export class OntarioCheckbox implements Checkbox {
 	}
 
 	/**
-	 * If a `hintText` prop is passed, the id generated from it will be set to the internal `hintTextId` state to match with the checkbox `aria-describedBy` attribute.
+	 * If a `hintText` prop is passed, the id generated from it will be set to the internal `hintTextId` state to match with the checkbox `aria-describedby` attribute.
 	 */
 	async componentDidLoad() {
 		// Re-apply validity now that the input exists to anchor the native validation message.
