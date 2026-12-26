@@ -38,7 +38,15 @@ export interface ExpandCollapseButtonDetails {
 	collapseAllSectionsLabel: string;
 
 	/**
-	 * The alt text for the expand/close button.
+	 * The accessible label for the expand/collapse all button.
 	 */
-	ariaLabelText: string;
+	accessibleLabel?: string;
+
+	/**
+	 * The accessible label for the expand/collapse all button.
+	 *
+	 * @deprecated Use `accessibleLabel` instead. `ariaLabelText` is used as the accessible name only when `accessibleLabel` is not
+	 * set, and will be removed in the next major version.
+	 */
+	ariaLabelText?: string;
 }

@@ -54,6 +54,16 @@ _Note_: Although the `description` is optional, it is recommended to help distin
 
 This project uses [BEM](http://getbem.com/introduction/) methodology for SCSS class naming, as well as the following [SASS guidelines](https://ontariodigital.atlassian.net/wiki/spaces/TECH/pages/939786380/Frontend+Guidelines+CSS#SASS).
 
+### Naming accessible names and ARIA-related props
+
+A public prop becomes an HTML attribute on the component's host element. Anything starting with `aria-` is treated by accessibility scanners (such as axe) as an official ARIA attribute, so a made-up one is reported as a critical `aria-valid-attr` violation on every page that uses the component.
+
+- Name a consumer-supplied accessible name `accessibleLabel` (`accessible-label` as an attribute). It is applied as the `aria-label` of the native element inside the component.
+- Use the same name for a field inside a data object that a component accepts (for example the `accessibleLabel` of an `ontario-accordion` section).
+- Never give a public prop, or its `attribute`, a name that starts with `aria`. A unit test (`src/public-api-naming.spec.ts`) fails if one is added, unless it is marked `@deprecated`.
+- Real ARIA attributes (such as `aria-expanded`) belong on the native elements in the component's shadow DOM, not on the host.
+- When renaming a public prop, keep the old prop working as a fallback for the new one and mark it with the JSDoc `@deprecated` tag, saying what to use instead and when it will be removed. Stencil copies the tag into the generated types and the readme props table, so editors and the docs show it as deprecated. Remove it in the next major version. Stencil does not print a runtime warning for a deprecated prop.
+
 ## Commit Guidelines
 
 This project follows the [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) commit message structure. It is automatically linted using a [Husky](https://typicode.github.io/husky/) pre-commit script that validates the message format, ensuring that it follows the Conventional Commit structure along with a few rules (based off the [@commitlint/config-conventional](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional) rule set).
