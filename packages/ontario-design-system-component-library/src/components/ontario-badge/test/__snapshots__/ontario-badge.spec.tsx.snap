@@ -12,7 +12,7 @@ exports[`ontario-badge > should override the host textContent with label prop ou
 `;
 
 exports[`ontario-badge > should render the aria-label attribute on the span element 1`] = `
-<ontario-badge aria-label-text="This course is currently in progress." class="hydrated">
+<ontario-badge accessible-label="This course is currently in progress." class="hydrated">
   <mock:shadow-root>
     <span class="ontario-badge ontario-badge--teal" aria-label="This course is currently in progress.">
       In progress
