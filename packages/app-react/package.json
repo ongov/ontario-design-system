@@ -30,7 +30,7 @@
 		"react-dom": "^19.2.4",
 		"react-router-dom": "^7.0.0",
 		"react-syntax-highlighter": "^16.0.0",
-		"sass": "^1.82.0",
+		"sass": "^2.0.0",
 		"typescript": "^7.0.0"
 	},
 	"devDependencies": {
