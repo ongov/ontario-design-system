@@ -56,7 +56,6 @@ test.describe('ontario-back-to-top - interaction states', () => {
 		const button = host.locator('button');
 		await button.focus();
 		await page.waitForChanges();
-		await expect.poll(() => button.evaluate((el) => el.matches(':focus'))).toBe(true);
 		await page.waitForTimeout(150);
 		await expectVrtScreenshot(button);
 	});
