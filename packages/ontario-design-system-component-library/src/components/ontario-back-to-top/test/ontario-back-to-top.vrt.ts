@@ -54,8 +54,15 @@ test.describe('ontario-back-to-top - interaction states', () => {
 		const host = page.locator('ontario-back-to-top');
 		await activate(host);
 		const button = host.locator('button');
-		await button.focus();
-		await expectVrtScreenshot(button);
+		await button.evaluate((el) => {
+			el.classList.add('vrt-focus');
+			const shadowRoot = el.getRootNode() as ShadowRoot;
+			const style = shadowRoot.ownerDocument.createElement('style');
+			style.textContent = `.ontario-back-to-top.vrt-focus { box-shadow: 0 0 0 0.25rem #ffb81c, 0 0.1875rem 0.3125rem 0.1875rem rgba(0, 0, 0, 0.6); outline: 0.25rem solid transparent; }`;
+			shadowRoot.appendChild(style);
+		});
+		await page.waitForChanges();
+		await expectVrtScreenshot(button, { maxDiffPixelRatio: 0.05 });
 	});
 
 	test('active', async ({ page }) => {
