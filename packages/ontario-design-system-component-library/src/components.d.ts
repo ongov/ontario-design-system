@@ -190,7 +190,7 @@ export namespace Components {
          */
         "colour": BadgeColour;
         /**
-          * The label for the badge.  Offical guidance is to keep the label length within 15 characters.
+          * The label for the badge.  Official guidance is to keep the label length within 15 characters.
          */
         "label": string;
     }
@@ -5930,7 +5930,7 @@ declare namespace LocalJSX {
          */
         "colour"?: BadgeColour;
         /**
-          * The label for the badge.  Offical guidance is to keep the label length within 15 characters.
+          * The label for the badge.  Official guidance is to keep the label length within 15 characters.
          */
         "label"?: string;
     }

@@ -147,7 +147,7 @@ For component guidance, see:
 | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------- |
 | `ariaLabelText` | `aria-label-text` | An aria label for screen readers. Used to provide more context to screen readers if necessary. This property is optional. | `string \| undefined`                                                                                   | `undefined` |
 | `colour`        | `colour`          | The colour of the badge.                                                                                                  | `"black" \| "dark-grey" \| "green" \| "grey" \| "light-teal" \| "red" \| "teal" \| "white" \| "yellow"` | `'teal'`    |
-| `label`         | `label`           | The label for the badge. Offical guidance is to keep the label length within 15 characters.                               | `string`                                                                                                | `undefined` |
+| `label`         | `label`           | The label for the badge. Official guidance is to keep the label length within 15 characters.                              | `string`                                                                                                | `undefined` |
 
 ## Dependencies
 

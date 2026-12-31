@@ -30,7 +30,7 @@ export class OntarioBadge {
 	/**
 	 * The label for the badge.
 	 *
-	 * Offical guidance is to keep the label length within 15 characters.
+	 * Official guidance is to keep the label length within 15 characters.
 	 */
 	@Prop() label: string;
 

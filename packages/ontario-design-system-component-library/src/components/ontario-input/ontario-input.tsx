@@ -465,7 +465,7 @@ export class OntarioInput implements TextInput {
 	}
 
 	/**
-	 * If a `hintText` prop is passed, the id generated from it will be set to the internal `hintTextId` state to match with the input `aria-describedBy` attribute.
+	 * If a `hintText` prop is passed, the id generated from it will be set to the internal `hintTextId` state to match with the input `aria-describedby` attribute.
 	 */
 	async componentDidLoad() {
 		this.hintTextId = await this.hintTextRef?.getHintTextId();
@@ -494,7 +494,7 @@ export class OntarioInput implements TextInput {
 				)}
 				<ErrorMessage message={this.errorMessage} error={error} />
 				<Input
-					aria-describedBy={this.hintTextId}
+					ariaDescribedBy={this.hintTextId}
 					className={this.getClass()}
 					id={this.getId()}
 					name={this.name}
