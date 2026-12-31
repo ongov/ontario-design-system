@@ -86,11 +86,11 @@ test.describe('ontario-button', () => {
 		await expectVrtScreenshot(wrapper, stateOptions);
 	});
 
-	test('a short label keeps the minimum button width', async ({ page }) => {
+	test('a short label sizes the button to its content', async ({ page }) => {
 		const { wrapper, button } = await renderButton(page, 'type="primary" label="OK"');
 
-		// `min-width: 10rem` (160px) is wider than the label needs
-		expect((await button.boundingBox())?.width).toBeGreaterThanOrEqual(160);
+		// The 160px minimum width only applies to buttons with icons
+		expect((await button.boundingBox())?.width).toBeLessThan(160);
 		await expectVrtScreenshot(wrapper, stateOptions);
 	});
 });
@@ -98,16 +98,6 @@ test.describe('ontario-button', () => {
 test.describe('ontario-button - icon variants (default state)', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.setContent(`
-			<ontario-button type="primary" element-id="ontario-button-icon-only-primary" aria-label-text="Open map">
-				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
-			</ontario-button>
-			<ontario-button type="secondary" element-id="ontario-button-icon-only-secondary" aria-label-text="Open map">
-				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
-			</ontario-button>
-			<ontario-button type="tertiary" element-id="ontario-button-icon-only-tertiary" aria-label-text="Open map">
-				<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
-			</ontario-button>
-
 			<ontario-button type="primary" element-id="ontario-button-leading-icon-primary" label="Add item">
 				<ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
 			</ontario-button>
@@ -142,21 +132,6 @@ test.describe('ontario-button - icon variants (default state)', () => {
 			</ontario-button>
 		`);
 		await page.waitForChanges();
-	});
-
-	test('primary icon-only button', async ({ page }) => {
-		const host = page.locator('#ontario-button-icon-only-primary');
-		await expect(host).toHaveScreenshot('ontarioButtonIconOnlyPrimary.png');
-	});
-
-	test('secondary icon-only button', async ({ page }) => {
-		const host = page.locator('#ontario-button-icon-only-secondary');
-		await expect(host).toHaveScreenshot('ontarioButtonIconOnlySecondary.png');
-	});
-
-	test('tertiary icon-only button', async ({ page }) => {
-		const host = page.locator('#ontario-button-icon-only-tertiary');
-		await expect(host).toHaveScreenshot('ontarioButtonIconOnlyTertiary.png');
 	});
 
 	test('primary button with a leading icon', async ({ page }) => {

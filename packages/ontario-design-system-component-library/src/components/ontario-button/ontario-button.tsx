@@ -34,11 +34,6 @@ import { isServerSideRendering } from '../../utils/common/environment';
  * instead of needing a colour set per button `type`. A raw `<svg>`/`<img>` can also be
  * slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
  *
- * Icon-only buttons (no visible label) are detected automatically when a default-slotted
- * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
- * `label`/text content. In this mode, always provide `ariaLabelText` so the button
- * remains accessible.
- *
  * @example
  * <ontario-button label="Save">
  *   <ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
@@ -49,12 +44,7 @@ import { isServerSideRendering } from '../../utils/common/environment';
  *   <svg slot="leading-icon" aria-hidden="true" focusable="false">...</svg>
  * </ontario-button>
  *
- * @example
- * <ontario-button aria-label-text="Open map">
- *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
- * </ontario-button>
- *
- * @slot - Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `ariaLabelText` when there is no visible text.
+ * @slot - Content to display inside the button when no `label` is provided.
  * @slot leading-icon - An icon displayed before the label.
  * @slot trailing-icon - An icon displayed after the label.
  */
@@ -156,13 +146,6 @@ export class OntarioButton implements Button {
 	@State() private hasTrailingIcon = false;
 
 	/**
-	 * Mutable variable, for internal use only.
-	 * Tracks whether the button is in icon-only mode: no `label`/text content, no leading/trailing
-	 * icon slots, but default-slotted element content (e.g. an SVG) is present.
-	 */
-	@State() private isIconOnly = false;
-
-	/**
 	 * A reference to the internal button element.
 	 */
 
@@ -186,8 +169,22 @@ export class OntarioButton implements Button {
 			this.labelState = this.label ?? this.getSlottedLabelText();
 		}
 		this.validateLabelContent(this.labelState);
-		// `isIconOnly` depends on `label`, so keep it in sync when `label` is set as a property (no DOM mutation).
-		this.syncSlotState();
+	}
+
+	/**
+	 * Remove the `aria-label-text` attribute from the host once it has been read into the `ariaLabelText` prop.
+	 *
+	 * `aria-label-text` is not a valid ARIA attribute, so leaving it on the host makes accessibility scanners report a
+	 * critical `aria-valid-attr` violation. The accessible name is still applied to the inner button as `aria-label`.
+	 */
+	@Watch('ariaLabelText')
+	removeAriaLabelTextAttribute() {
+		if (!this.host?.hasAttribute('aria-label-text')) return;
+
+		// Removing the attribute makes Stencil reset the prop to `null`, so restore the value afterwards.
+		const value = this.ariaLabelText;
+		this.host.removeAttribute('aria-label-text');
+		this.ariaLabelText = value;
 	}
 
 	/**
@@ -232,9 +229,8 @@ export class OntarioButton implements Button {
 	}
 
 	/**
-	 * Re-check the host's light DOM for `leading-icon`/`trailing-icon` slotted elements and
-	 * default-slotted (icon-only) content, so internal layout state stays in sync with
-	 * whatever the consumer has slotted in.
+	 * Re-check the host's light DOM for `leading-icon`/`trailing-icon` slotted elements, so internal
+	 * layout state stays in sync with whatever the consumer has slotted in.
 	 *
 	 * Detection is done directly against the host's light DOM (rather than via `slotchange`)
 	 * so it works correctly on the very first render, before any shadow DOM `<slot>` exists.
@@ -249,17 +245,11 @@ export class OntarioButton implements Button {
 		const children = Array.from(this.host.children);
 		this.hasLeadingIcon = children.some((child) => child.getAttribute('slot') === 'leading-icon');
 		this.hasTrailingIcon = children.some((child) => child.getAttribute('slot') === 'trailing-icon');
-
-		const hasNamedIconSlots = this.hasLeadingIcon || this.hasTrailingIcon;
-		const hasVisibleLabel = !!this.label?.trim() || !!this.getSlottedLabelText();
-		const hasDefaultSlotElementContent = children.some((child) => !child.hasAttribute('slot'));
-
-		this.isIconOnly = !hasNamedIconSlots && !hasVisibleLabel && hasDefaultSlotElementContent;
 	}
 
 	/**
 	 * Validate the `label` content and, when there is no visible `label`, check that `ariaLabelText` provides an
-	 * accessible name (e.g. when using slotted SVG content).
+	 * accessible name.
 	 */
 	validateLabelContent(newValue: string) {
 		if (validatePropExists(newValue)) {
@@ -332,13 +322,9 @@ export class OntarioButton implements Button {
 	 */
 	private getClass() {
 		const classes = ['ontario-button', `ontario-button--${this.typeState}`];
-		if (this.isIconOnly) {
-			classes.push('ontario-button--icon-only');
-		} else {
-			const iconCount = (this.hasLeadingIcon ? 1 : 0) + (this.hasTrailingIcon ? 1 : 0);
-			if (iconCount > 0) {
-				classes.push(`ontario-button--icons-${iconCount}`);
-			}
+		const iconCount = (this.hasLeadingIcon ? 1 : 0) + (this.hasTrailingIcon ? 1 : 0);
+		if (iconCount > 0) {
+			classes.push(`ontario-button--icons-${iconCount}`);
 		}
 		return classes.join(' ');
 	}
@@ -379,9 +365,11 @@ export class OntarioButton implements Button {
 	 */
 	componentWillLoad() {
 		this.updateLabelContent();
+		this.syncSlotState();
 		this.validateHtmlType();
 		this.validateType();
 		this.ariaLabelText = this.ariaLabelText ?? this.labelState;
+		this.removeAriaLabelTextAttribute();
 	}
 
 	componentWillRender() {
@@ -397,7 +385,7 @@ export class OntarioButton implements Button {
 	}
 
 	componentDidLoad() {
-		// Keep leading/trailing icon slot + icon-only state in sync with light DOM changes.
+		// Keep leading/trailing icon slot state in sync with light DOM changes.
 		this.slotObserver = new MutationObserver(() => this.syncSlotState());
 		this.observeSlotChanges();
 
@@ -421,29 +409,25 @@ export class OntarioButton implements Button {
 	}
 
 	render() {
-		const content = this.isIconOnly ? (
-			<slot />
-		) : (
-			[
-				<span
-					class={{
-						'ontario-button__icon-slot': true,
-						'ontario-button__icon-slot--empty': !this.hasLeadingIcon,
-					}}
-				>
-					<slot name="leading-icon" />
-				</span>,
-				<span class="ontario-button__label">{this.label ? this.labelState : <slot />}</span>,
-				<span
-					class={{
-						'ontario-button__icon-slot': true,
-						'ontario-button__icon-slot--empty': !this.hasTrailingIcon,
-					}}
-				>
-					<slot name="trailing-icon" />
-				</span>,
-			]
-		);
+		const content = [
+			<span
+				class={{
+					'ontario-button__icon-slot': true,
+					'ontario-button__icon-slot--empty': !this.hasLeadingIcon,
+				}}
+			>
+				<slot name="leading-icon" />
+			</span>,
+			<span class="ontario-button__label">{this.label ? this.labelState : <slot />}</span>,
+			<span
+				class={{
+					'ontario-button__icon-slot': true,
+					'ontario-button__icon-slot--empty': !this.hasTrailingIcon,
+				}}
+			>
+				<slot name="trailing-icon" />
+			</span>,
+		];
 
 		if (this.isLinkMode()) {
 			return (
