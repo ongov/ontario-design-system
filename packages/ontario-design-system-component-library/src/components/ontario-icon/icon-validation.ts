@@ -1,6 +1,6 @@
 import validateColor from 'validate-color';
-import { ConsoleMessageClass } from '../../utils/console-message/console-message';
 import { printArray } from '../../utils/helper/utils';
+import { printConflictingConfigWarning, printInvalidFormatWarning } from '../../utils/validation/component-message';
 import { validateValueAgainstArray } from '../../utils/validation/validation-functions';
 import { IconColours } from './icon.types';
 
@@ -11,15 +11,13 @@ export const validateIconWidth = (width: number, iconName: string): number => {
 		return width;
 	}
 
-	new ConsoleMessageClass()
-		.addDesignSystemTag()
-		.addMonospaceText(' icon-width ')
-		.addRegularText('on')
-		.addMonospaceText(` <${iconName}> `)
-		.addRegularText('was set to an invalid value; a positive number is allowed. The default size of')
-		.addMonospaceText(` ${DEFAULT_ICON_WIDTH}px `)
-		.addRegularText('was assumed.')
-		.printMessage();
+	printInvalidFormatWarning({
+		propName: 'icon-width',
+		componentTag: `<${iconName}>`,
+		expected: 'a positive number',
+		received: width,
+		consequence: `The default size of ${DEFAULT_ICON_WIDTH}px was assumed.`,
+	});
 	return DEFAULT_ICON_WIDTH;
 };
 
@@ -40,28 +38,22 @@ export const validateIconColour = (
 		return { customColour: colour };
 	}
 
-	new ConsoleMessageClass()
-		.addDesignSystemTag()
-		.addMonospaceText(' colour ')
-		.addRegularText('on')
-		.addMonospaceText(` <${iconName}> `)
-		.addRegularText('was set to an invalid colour; only')
-		.addMonospaceText(` ${printArray([...IconColours], 'or')} `)
-		.addRegularText('are supported, or use a valid CSS colour. The default colour')
-		.addMonospaceText(` ${fallbackColour} `)
-		.addRegularText('is assumed.')
-		.printMessage();
+	printInvalidFormatWarning({
+		propName: 'colour',
+		componentTag: `<${iconName}>`,
+		expected: `one of ${printArray([...IconColours], 'or')}, or a valid CSS colour`,
+		received: colour,
+		consequence: `The default colour ${fallbackColour} is assumed.`,
+	});
 	return { colour: fallbackColour };
 };
 
 export const validateFixedIconColour = (host: HTMLElement, iconName: string): void => {
 	if (host.hasAttribute('colour')) {
-		new ConsoleMessageClass()
-			.addDesignSystemTag()
-			.addMonospaceText(' colour ')
-			.addRegularText('on')
-			.addMonospaceText(` <${iconName}> `)
-			.addRegularText('cannot be set. The provided colour is ignored.')
-			.printMessage();
+		printConflictingConfigWarning({
+			propName: 'colour',
+			componentTag: `<${iconName}>`,
+			description: 'cannot be set. The provided colour is ignored.',
+		});
 	}
 };

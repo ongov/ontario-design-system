@@ -9,7 +9,7 @@ import { Hint } from '../../utils/common/common.interface';
 import { InputCaption } from '../../utils/common/input-caption/input-caption';
 import { Caption } from '../../utils/common/input-caption/caption.interface';
 import { validateLanguage, validatePropExists } from '../../utils/validation/validation-functions';
-import { ConsoleMessageClass } from '../../utils/console-message/console-message';
+import { printMissingPropWarning, printParseErrorMessage } from '../../utils/validation/component-message';
 import { Language } from '../../utils/common/language-types';
 import { constructHintTextObject } from '../../utils/components/hints/hints';
 import {
@@ -259,15 +259,8 @@ export class OntarioCheckbox implements Checkbox {
 			if (typeof hintExpander === 'string') {
 				try {
 					this.internalHintExpander = JSON.parse(hintExpander);
-				} catch {
-					const message = new ConsoleMessageClass();
-					message
-						.addDesignSystemTag()
-						.addMonospaceText(' hintExpander ')
-						.addRegularText('for')
-						.addMonospaceText(' <ontario-checkbox> ')
-						.addRegularText('could not be parsed from a string. Please ensure it is valid JSON.')
-						.printMessage();
+				} catch (error) {
+					printParseErrorMessage({ propName: 'hintExpander', componentTag: '<ontario-checkbox>', error });
 				}
 			} else {
 				this.internalHintExpander = hintExpander;
@@ -284,14 +277,7 @@ export class OntarioCheckbox implements Checkbox {
 	@Watch('name')
 	validateName(newValue: string) {
 		if (validatePropExists(newValue)) {
-			const message = new ConsoleMessageClass();
-			message
-				.addDesignSystemTag()
-				.addMonospaceText(' name ')
-				.addRegularText('for')
-				.addMonospaceText(' <ontario-checkbox> ')
-				.addRegularText('was not provided')
-				.printMessage();
+			printMissingPropWarning({ propName: 'name', componentTag: '<ontario-checkbox>' });
 		}
 	}
 
@@ -304,14 +290,7 @@ export class OntarioCheckbox implements Checkbox {
 	@Watch('value')
 	validateValue(newValue?: string) {
 		if (validatePropExists(newValue ?? '')) {
-			const message = new ConsoleMessageClass();
-			message
-				.addDesignSystemTag()
-				.addMonospaceText(' value ')
-				.addRegularText('for')
-				.addMonospaceText(' <ontario-checkbox> ')
-				.addRegularText('was not provided')
-				.printMessage();
+			printMissingPropWarning({ propName: 'value', componentTag: '<ontario-checkbox>' });
 		}
 	}
 

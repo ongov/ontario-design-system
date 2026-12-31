@@ -1,5 +1,5 @@
 import { FunctionalComponent, h, JSX } from '@stencil/core';
-import { ConsoleMessageClass } from '../../utils/console-message/console-message';
+import { printConflictingConfigWarning, printDeprecatedWarning } from '../../utils/validation/component-message';
 
 export interface IconSvgAccessibility {
 	role?: 'img';
@@ -38,14 +38,11 @@ export const warnIsDecorativeDeprecated = () => {
 	if (hasWarnedIsDecorativeDeprecation) return;
 	hasWarnedIsDecorativeDeprecation = true;
 
-	new ConsoleMessageClass()
-		.addDesignSystemTag()
-		.addRegularText(' The ')
-		.addMonospaceText('isDecorative')
-		.addRegularText(' prop on ontario-icon components is deprecated. Use ')
-		.addMonospaceText('label')
-		.addRegularText(' to provide an accessible name.')
-		.printMessage();
+	printDeprecatedWarning({
+		propName: 'isDecorative',
+		componentTag: 'ontario-icon components',
+		guidance: 'label to provide an accessible name',
+	});
 };
 
 const warnedDeprecatedIcons = new Set<string>();
@@ -55,15 +52,10 @@ export const warnIconDeprecated = (iconName: string, replacedBy?: string, deprec
 	if (warnedDeprecatedIcons.has(iconName)) return;
 	warnedDeprecatedIcons.add(iconName);
 
-	const message = new ConsoleMessageClass()
-		.addDesignSystemTag()
-		.addMonospaceText(` <${iconName}> `)
-		.addRegularText('is deprecated.');
-	if (replacedBy) {
-		message.addRegularText(' Use').addMonospaceText(` <${replacedBy}> `).addRegularText('instead.');
-	}
-	if (deprecationNote) {
-		message.addRegularText(` ${deprecationNote}`);
-	}
-	message.printMessage();
+	const replacement = replacedBy ? ` Use <${replacedBy}> instead.` : '';
+	const note = deprecationNote ? ` ${deprecationNote}` : '';
+	printConflictingConfigWarning({
+		componentTag: `<${iconName}>`,
+		description: `is deprecated.${replacement}${note}`,
+	});
 };
