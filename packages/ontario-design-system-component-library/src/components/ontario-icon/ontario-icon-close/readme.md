@@ -16,12 +16,14 @@
 ### Used by
 
 - [ontario-header](../../ontario-header)
+- [ontario-tag](../../ontario-tag)
 
 ### Graph
 
 ```mermaid
 graph TD;
   ontario-header --> ontario-icon-close
+  ontario-tag --> ontario-icon-close
   style ontario-icon-close fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
