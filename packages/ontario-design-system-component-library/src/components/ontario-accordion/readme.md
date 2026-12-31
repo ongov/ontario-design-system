@@ -106,6 +106,21 @@ Example of an accordion component, where the user is explicitly passing in conte
 	></OntarioAccordion>
 </div>
 
+## Accessibility
+
+Each section button and the expand all button take their accessible name from visible text by default. Use `accessibleLabel` on a section in `accordionData`, or on `expandCollapseButton`, when screen reader users need more context than the visible label provides.
+
+### Migrating from `ariaLabelText`
+
+The `ariaLabelText` field in `accordionData` and in `expandCollapseButton` is deprecated in favour of `accessibleLabel`, so it matches `accessible-label` on `ontario-button`, `ontario-badge` and `ontario-card`, and will be removed in the next major version. Until then `ariaLabelText` is still used as the accessible name when `accessibleLabel` is not set, and `accessibleLabel` takes precedence when both are set. Because the key is part of the JSON passed in, there is no runtime warning for the old key: TypeScript users in React and Angular see it struck through from the `@deprecated` tag on the `Accordion` and `ExpandCollapseButtonDetails` interfaces.
+
+```diff
+ [
+-	{ "label": "Accordion 1", "content": "…", "ariaLabelText": "List of Ontario facts" },
++	{ "label": "Accordion 1", "content": "…", "accessibleLabel": "List of Ontario facts" },
+ ]
+```
+
 ## Custom property types
 
 ### Accordion
@@ -120,7 +135,8 @@ accordion-data='[ {"label": "Accordion 1", "content": "Text Context"}, {"label":
 | `accordionContentType` | The content type of the accordion. If the accordion requires multiple lines or HTML, the `accordionContentType` prop should be set to `html`. | `'string' \| 'html'` | `string` |
 | `content`              | The content that is passed into each accordion.                                                                                               | `string`             |
 | `isOpen`               | A boolean to track whether the accordion is expanded or collapsed.                                                                            | `string`             |
-| `ariaLabelText`        | Custom Aria Label text for the section.                                                                                                       | `string`             |
+| `accessibleLabel`      | Custom accessible label for the section.                                                                                                      | `string`             |
+| `ariaLabelText`        | <span style="color:red">**[DEPRECATED]**</span> Use `accessibleLabel` instead.                                                                | `string`             |
 
 ### ExpandCollapseButtonDetails
 
@@ -130,11 +146,12 @@ By default, the component uses our recommended values for the Expand/Collapse bu
 expand-collapse-button='{ "expandAllSectionsLabel": "Expand All", "collapseAllSectionsLabel": "Collapse All" }'
 ```
 
-| Property                   | Description                              | Type     |
-| -------------------------- | ---------------------------------------- | -------- |
-| `expandAllSectionsLabel`   | The label for the 'Expand all' button.   | `string` |
-| `collapseAllSectionsLabel` | The label for the 'Collapse all' button. | `string` |
-| `ariaLabelText`            | Alt text for the expand/close button.    | `string` |
+| Property                   | Description                                                                    | Type     |
+| -------------------------- | ------------------------------------------------------------------------------ | -------- |
+| `expandAllSectionsLabel`   | The label for the 'Expand all' button.                                         | `string` |
+| `collapseAllSectionsLabel` | The label for the 'Collapse all' button.                                       | `string` |
+| `accessibleLabel`          | The accessible label for the expand/collapse all button.                       | `string` |
+| `ariaLabelText`            | <span style="color:red">**[DEPRECATED]**</span> Use `accessibleLabel` instead. | `string` |
 
 ### AccordionChangeDetail
 

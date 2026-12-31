@@ -1,5 +1,6 @@
 import { expect, Locator } from '@playwright/test';
 import { test, EventSpy } from '@stencil/playwright';
+import AxeBuilder from '@axe-core/playwright';
 
 import translations from '../../../translations/global.i18n.json' assert { type: 'json' };
 
@@ -269,5 +270,36 @@ test.describe('ontario-accordion', () => {
 			changedIndex: 0,
 			reason: 'browser-search',
 		});
+	});
+});
+
+test.describe('ontario-accordion - accessible label', () => {
+	const accordionData = JSON.stringify([
+		{ label: 'Accordion 1', content: 'Content 1', accessibleLabel: 'List of Ontario facts' },
+		{ label: 'Accordion 2', content: 'Content 2', accessibleLabel: 'List of banana facts' },
+	]);
+	const expandCollapseButton = JSON.stringify({
+		expandAllSectionsLabel: 'Expand all',
+		collapseAllSectionsLabel: 'Collapse all',
+		accessibleLabel: 'Expand or collapse all accordion sections',
+	});
+
+	test.beforeEach(async ({ page }) => {
+		await page.setContent(
+			`<ontario-accordion name="facts" accordion-data='${accordionData}' expand-collapse-button='${expandCollapseButton}'></ontario-accordion>`,
+		);
+		await page.waitForChanges();
+	});
+
+	test('uses accessibleLabel as the accessible name of each section and of the expand all button', async ({ page }) => {
+		await expect(page.getByRole('button', { name: 'List of Ontario facts' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'List of banana facts' })).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Expand or collapse all accordion sections' })).toBeVisible();
+	});
+
+	test('has no axe violations', async ({ page }) => {
+		const results = await new AxeBuilder({ page }).include('ontario-accordion').analyze();
+
+		expect(results.violations).toHaveLength(0);
 	});
 });

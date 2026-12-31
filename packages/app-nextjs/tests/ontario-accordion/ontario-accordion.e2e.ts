@@ -1,5 +1,6 @@
 import { test, expect, Page, Locator } from '@playwright/test';
 import { startListeningForAccordionChanges, getAccordionChangeEvents } from './utils/accordion-events';
+import { expectNoAxeViolations } from '../axe-helpers';
 
 // ----- Small locator helpers (keep tests readable) -----
 const getAccordion = (page: Page, id: string) => page.locator(id);
@@ -330,5 +331,39 @@ test.describe('Ontario Accordion', () => {
 		await expandAllButton.click();
 		await expect(expandAllButton).toContainText('Expand all');
 		await expect(expandAllButton).toHaveAttribute('aria-expanded', 'false');
+	});
+});
+
+test.describe('Ontario Accordion - accessible label', () => {
+	test.beforeEach(async ({ page }) => {
+		await page.goto('/components/ontario-accordion');
+		await page.waitForSelector('#ontario-accordion-name-variant.hydrated');
+	});
+
+	test('should use `accessibleLabel` as the aria-label of each section toggle', async ({ page }) => {
+		const accordion = getAccordion(page, '#ontario-accordion-name-variant');
+
+		await expect(getAccordionItemToggle(getAccordionItem(accordion, 0))).toHaveAttribute(
+			'aria-label',
+			'List of Ontario, Toronto and Lake Superior facts',
+		);
+		await expect(getAccordionItemToggle(getAccordionItem(accordion, 1))).toHaveAttribute(
+			'aria-label',
+			'List of banana, Eiffel Tower and honey facts',
+		);
+	});
+
+	test('should use `accessibleLabel` as the aria-label of the expand all button', async ({ page }) => {
+		const accordion = getAccordion(page, '#ontario-accordion-open-variant');
+
+		await expect(getExpandAllButton(accordion)).toHaveAttribute(
+			'aria-label',
+			'Expand or collapse all accordion sections',
+		);
+	});
+
+	test('should have no axe violations', async ({ page }) => {
+		await expectNoAxeViolations(page, '#ontario-accordion-name-variant');
+		await expectNoAxeViolations(page, '#ontario-accordion-open-variant');
 	});
 });
