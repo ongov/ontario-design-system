@@ -9,3 +9,10 @@ ontario-callout * {
 		margin-bottom: spacing.$spacing-2;
 	}
 }
+
+// The rule above also matches content slotted into ontario-button (such as its icons), where the extra bottom margin
+// makes icon buttons taller than the standard 48px.
+ontario-aside ontario-button *:last-of-type,
+ontario-callout ontario-button *:last-of-type {
+	margin-bottom: spacing.$spacing-0;
+}
