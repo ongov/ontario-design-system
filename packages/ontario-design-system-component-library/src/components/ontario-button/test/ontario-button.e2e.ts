@@ -38,7 +38,7 @@ test.describe('ontario-button', () => {
 	test('renders changes to the button', async ({ page }) => {
 		await host.evaluate((element: HTMLOntarioButtonElement, label) => {
 			element.label = label;
-			element.ariaLabelText = label;
+			element.accessibleLabel = label;
 		}, buttonLabel);
 		await page.waitForChanges();
 
@@ -50,7 +50,7 @@ test.describe('ontario-button', () => {
 		await expect(element).toHaveAttribute('type', 'button');
 
 		await host.evaluate((button: HTMLOntarioButtonElement) => {
-			button.ariaLabelText = 'Aria Label';
+			button.accessibleLabel = 'Aria Label';
 		});
 
 		await page.waitForChanges();
@@ -88,7 +88,7 @@ test.describe('ontario-button', () => {
 		await host.evaluate((button: HTMLOntarioButtonElement) => {
 			button.textContent = 'Host Content';
 			button.label = 'Save profile';
-			button.ariaLabelText = 'Save profile';
+			button.accessibleLabel = 'Save profile';
 		});
 		await page.waitForChanges();
 
@@ -279,7 +279,7 @@ test.describe('ontario-button', () => {
 			await host.evaluate(
 				(button: HTMLOntarioButtonElement, properties) => {
 					button.label = properties.label;
-					button.ariaLabelText = properties.label;
+					button.accessibleLabel = properties.label;
 					button.type = properties.type;
 				},
 				{ label, type: buttonType },
@@ -715,5 +715,69 @@ test.describe('ontario-button - spacing between adjacent buttons', () => {
 
 		await expect(page.locator('#a')).toHaveCSS('margin-left', '0px');
 		await expect(page.locator('#a')).toHaveCSS('margin-top', '0px');
+	});
+});
+
+/**
+ * DS-3015: `accessible-label` is written in the HTML here, so it exists as an attribute on the host. The earlier axe test
+ * set the label through JavaScript, so the attribute was never in the DOM and axe could not flag it. The old
+ * `aria-label-text` name was not a valid ARIA attribute, so axe reported `aria-valid-attr` on every button that used it.
+ */
+test.describe('ontario-button - accessible label set in the HTML', () => {
+	const mapIcon = '<ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>';
+
+	const ariaAttributesOnHost = (page: E2EPage, id: string) =>
+		page.evaluate(
+			(hostId) =>
+				Array.from(document.getElementById(hostId)!.attributes)
+					.map((attribute) => attribute.name)
+					.filter((name) => name.startsWith('aria-')),
+			id,
+		);
+
+	for (const type of BUTTON_TYPES) {
+		test(`the ${type} icon-only button has no axe violations and keeps its accessible name`, async ({ page }) => {
+			await render(
+				page,
+				`<ontario-button id="b" type="${type}" accessible-label="Open map">${mapIcon}</ontario-button>`,
+			);
+
+			expect(await ariaAttributesOnHost(page, 'b')).toEqual([]);
+			await expect(page.locator('#b button')).toHaveAttribute('aria-label', 'Open map');
+			await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
+
+			const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
+			expect(accessibilityScanResults.violations).toHaveLength(0);
+		});
+	}
+
+	test('the icon-only link button has no axe violations and keeps its accessible name', async ({ page }) => {
+		await render(page, `<ontario-button id="b" href="/map" accessible-label="Open map">${mapIcon}</ontario-button>`);
+
+		expect(await ariaAttributesOnHost(page, 'b')).toEqual([]);
+		await expect(page.getByRole('link', { name: 'Open map' })).toBeVisible();
+
+		const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
+		expect(accessibilityScanResults.violations).toHaveLength(0);
+	});
+
+	test('a labelled button with accessible-label has no axe violations', async ({ page }) => {
+		await render(
+			page,
+			`<ontario-button id="b" type="primary" label="Save" accessible-label="Save the profile"></ontario-button>`,
+		);
+
+		expect(await ariaAttributesOnHost(page, 'b')).toEqual([]);
+		await expect(page.getByRole('button', { name: 'Save the profile' })).toBeVisible();
+
+		const accessibilityScanResults = await new AxeBuilder({ page }).include('ontario-button').analyze();
+		expect(accessibilityScanResults.violations).toHaveLength(0);
+	});
+
+	// The deprecated attribute still works, but it is not a valid ARIA attribute, so it stays on the host and axe flags it.
+	test('the deprecated aria-label-text attribute still gives the button its accessible name', async ({ page }) => {
+		await render(page, `<ontario-button id="b" type="primary" aria-label-text="Open map">${mapIcon}</ontario-button>`);
+
+		await expect(page.getByRole('button', { name: 'Open map' })).toBeVisible();
 	});
 });

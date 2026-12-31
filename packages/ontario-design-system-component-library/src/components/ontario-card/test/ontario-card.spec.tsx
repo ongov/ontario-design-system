@@ -40,4 +40,18 @@ describe('ontario-card', () => {
 	});
 
 	// Don't think we can test images unless we point to a local path
+
+	it('should still use the deprecated aria-label-text as the aria-label when accessible-label is not set', async () => {
+		const page = await render(`<ontario-card label="Card Title 1" aria-label-text="Old name"></ontario-card>`);
+
+		expect(page.root?.shadowRoot?.querySelector('a')?.getAttribute('aria-label')).toBe('Old name');
+	});
+
+	it('should prefer accessible-label over the deprecated aria-label-text', async () => {
+		const page = await render(
+			`<ontario-card label="Card Title 1" accessible-label="New name" aria-label-text="Old name"></ontario-card>`,
+		);
+
+		expect(page.root?.shadowRoot?.querySelector('a')?.getAttribute('aria-label')).toBe('New name');
+	});
 });

@@ -180,8 +180,13 @@ export namespace Components {
      */
     interface OntarioBadge {
         /**
-          * An aria label for screen readers.  Used to provide more context to screen readers if necessary.  This property is optional.
-          * @example <ontario-badge aria-label-text="This training is currently in progress.">In progress</ontario-badge>
+          * An accessible label for screen readers.  Used to provide more context to screen readers if necessary.  This property is optional.
+          * @example <ontario-badge accessible-label="This training is currently in progress.">In progress</ontario-badge>
+         */
+        "accessibleLabel"?: string;
+        /**
+          * An accessible label for screen readers.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -235,7 +240,7 @@ export namespace Components {
      * slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
      * Icon-only buttons (no visible label) are detected automatically when a default-slotted
      * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-     * `label`/text content. In this mode, always provide `ariaLabelText` so the button
+     * `label`/text content. In this mode, always provide `accessibleLabel` so the button
      * remains accessible.
      * @example <ontario-button label="Save">
      *   <ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
@@ -243,14 +248,19 @@ export namespace Components {
      * @example <ontario-button label="Save">
      *   <svg slot="leading-icon" aria-hidden="true" focusable="false">...</svg>
      * </ontario-button>
-     * @example <ontario-button aria-label-text="Open map">
+     * @example <ontario-button accessible-label="Open map">
      *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
      * </ontario-button>
      */
     interface OntarioButton {
         /**
           * Provides more context as to what the button interaction is doing. This should only be used for accessibility purposes, if the button interaction requires more description than what the text provides.   This is optional.
-          * @example <ontario-button aria-label-text="Click button to open map">Open</ontario button>
+          * @example <ontario-button accessible-label="Click button to open map">Open</ontario button>
+         */
+        "accessibleLabel"?: string;
+        /**
+          * Provides more context as to what the button interaction is doing.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -326,6 +336,11 @@ export namespace Components {
     interface OntarioCard {
         /**
           * Provides more context as to what the card interaction is doing. This should only be used for accessibility purposes, if the card interaction requires more * * description than what the text provides.  This is optional.
+         */
+        "accessibleLabel"?: string;
+        /**
+          * Provides more context as to what the card interaction is doing.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -4223,7 +4238,7 @@ declare global {
      * slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
      * Icon-only buttons (no visible label) are detected automatically when a default-slotted
      * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-     * `label`/text content. In this mode, always provide `ariaLabelText` so the button
+     * `label`/text content. In this mode, always provide `accessibleLabel` so the button
      * remains accessible.
      * @example <ontario-button label="Save">
      *   <ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
@@ -4231,7 +4246,7 @@ declare global {
      * @example <ontario-button label="Save">
      *   <svg slot="leading-icon" aria-hidden="true" focusable="false">...</svg>
      * </ontario-button>
-     * @example <ontario-button aria-label-text="Open map">
+     * @example <ontario-button accessible-label="Open map">
      *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
      * </ontario-button>
      */
@@ -5920,8 +5935,13 @@ declare namespace LocalJSX {
      */
     interface OntarioBadge {
         /**
-          * An aria label for screen readers.  Used to provide more context to screen readers if necessary.  This property is optional.
-          * @example <ontario-badge aria-label-text="This training is currently in progress.">In progress</ontario-badge>
+          * An accessible label for screen readers.  Used to provide more context to screen readers if necessary.  This property is optional.
+          * @example <ontario-badge accessible-label="This training is currently in progress.">In progress</ontario-badge>
+         */
+        "accessibleLabel"?: string;
+        /**
+          * An accessible label for screen readers.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -5975,7 +5995,7 @@ declare namespace LocalJSX {
      * slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
      * Icon-only buttons (no visible label) are detected automatically when a default-slotted
      * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-     * `label`/text content. In this mode, always provide `ariaLabelText` so the button
+     * `label`/text content. In this mode, always provide `accessibleLabel` so the button
      * remains accessible.
      * @example <ontario-button label="Save">
      *   <ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
@@ -5983,14 +6003,19 @@ declare namespace LocalJSX {
      * @example <ontario-button label="Save">
      *   <svg slot="leading-icon" aria-hidden="true" focusable="false">...</svg>
      * </ontario-button>
-     * @example <ontario-button aria-label-text="Open map">
+     * @example <ontario-button accessible-label="Open map">
      *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
      * </ontario-button>
      */
     interface OntarioButton {
         /**
           * Provides more context as to what the button interaction is doing. This should only be used for accessibility purposes, if the button interaction requires more description than what the text provides.   This is optional.
-          * @example <ontario-button aria-label-text="Click button to open map">Open</ontario button>
+          * @example <ontario-button accessible-label="Click button to open map">Open</ontario button>
+         */
+        "accessibleLabel"?: string;
+        /**
+          * Provides more context as to what the button interaction is doing.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -6066,6 +6091,11 @@ declare namespace LocalJSX {
     interface OntarioCard {
         /**
           * Provides more context as to what the card interaction is doing. This should only be used for accessibility purposes, if the card interaction requires more * * description than what the text provides.  This is optional.
+         */
+        "accessibleLabel"?: string;
+        /**
+          * Provides more context as to what the card interaction is doing.
+          * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.
          */
         "ariaLabelText"?: string;
         /**
@@ -10221,7 +10251,7 @@ declare module "@stencil/core" {
              * slotted in directly (e.g. for a custom icon); it is sized to 24x24px automatically.
              * Icon-only buttons (no visible label) are detected automatically when a default-slotted
              * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
-             * `label`/text content. In this mode, always provide `ariaLabelText` so the button
+             * `label`/text content. In this mode, always provide `accessibleLabel` so the button
              * remains accessible.
              * @example <ontario-button label="Save">
              *   <ontario-icon-add slot="leading-icon" colour="inherit" is-decorative="true"></ontario-icon-add>
@@ -10229,7 +10259,7 @@ declare module "@stencil/core" {
              * @example <ontario-button label="Save">
              *   <svg slot="leading-icon" aria-hidden="true" focusable="false">...</svg>
              * </ontario-button>
-             * @example <ontario-button aria-label-text="Open map">
+             * @example <ontario-button accessible-label="Open map">
              *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
              * </ontario-button>
              */

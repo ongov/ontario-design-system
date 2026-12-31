@@ -40,7 +40,7 @@ test.describe('Ontario Button', () => {
 	});
 
 	// Test for aria-attribute
-	test('should have the expected aria-label when `aria-label-text` prop is set', async ({ page }) => {
+	test('should have the expected aria-label when `accessibleLabel` prop is set', async ({ page }) => {
 		const primaryButton = await page.locator('#ontario-button-primary');
 		await expect(primaryButton.locator('button')).toHaveAttribute('aria-label', 'Click to perform primary action');
 	});

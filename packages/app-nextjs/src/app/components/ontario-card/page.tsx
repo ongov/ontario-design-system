@@ -60,6 +60,16 @@ export default function OntarioCardPage() {
 					description="Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum"
 				></OntarioCard>
 
+				<h2>&apos;accessible-label&apos; Prop Variants</h2>
+				<OntarioCard
+					id="ontario-card-accessible-label"
+					headingLevel="h2"
+					cardLink="https://www.ontario.ca"
+					label="Card with an accessible label"
+					accessibleLabel="Read more about the card topic"
+					description="Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum"
+				></OntarioCard>
+
 				<h2>&apos;layout-direction&apos; Prop Variants</h2>
 				<h3>Horizontal</h3>
 				<OntarioCard

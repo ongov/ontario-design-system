@@ -52,7 +52,14 @@ export interface Button extends Base {
 	 *  This is optional.
 	 *
 	 * @example
-	 * <ontario-button aria-label-text="Click button to open map">Open</ontario button>
+	 * <ontario-button accessible-label="Click button to open map">Open</ontario button>
+	 */
+	accessibleLabel?: string;
+
+	/**
+	 * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility
+	 * scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only
+	 * when `accessibleLabel` is not set, and will be removed in the next major version.
 	 */
 	ariaLabelText?: string;
 

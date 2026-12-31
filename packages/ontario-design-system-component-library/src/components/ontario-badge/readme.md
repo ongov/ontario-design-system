@@ -116,6 +116,28 @@ This is another example of a badge. This time, the content is passed as a child 
 	</OntarioBadge>
 </div>
 
+## Accessibility
+
+A badge's visible text is its accessible name by default. Use `accessibleLabel` (`accessible-label`) only when screen reader users need more context than the visible label provides.
+
+```html
+<ontario-badge accessible-label="This training is currently in progress.">In progress</ontario-badge>
+```
+
+### Migrating from `aria-label-text`
+
+The `aria-label-text` attribute (`ariaLabelText` property) is deprecated in favour of `accessible-label` (`accessibleLabel` property), and will be removed in the next major version. Anything starting with `aria-` is treated as an official ARIA attribute, so accessibility scanners such as axe report the made-up `aria-label-text` attribute as a critical `aria-valid-attr` violation on the host element. Until it is removed, `aria-label-text` is still used as the accessible name when `accessible-label` is not set, and `accessible-label` takes precedence when both are set. Rename it to clear the violation.
+
+```html
+<!-- Before -->
+<ontario-badge aria-label-text="This training is currently in progress.">In progress</ontario-badge>
+
+<!-- After -->
+<ontario-badge accessible-label="This training is currently in progress.">In progress</ontario-badge>
+```
+
+In React and Angular, rename the `ariaLabelText` property to `accessibleLabel`.
+
 ## Technical Note: SSR (Server-Side Rendering) Considerations
 
 The Ontario Badge component supports server-side rendering, with a few considerations:
@@ -143,11 +165,12 @@ For component guidance, see:
 
 ## Properties
 
-| Property        | Attribute         | Description                                                                                                               | Type                                                                                                    | Default     |
-| --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------- |
-| `ariaLabelText` | `aria-label-text` | An aria label for screen readers. Used to provide more context to screen readers if necessary. This property is optional. | `string \| undefined`                                                                                   | `undefined` |
-| `colour`        | `colour`          | The colour of the badge.                                                                                                  | `"black" \| "dark-grey" \| "green" \| "grey" \| "light-teal" \| "red" \| "teal" \| "white" \| "yellow"` | `'teal'`    |
-| `label`         | `label`           | The label for the badge. Official guidance is to keep the label length within 15 characters.                              | `string`                                                                                                | `undefined` |
+| Property          | Attribute          | Description                                                                                                                                                                                                                                                                                                                                                                                                                           | Type                                                                                                    | Default     |
+| ----------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------- |
+| `accessibleLabel` | `accessible-label` | An accessible label for screen readers. Used to provide more context to screen readers if necessary. This property is optional.                                                                                                                                                                                                                                                                                                       | `string \| undefined`                                                                                   | `undefined` |
+| `ariaLabelText`   | `aria-label-text`  | <span style="color:red">**[DEPRECATED]**</span> Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only when `accessibleLabel` is not set, and will be removed in the next major version.<br/><br/>An accessible label for screen readers. | `string \| undefined`                                                                                   | `undefined` |
+| `colour`          | `colour`           | The colour of the badge.                                                                                                                                                                                                                                                                                                                                                                                                              | `"black" \| "dark-grey" \| "green" \| "grey" \| "light-teal" \| "red" \| "teal" \| "white" \| "yellow"` | `'teal'`    |
+| `label`           | `label`            | The label for the badge. Official guidance is to keep the label length within 15 characters.                                                                                                                                                                                                                                                                                                                                          | `string`                                                                                                | `undefined` |
 
 ## Dependencies
 

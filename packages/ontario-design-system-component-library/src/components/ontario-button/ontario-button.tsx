@@ -36,7 +36,7 @@ import { isServerSideRendering } from '../../utils/common/environment';
  *
  * Icon-only buttons (no visible label) are detected automatically when a default-slotted
  * element (e.g. an `ontario-icon-*` component or an SVG) is provided without a
- * `label`/text content. In this mode, always provide `ariaLabelText` so the button
+ * `label`/text content. In this mode, always provide `accessibleLabel` so the button
  * remains accessible.
  *
  * @example
@@ -50,11 +50,11 @@ import { isServerSideRendering } from '../../utils/common/environment';
  * </ontario-button>
  *
  * @example
- * <ontario-button aria-label-text="Open map">
+ * <ontario-button accessible-label="Open map">
  *   <ontario-icon-map colour="inherit" is-decorative="true"></ontario-icon-map>
  * </ontario-button>
  *
- * @slot - Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `ariaLabelText` when there is no visible text.
+ * @slot - Content to display inside the button when no `label` is provided (for example, an inline `<svg>`). Pair it with `accessibleLabel` when there is no visible text.
  * @slot leading-icon - An icon displayed before the label.
  * @slot trailing-icon - An icon displayed after the label.
  */
@@ -118,9 +118,18 @@ export class OntarioButton implements Button {
 	 *  This is optional.
 	 *
 	 * @example
-	 * <ontario-button aria-label-text="Click button to open map">Open</ontario button>
+	 * <ontario-button accessible-label="Click button to open map">Open</ontario button>
 	 */
-	@Prop({ mutable: true }) ariaLabelText?: string;
+	@Prop() accessibleLabel?: string;
+
+	/**
+	 * Provides more context as to what the button interaction is doing.
+	 *
+	 * @deprecated Use `accessibleLabel` (`accessible-label`) instead. `aria-label-text` is not a valid ARIA attribute, so accessibility
+	 * scanners such as axe report it as an `aria-valid-attr` violation on the host element. It is used as the accessible name only
+	 * when `accessibleLabel` is not set, and will be removed in the next major version.
+	 */
+	@Prop() ariaLabelText?: string;
 
 	/**
 	 * The unique identifier of the button. This is optional - if no ID is passed, one will be generated.
@@ -258,26 +267,26 @@ export class OntarioButton implements Button {
 	}
 
 	/**
-	 * Validate the `label` content and, when there is no visible `label`, check that `ariaLabelText` provides an
+	 * Validate the `label` content and, when there is no visible `label`, check that `accessibleLabel` provides an
 	 * accessible name (e.g. when using slotted SVG content).
 	 */
 	validateLabelContent(newValue: string) {
 		if (validatePropExists(newValue)) {
-			this.validateAriaLabelText();
+			this.validateAccessibleLabel();
 		}
 	}
 
 	/**
-	 * Print the missing `ariaLabelText` prop warning message.
+	 * Print the missing `accessibleLabel` prop warning message.
 	 *
-	 * Used when there is no visible `label`, in which case `ariaLabelText` is what gives the button an accessible name.
+	 * Used when there is no visible `label`, in which case `accessibleLabel` is what gives the button an accessible name.
 	 */
-	validateAriaLabelText() {
-		if (validatePropExists(this.ariaLabelText ?? '')) {
+	validateAccessibleLabel() {
+		if (validatePropExists(this.accessibleLabel ?? this.ariaLabelText ?? '')) {
 			const message = new ConsoleMessageClass();
 			message
 				.addDesignSystemTag()
-				.addMonospaceText(' aria-label-text ')
+				.addMonospaceText(' accessible-label ')
 				.addRegularText('for')
 				.addMonospaceText(' <ontario-button> ')
 				.addRegularText('was not provided. It is needed to give the button an accessible name when there is no')
@@ -370,18 +379,24 @@ export class OntarioButton implements Button {
 		this.slotObserver?.observe(this.host, { attributes: true, childList: true, subtree: true });
 	}
 
+	/**
+	 * @returns the accessible name of the button: `accessibleLabel`, then the deprecated `ariaLabelText`, then the label text.
+	 */
+	private getAccessibleLabel(): string | undefined {
+		return this.accessibleLabel ?? this.ariaLabelText ?? this.labelState;
+	}
+
 	public getId(): string {
 		return this.elementId ?? '';
 	}
 
 	/**
-	 * Set `buttonId`, `label`, and `ariaLabel` using internal component logic.
+	 * Set and validate `label`, `htmlType` and `type` using internal component logic.
 	 */
 	componentWillLoad() {
 		this.updateLabelContent();
 		this.validateHtmlType();
 		this.validateType();
-		this.ariaLabelText = this.ariaLabelText ?? this.labelState;
 	}
 
 	componentWillRender() {
@@ -452,7 +467,7 @@ export class OntarioButton implements Button {
 					target={this.target}
 					rel={this.rel}
 					class={this.getClass()}
-					aria-label={this.ariaLabelText}
+					aria-label={this.getAccessibleLabel()}
 					id={this.getId()}
 				>
 					{content}
@@ -465,7 +480,7 @@ export class OntarioButton implements Button {
 				ref={(el) => (this.buttonRef = el as HTMLButtonElement)}
 				type={this.htmlTypeState}
 				class={this.getClass()}
-				aria-label={this.ariaLabelText}
+				aria-label={this.getAccessibleLabel()}
 				id={this.getId()}
 			>
 				{content}

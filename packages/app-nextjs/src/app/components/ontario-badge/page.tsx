@@ -38,6 +38,14 @@ export default function OntarioBadgePage() {
 
 				<h3>error</h3>
 				<OntarioBadge colour="red" label="Error" />
+
+				<h2>&quot;accessible-label&quot; Prop Variants</h2>
+				<OntarioBadge
+					id="ontario-badge-accessible-label"
+					colour="teal"
+					label="In progress"
+					accessibleLabel="This training is currently in progress."
+				/>
 			</Grid>
 		</main>
 	);
