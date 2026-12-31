@@ -172,6 +172,10 @@ export class OntarioButton implements Button {
 
 	private slotObserver?: MutationObserver;
 
+	private isAriaLabelTextDerived = false;
+
+	private isSettingDerivedAriaLabelText = false;
+
 	/*
 	 * Watch for changes to the `label` property for validation purposes.
 	 *
@@ -179,15 +183,38 @@ export class OntarioButton implements Button {
 	 */
 	@Watch('label')
 	private updateLabelContent() {
+		let nextLabelState: string;
 		if (isServerSideRendering()) {
 			// Ensure host and its textContent are defined and accessible (safe for SSR environments)
-			this.labelState = this.label ?? '';
+			nextLabelState = this.label ?? '';
 		} else {
-			this.labelState = this.label ?? this.getSlottedLabelText();
+			nextLabelState = this.label ?? this.getSlottedLabelText();
 		}
-		this.validateLabelContent(this.labelState);
+
+		if (nextLabelState !== this.labelState) {
+			this.labelState = nextLabelState;
+			this.validateLabelContent(this.labelState);
+			if (this.isAriaLabelTextDerived) {
+				this.setDerivedAriaLabelText();
+			}
+		}
+
 		// `isIconOnly` depends on `label`, so keep it in sync when `label` is set as a property (no DOM mutation).
 		this.syncSlotState();
+	}
+
+	@Watch('ariaLabelText')
+	trackAriaLabelTextSource() {
+		if (!this.isSettingDerivedAriaLabelText) {
+			this.isAriaLabelTextDerived = false;
+		}
+	}
+
+	private setDerivedAriaLabelText() {
+		this.isAriaLabelTextDerived = true;
+		this.isSettingDerivedAriaLabelText = true;
+		this.ariaLabelText = this.labelState;
+		this.isSettingDerivedAriaLabelText = false;
 	}
 
 	/**
@@ -347,6 +374,10 @@ export class OntarioButton implements Button {
 		return !!this.href;
 	}
 
+	private getAriaLabelText() {
+		return this.ariaLabelText ?? this.labelState;
+	}
+
 	private warnIgnoredHtmlTypeInLinkMode() {
 		if (this.hasWarnedLinkHtmlTypeConflict || !this.isLinkMode() || this.htmlTypeState === 'button') {
 			return;
@@ -367,7 +398,7 @@ export class OntarioButton implements Button {
 	}
 
 	private observeSlotChanges() {
-		this.slotObserver?.observe(this.host, { attributes: true, childList: true, subtree: true });
+		this.slotObserver?.observe(this.host, { attributes: true, characterData: true, childList: true, subtree: true });
 	}
 
 	public getId(): string {
@@ -381,7 +412,9 @@ export class OntarioButton implements Button {
 		this.updateLabelContent();
 		this.validateHtmlType();
 		this.validateType();
-		this.ariaLabelText = this.ariaLabelText ?? this.labelState;
+		if (this.ariaLabelText == null) {
+			this.setDerivedAriaLabelText();
+		}
 	}
 
 	componentWillRender() {
@@ -391,14 +424,14 @@ export class OntarioButton implements Button {
 	connectedCallback() {
 		// Re-attach after the element has been moved/re-inserted, since `disconnectedCallback` stops observing.
 		if (this.slotObserver) {
-			this.syncSlotState();
+			this.updateLabelContent();
 			this.observeSlotChanges();
 		}
 	}
 
 	componentDidLoad() {
 		// Keep leading/trailing icon slot + icon-only state in sync with light DOM changes.
-		this.slotObserver = new MutationObserver(() => this.syncSlotState());
+		this.slotObserver = new MutationObserver(() => this.updateLabelContent());
 		this.observeSlotChanges();
 
 		// Shadow DOM prevents the internal button's type from interacting with the outer form natively.
@@ -452,7 +485,7 @@ export class OntarioButton implements Button {
 					target={this.target}
 					rel={this.rel}
 					class={this.getClass()}
-					aria-label={this.ariaLabelText}
+					aria-label={this.getAriaLabelText()}
 					id={this.getId()}
 				>
 					{content}
@@ -465,7 +498,7 @@ export class OntarioButton implements Button {
 				ref={(el) => (this.buttonRef = el as HTMLButtonElement)}
 				type={this.htmlTypeState}
 				class={this.getClass()}
-				aria-label={this.ariaLabelText}
+				aria-label={this.getAriaLabelText()}
 				id={this.getId()}
 			>
 				{content}
